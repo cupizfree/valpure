@@ -1,0 +1,360 @@
+﻿{
+    "base":  "http://127.0.0.1:4501",
+    "viewport":  881,
+    "sections":  [
+                     {
+                         "name":  "01-header",
+                         "sel":  "header.hdr",
+                         "mockY":  [
+                                       0,
+                                       71
+                                   ],
+                         "mockH":  71,
+                         "buildY":  0,
+                         "buildH":  71,
+                         "diffYPx":  0,
+                         "diffPct":  0,
+                         "file":  "docs/screenshots/parity/01-header.png",
+                         "bytes":  115774
+                     },
+                     {
+                         "name":  "02-hero",
+                         "sel":  "section.hero",
+                         "mockY":  [
+                                       71,
+                                       457
+                                   ],
+                         "mockH":  386,
+                         "buildY":  71,
+                         "buildH":  386,
+                         "diffYPx":  0,
+                         "diffPct":  0,
+                         "file":  "docs/screenshots/parity/02-hero.png",
+                         "bytes":  1109456
+                     },
+                     {
+                         "name":  "03-about",
+                         "sel":  "section.about",
+                         "mockY":  [
+                                       457,
+                                       661
+                                   ],
+                         "mockH":  204,
+                         "buildY":  457,
+                         "buildH":  204,
+                         "diffYPx":  0,
+                         "diffPct":  0,
+                         "file":  "docs/screenshots/parity/03-about.png",
+                         "bytes":  587280
+                     },
+                     {
+                         "name":  "04-treatments",
+                         "sel":  "section.treat",
+                         "mockY":  [
+                                       661,
+                                       961
+                                   ],
+                         "mockH":  300,
+                         "buildY":  661,
+                         "buildH":  300,
+                         "diffYPx":  0,
+                         "diffPct":  0,
+                         "file":  "docs/screenshots/parity/04-treatments.png",
+                         "bytes":  672429
+                     },
+                     {
+                         "name":  "05-skincare-band",
+                         "sel":  "section.band",
+                         "mockY":  [
+                                       961,
+                                       1197
+                                   ],
+                         "mockH":  236,
+                         "buildY":  961,
+                         "buildH":  236,
+                         "diffYPx":  0,
+                         "diffPct":  0,
+                         "file":  "docs/screenshots/parity/05-skincare-band.png",
+                         "bytes":  842884
+                     },
+                     {
+                         "name":  "06-clinics",
+                         "sel":  "section.clinics",
+                         "mockY":  [
+                                       1197,
+                                       1411
+                                   ],
+                         "mockH":  214,
+                         "buildY":  1197,
+                         "buildH":  214,
+                         "diffYPx":  0,
+                         "diffPct":  0,
+                         "file":  "docs/screenshots/parity/06-clinics.png",
+                         "bytes":  434028
+                     },
+                     {
+                         "name":  "07-testimonials",
+                         "sel":  "section.testi",
+                         "mockY":  [
+                                       1411,
+                                       1579
+                                   ],
+                         "mockH":  168,
+                         "buildY":  1411,
+                         "buildH":  168,
+                         "diffYPx":  0,
+                         "diffPct":  0,
+                         "file":  "docs/screenshots/parity/07-testimonials.png",
+                         "bytes":  379762
+                     },
+                     {
+                         "name":  "08-cta",
+                         "sel":  "section.cta",
+                         "mockY":  [
+                                       1579,
+                                       1642
+                                   ],
+                         "mockH":  63,
+                         "buildY":  1579,
+                         "buildH":  63,
+                         "diffYPx":  0,
+                         "diffPct":  0,
+                         "file":  "docs/screenshots/parity/08-cta.png",
+                         "bytes":  101016
+                     },
+                     {
+                         "name":  "09-footer",
+                         "sel":  "footer.ftr",
+                         "mockY":  [
+                                       1642,
+                                       1786
+                                   ],
+                         "mockH":  144,
+                         "buildY":  1642,
+                         "buildH":  144,
+                         "diffYPx":  0,
+                         "diffPct":  0,
+                         "file":  "docs/screenshots/parity/09-footer.png",
+                         "bytes":  161568
+                     }
+                 ],
+    "overflow":  {
+                     "w375":  {
+                                  "scrollWidth":  375,
+                                  "clientWidth":  375,
+                                  "innerWidth":  375,
+                                  "ok":  true,
+                                  "widest":  [
+
+                                             ]
+                              }
+                 },
+    "focus":  {
+                  "sequence":  [
+                                   {
+                                       "tag":  "a",
+                                       "text":  "Lewati ke konten utama",
+                                       "outline":  "solid 2px rgb(57, 42, 30)",
+                                       "visible":  true
+                                   },
+                                   {
+                                       "tag":  "a",
+                                       "text":  "VALBeauty \u0026 SlimmingYour Luxurious Beaut",
+                                       "outline":  "solid 2px rgb(57, 42, 30)",
+                                       "visible":  true
+                                   },
+                                   {
+                                       "tag":  "a",
+                                       "text":  "Home",
+                                       "outline":  "solid 2px rgb(57, 42, 30)",
+                                       "visible":  true
+                                   },
+                                   {
+                                       "tag":  "a",
+                                       "text":  "About",
+                                       "outline":  "solid 2px rgb(57, 42, 30)",
+                                       "visible":  true
+                                   },
+                                   {
+                                       "tag":  "a",
+                                       "text":  "Treatments",
+                                       "outline":  "solid 2px rgb(57, 42, 30)",
+                                       "visible":  true
+                                   },
+                                   {
+                                       "tag":  "a",
+                                       "text":  "Slimming",
+                                       "outline":  "solid 2px rgb(57, 42, 30)",
+                                       "visible":  true
+                                   }
+                               ],
+                  "heroButton":  {
+                                     "text":  "Book Appointment",
+                                     "outline":  "solid 2px rgb(57, 42, 30)",
+                                     "y":  321,
+                                     "x":  86,
+                                     "w":  133,
+                                     "h":  30
+                                 }
+              },
+    "contrast":  {
+                     "w881":  {
+                                  "lowest":  [
+                                                 {
+                                                     "ratio":  4.5022,
+                                                     "need":  4.5,
+                                                     "size":  8.7,
+                                                     "el":  "a",
+                                                     "color":  "rgb(113, 110, 109)",
+                                                     "bg":  "245,241,238",
+                                                     "text":  "Beranda"
+                                                 },
+                                                 {
+                                                     "ratio":  4.5022,
+                                                     "need":  4.5,
+                                                     "size":  8.7,
+                                                     "el":  "a",
+                                                     "color":  "rgb(113, 110, 109)",
+                                                     "bg":  "245,241,238",
+                                                     "text":  "Tentang Kami"
+                                                 },
+                                                 {
+                                                     "ratio":  4.5022,
+                                                     "need":  4.5,
+                                                     "size":  8.7,
+                                                     "el":  "a",
+                                                     "color":  "rgb(113, 110, 109)",
+                                                     "bg":  "245,241,238",
+                                                     "text":  "Layanan"
+                                                 },
+                                                 {
+                                                     "ratio":  4.5022,
+                                                     "need":  4.5,
+                                                     "size":  8.7,
+                                                     "el":  "a",
+                                                     "color":  "rgb(113, 110, 109)",
+                                                     "bg":  "245,241,238",
+                                                     "text":  "VALPURE Skincare"
+                                                 },
+                                                 {
+                                                     "ratio":  4.5022,
+                                                     "need":  4.5,
+                                                     "size":  8.7,
+                                                     "el":  "a",
+                                                     "color":  "rgb(113, 110, 109)",
+                                                     "bg":  "245,241,238",
+                                                     "text":  "Cabang"
+                                                 },
+                                                 {
+                                                     "ratio":  4.5022,
+                                                     "need":  4.5,
+                                                     "size":  8.7,
+                                                     "el":  "a",
+                                                     "color":  "rgb(113, 110, 109)",
+                                                     "bg":  "245,241,238",
+                                                     "text":  "Promo"
+                                                 }
+                                             ],
+                                  "failures":  [
+
+                                               ],
+                                  "checked":  81
+                              },
+                     "w375":  {
+                                  "lowest":  [
+                                                 {
+                                                     "ratio":  4.5022,
+                                                     "need":  4.5,
+                                                     "size":  13,
+                                                     "el":  "a",
+                                                     "color":  "rgb(113, 110, 109)",
+                                                     "bg":  "245,241,238",
+                                                     "text":  "Beranda"
+                                                 },
+                                                 {
+                                                     "ratio":  4.5022,
+                                                     "need":  4.5,
+                                                     "size":  13,
+                                                     "el":  "a",
+                                                     "color":  "rgb(113, 110, 109)",
+                                                     "bg":  "245,241,238",
+                                                     "text":  "Tentang Kami"
+                                                 },
+                                                 {
+                                                     "ratio":  4.5022,
+                                                     "need":  4.5,
+                                                     "size":  13,
+                                                     "el":  "a",
+                                                     "color":  "rgb(113, 110, 109)",
+                                                     "bg":  "245,241,238",
+                                                     "text":  "Layanan"
+                                                 },
+                                                 {
+                                                     "ratio":  4.5022,
+                                                     "need":  4.5,
+                                                     "size":  13,
+                                                     "el":  "a",
+                                                     "color":  "rgb(113, 110, 109)",
+                                                     "bg":  "245,241,238",
+                                                     "text":  "VALPURE Skincare"
+                                                 },
+                                                 {
+                                                     "ratio":  4.5022,
+                                                     "need":  4.5,
+                                                     "size":  13,
+                                                     "el":  "a",
+                                                     "color":  "rgb(113, 110, 109)",
+                                                     "bg":  "245,241,238",
+                                                     "text":  "Cabang"
+                                                 },
+                                                 {
+                                                     "ratio":  4.5022,
+                                                     "need":  4.5,
+                                                     "size":  13,
+                                                     "el":  "a",
+                                                     "color":  "rgb(113, 110, 109)",
+                                                     "bg":  "245,241,238",
+                                                     "text":  "Promo"
+                                                 }
+                                             ],
+                                  "failures":  [
+
+                                               ],
+                                  "checked":  76
+                              }
+                 },
+    "status":  200,
+    "doc":  {
+                "scrollH":  1786,
+                "innerW":  881,
+                "clientW":  881,
+                "scrollW":  881
+            },
+    "shotHeight":  1786,
+    "header":  {
+                   "desktopNav":  "visible",
+                   "rightCluster":  "visible",
+                   "mobileMenu":  "hidden",
+                   "hasSearchIcon":  true,
+                   "hasAccountIcon":  true,
+                   "navItems":  [
+                                    "Home",
+                                    "About",
+                                    "Treatments",
+                                    "Slimming",
+                                    "Contouring",
+                                    "Kulit \u0026 Wajah",
+                                    "Hair \u0026 Beauty",
+                                    "VALPURE Skincare",
+                                    "Our Clinics",
+                                    "Purwokerto",
+                                    "Banyumas",
+                                    "Kroya",
+                                    "Karawang",
+                                    "Solo",
+                                    "Articles",
+                                    "Contact"
+                                ],
+                   "headerH":  71
+               }
+}

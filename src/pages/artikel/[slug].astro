@@ -1,0 +1,84 @@
+---
+import Base from '../../layouts/Base.astro';
+import { articles, articleBySlug } from '../../data/articles';
+
+export function getStaticPaths() {
+  return articles.map((a) => ({ params: { slug: a.slug }, props: { article: a } }));
+}
+
+const { article } = Astro.props;
+const related = articles.filter((a) => a.slug !== article.slug);
+---
+
+<Base title={article.title} description={article.dek} ogType="article">
+  <article class="section section--paper">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow">Artikel</p>
+      <h1 class="page-h1">{article.title}</h1>
+      <p class="lede">{article.dek}</p>
+
+      <div class="body">
+        {article.paragraphs.map((p) => <p>{p}</p>)}
+
+        {article.bullets && (
+          <ul class="facts">
+            {article.bullets.map((b) => (
+              <li>
+                <strong>{b.title}</strong>
+                {b.text && <span>{b.text}</span>}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {article.closing && <p>{article.closing}</p>}
+      </div>
+
+      <div class="sources">
+        <h2 class="sources__h">Sumber</h2>
+        <ul>
+          {article.sources.map((s) => (
+            <li><a href={s.href} rel="noopener noreferrer nofollow" target="_blank">{s.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <nav class="more" aria-label="Artikel lain">
+        <h2 class="sources__h">Artikel lain</h2>
+        <ul>
+          {related.map((a) => <li><a href={`/artikel/${a.slug}/`}>{a.title}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .wrap--narrow { max-width: 760px; }
+  .page-h1 { font-size: clamp(1.9rem, 1.4rem + 2.2vw, 2.9rem); margin-bottom: var(--s-3); }
+  .body { margin-top: var(--s-5); }
+  .body p { font-size: 1.02rem; color: var(--ink-soft); }
+
+  .facts { list-style: none; padding: 0; margin: var(--s-5) 0; display: grid; gap: var(--s-3); }
+  .facts li {
+    display: grid;
+    gap: 0.15rem;
+    padding: var(--s-3) 0;
+    border-top: 1px solid var(--line);
+    margin: 0;
+  }
+  .facts strong { font-family: var(--font-display); font-weight: 500; font-size: 1.05rem; color: var(--espresso); }
+  .facts span { font-size: 0.9rem; color: var(--ink-muted); }
+
+  .sources, .more { margin-top: var(--s-6); border-top: 1px solid var(--line); padding-top: var(--s-4); }
+  .sources__h {
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--tan-ink);
+    margin-bottom: var(--s-3);
+  }
+  .sources ul, .more ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; font-size: 0.9rem; }
+  .sources a { color: var(--ink-soft); }
+</style>

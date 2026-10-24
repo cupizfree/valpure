@@ -1,0 +1,182 @@
+[
+ {
+  "name": "hero-portrait",
+  "file": "/img/parity/hero-portrait.jpg",
+  "slot": "881x386 @881 (ratio 2.282)",
+  "size": "1600x701",
+  "bytes": 51219,
+  "source": "https://www.pexels.com/photo/7752623/",
+  "license": "Pexels License",
+  "artist": "Arina Krasnikova"
+ },
+ {
+  "name": "about-clinic-lobby",
+  "file": "/img/parity/about-clinic-lobby.jpg",
+  "slot": "390x203 @881 (ratio 1.921)",
+  "size": "1600x833",
+  "bytes": 215674,
+  "source": "https://commons.wikimedia.org/wiki/File:Reception_lounge_of_the_spa_at_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Basile Morin"
+ },
+ {
+  "name": "skincare-still-life",
+  "file": "/img/parity/skincare-still-life.jpg",
+  "slot": "881x236 @881 (ratio 3.733)",
+  "size": "1600x429",
+  "bytes": 102669,
+  "source": "https://www.pexels.com/photo/8102290/",
+  "license": "Pexels License",
+  "artist": "Polina Kovaleva"
+ },
+ {
+  "name": "treatment-facial",
+  "file": "/img/parity/treatment-facial.jpg",
+  "slot": "157x107 @881 (ratio 1.467)",
+  "size": "1200x818",
+  "bytes": 72735,
+  "source": "https://www.pexels.com/photo/3985354/",
+  "license": "Pexels License",
+  "artist": "Gustavo Fring"
+ },
+ {
+  "name": "treatment-slimming",
+  "file": "/img/parity/treatment-slimming.jpg",
+  "slot": "157x107 @881 (ratio 1.467)",
+  "size": "1200x818",
+  "bytes": 79992,
+  "source": "https://www.pexels.com/photo/6628701/",
+  "license": "Pexels License",
+  "artist": "KoolShooters"
+ },
+ {
+  "name": "treatment-laser",
+  "file": "/img/parity/treatment-laser.jpg",
+  "slot": "157x107 @881 (ratio 1.467)",
+  "size": "1200x818",
+  "bytes": 45651,
+  "source": "https://www.pexels.com/photo/16032305/",
+  "license": "Pexels License",
+  "artist": "Kerim Eveyik"
+ },
+ {
+  "name": "treatment-eyelash",
+  "file": "/img/parity/treatment-eyelash.jpg",
+  "slot": "157x107 @881 (ratio 1.467)",
+  "size": "1200x818",
+  "bytes": 143347,
+  "source": "https://www.pexels.com/photo/5128234/",
+  "license": "Pexels License",
+  "artist": "N. Voitkevich"
+ },
+ {
+  "name": "treatment-pmu",
+  "file": "/img/parity/treatment-pmu.jpg",
+  "slot": "157x107 @881 (ratio 1.467)",
+  "size": "1200x818",
+  "bytes": 99796,
+  "source": "https://www.pexels.com/photo/3762434/",
+  "license": "Pexels License",
+  "artist": "Shiny Diamond"
+ },
+ {
+  "name": "clinic-purwokerto",
+  "file": "/img/parity/clinic-purwokerto.jpg",
+  "slot": "190x65 @881 (ratio 2.923)",
+  "size": "1600x547",
+  "bytes": 156160,
+  "source": "https://commons.wikimedia.org/wiki/File:Interior_of_Snow_Clinic_Ansan_branch_in_March_2026.jpg",
+  "license": "CC BY 4.0",
+  "artist": "ELIZABETH XIONG"
+ },
+ {
+  "name": "clinic-banyumas",
+  "file": "/img/parity/clinic-banyumas.jpg",
+  "slot": "190x65 @881 (ratio 2.923)",
+  "size": "1600x547",
+  "bytes": 69265,
+  "source": "https://commons.wikimedia.org/wiki/File:Interior_of_Snow_Clinic_Ansan_branch_in_March_2026.jpg_01.jpg",
+  "license": "CC BY 4.0",
+  "artist": "ELIZABETH XIONG"
+ },
+ {
+  "name": "clinic-karawang",
+  "file": "/img/parity/clinic-karawang.jpg",
+  "slot": "190x65 @881 (ratio 2.923)",
+  "size": "1600x547",
+  "bytes": 88029,
+  "source": "https://commons.wikimedia.org/wiki/File:Interior_of_Snow_Clinic_Ansan_branch_in_March_2026.jpg_03.jpg",
+  "license": "CC BY 4.0",
+  "artist": "ELIZABETH XIONG"
+ },
+ {
+  "name": "clinic-solo",
+  "file": "/img/parity/clinic-solo.jpg",
+  "slot": "190x65 @881 (ratio 2.923)",
+  "size": "1600x547",
+  "bytes": 246234,
+  "source": "https://commons.wikimedia.org/wiki/File:Interior_of_Snow_Clinic_Ansan_branch_in_March_2026.jpg_04.jpg",
+  "license": "CC BY 4.0",
+  "artist": "ELIZABETH XIONG"
+ },
+ {
+  "name": "ba-salsa-before",
+  "file": "/img/parity/ba-salsa-before.jpg",
+  "slot": "88x69 @881 (ratio 1.275)",
+  "size": "1000x784",
+  "bytes": 99168,
+  "source": "https://www.pexels.com/photo/3762405/",
+  "license": "Pexels License",
+  "artist": "Shiny Diamond"
+ },
+ {
+  "name": "ba-salsa-after",
+  "file": "/img/parity/ba-salsa-after.jpg",
+  "slot": "88x69 @881 (ratio 1.275)",
+  "size": "1000x784",
+  "bytes": 95582,
+  "source": "https://www.pexels.com/photo/3762405/",
+  "license": "Pexels License",
+  "artist": "Shiny Diamond"
+ },
+ {
+  "name": "ba-rina-before",
+  "file": "/img/parity/ba-rina-before.jpg",
+  "slot": "88x69 @881 (ratio 1.275)",
+  "size": "1000x784",
+  "bytes": 92154,
+  "source": "https://www.pexels.com/photo/6475978/",
+  "license": "Pexels License",
+  "artist": "Anna Nekrashevich"
+ },
+ {
+  "name": "ba-rina-after",
+  "file": "/img/parity/ba-rina-after.jpg",
+  "slot": "88x69 @881 (ratio 1.275)",
+  "size": "1000x784",
+  "bytes": 88940,
+  "source": "https://www.pexels.com/photo/6475978/",
+  "license": "Pexels License",
+  "artist": "Anna Nekrashevich"
+ },
+ {
+  "name": "ba-dewi-before",
+  "file": "/img/parity/ba-dewi-before.jpg",
+  "slot": "88x69 @881 (ratio 1.275)",
+  "size": "1000x784",
+  "bytes": 74601,
+  "source": "https://www.pexels.com/photo/9253774/",
+  "license": "Pexels License",
+  "artist": "Ron Lach"
+ },
+ {
+  "name": "ba-dewi-after",
+  "file": "/img/parity/ba-dewi-after.jpg",
+  "slot": "88x69 @881 (ratio 1.275)",
+  "size": "1000x784",
+  "bytes": 71349,
+  "source": "https://www.pexels.com/photo/9253774/",
+  "license": "Pexels License",
+  "artist": "Ron Lach"
+ }
+]

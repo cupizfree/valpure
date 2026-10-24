@@ -1,0 +1,173 @@
+---
+import Base from '../../layouts/Base.astro';
+import { services, branches, waLink } from '../../data/site';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { service: s } }));
+}
+
+const { service } = Astro.props;
+const others = services.filter((s) => s.slug !== service.slug);
+const branchList = branches.map((b) => b.city).join(', ');
+---
+
+<Base
+  title={`${service.title} — Layanan`}
+  description={`${service.title} di VALPURE: ${service.summary}`}
+  ogType="article"
+  path={`/layanan/${service.slug}`}
+>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <div class="wrap">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/layanan">Layanan</a></li>
+        <li aria-current="page">{service.title}</li>
+      </ol>
+    </div>
+  </nav>
+
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">{service.kicker}</p>
+      <h1>{service.title}</h1>
+      <p class="lede">{service.intro}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap detail">
+      <div class="detail__main">
+        <h2>Treatment di kategori ini</h2>
+        <ul class="treat">
+          {service.treatments.map((t) => (
+            <li>{t}</li>
+          ))}
+        </ul>
+
+        <h2>Yang termasuk</h2>
+        <ol class="included">
+          {service.points.map((p, i) => (
+            <li><span class="included__n">{String(i + 1).padStart(2, '0')}</span><p>{p}</p></li>
+          ))}
+        </ol>
+
+        {service.note && (
+          <>
+            <h2>Catatan</h2>
+            <p>{service.note}</p>
+          </>
+        )}
+
+        <h2>Yang perlu diketahui sebelum datang</h2>
+        <ul class="caveats">
+          <li>Konsultasi pertama berisi asesmen, bukan tindakan. Sediakan waktu lebih.</li>
+          <li>Bawa informasi riwayat medis, obat yang sedang dikonsumsi, dan hasil lab terakhir bila ada.</li>
+          <li>Beberapa kondisi (kehamilan, gangguan pembekuan darah, infeksi aktif pada area) memerlukan penundaan atau penyesuaian rencana.</li>
+          <li>Hasil berbeda pada tiap individu. Rencana disesuaikan setelah asesmen, bukan sebelum.</li>
+        </ul>
+
+        <p class="note">
+          Harga tidak dicantumkan di sini: price list resmi tidak dipublikasikan dan promo berubah tanpa
+          pemberitahuan. Minta daftar harga terbaru lewat WhatsApp cabang.
+        </p>
+      </div>
+
+      <aside class="detail__aside" aria-label="Ringkasan dan tindakan">
+        <div class="card">
+          <p class="eyebrow">Ringkasan</p>
+          <p>{service.summary}</p>
+          <a class="btn" href={`/reservasi?layanan=${service.title}`}>Reservasi {service.title}</a>
+        </div>
+
+        <div class="card card--quiet">
+          <p class="eyebrow">Pilar lain</p>
+          <ul class="otherlist">
+            {others.map((o) => (
+              <li><a href={`/layanan/${o.slug}`}>{o.title}<span aria-hidden="true"> →</span></a></li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="card card--quiet">
+          <p class="eyebrow">Cabang</p>
+          <p class="small">Tersedia di {branchList}.</p>
+          <a class="link" href="/kontak">Lihat cabang &amp; kontak</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--sand cta">
+    <div class="wrap cta">
+      <div>
+        <h2>Mulai dari konsultasi.</h2>
+        <p class="lede">Pilih cabang dan waktu, tim kami mengonfirmasi jadwalnya.</p>
+      </div>
+      <a class="btn btn--on-dark" href="/reservasi">Buat Reservasi</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .crumbs { background: var(--paper-2); border-bottom: 1px solid var(--line); padding-block: var(--s-2); }
+  .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; font-size: var(--step--1); color: var(--ink-muted); }
+  .crumbs li:not(:last-child)::after { content: '/'; margin-left: 0.4rem; color: var(--line); }
+  .crumbs a { text-decoration: none; }
+  .crumbs a:hover { text-decoration: underline; }
+
+  .page-head { padding-block: var(--s-6) var(--s-5); background: var(--paper-2); border-bottom: 1px solid var(--line); }
+
+  .detail { display: grid; grid-template-columns: 1.5fr 1fr; gap: var(--s-6); align-items: start; }
+  .detail__main h2 { margin-top: var(--s-6); }
+  .detail__main h2:first-child { margin-top: 0; }
+  .detail__main p { color: var(--ink-soft); }
+
+  .treat {
+    list-style: none;
+    padding: 0;
+    margin: var(--s-3) 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 0.35rem var(--s-4);
+  }
+  .treat li {
+    border-bottom: 1px solid var(--paper-3);
+    padding-bottom: 0.45rem;
+    font-size: var(--step-0);
+    color: var(--ink);
+  }
+
+  .included { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+  .included li { display: grid; grid-template-columns: 2.5rem 1fr; gap: var(--s-2); border-top: 1px solid var(--line); padding-top: var(--s-3); }
+  .included__n { font-family: var(--font-display); color: var(--tan-ink); font-size: var(--step-1); }
+  .included p { margin: 0; color: var(--ink-soft); }
+
+  .caveats { color: var(--ink-soft); }
+  .caveats li { margin-bottom: var(--s-2); }
+
+  .detail__aside { display: grid; gap: var(--s-3); position: sticky; top: calc(var(--header-h) + var(--s-3)); }
+
+  .card { border: 1px solid var(--line); background: var(--paper); padding: var(--s-4); display: grid; gap: var(--s-2); align-content: start; }
+  .card--quiet { background: var(--paper-2); }
+  .card .btn { justify-self: start; }
+  .card p { color: var(--ink-soft); }
+  .small { font-size: var(--step--1); }
+  .link { font-size: var(--step--1); color: var(--espresso); }
+
+  .otherlist { list-style: none; margin: 0; padding: 0; }
+  .otherlist a { text-decoration: none; font-family: var(--font-display); font-size: var(--step-1); }
+  .otherlist a:hover { text-decoration: underline; text-decoration-color: var(--tan); }
+
+  .note { margin-top: var(--s-5); }
+
+  .cta { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--s-5); }
+  .cta h2 { color: var(--ink); }
+  .cta .lede { color: var(--ink-soft); }
+
+  @media (max-width: 900px) {
+    .detail { grid-template-columns: 1fr; }
+    .detail__aside { position: static; }
+    .cta { grid-template-columns: 1fr; }
+  }
+</style>

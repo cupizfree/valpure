@@ -1,0 +1,144 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, products } from '../data/site';
+
+const shopee = site.socials.find((s) => s.label === 'Shopee')!;
+const priced = products.filter((p) => p.price);
+const unpriced = products.filter((p) => !p.price);
+---
+
+<Base
+  title="Produk"
+  description="Produk skincare VALPURE: Calm Down Skin Barrier Repair, Revitalize Toner, Glowing Facial Wash, Detox, Cyswhite Advance, Ultra Light Sunscreen SPF 50+ PA+4. Katalog resmi di Shopee."
+>
+
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Produk</p>
+    <h1>Perawatan lanjutan di rumah.</h1>
+    <p class="lede">
+      Produk VALPURE dipakai sebagai pendamping program klinik, bukan pengganti. Nama dan ukuran di bawah
+      diambil dari katalog toko resmi. Harga yang tidak dipublikasikan tidak kami tebak — cek langsung di Shopee.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="prod">
+      <div class="prod__main">
+        <h2>Katalog</h2>
+
+        {priced.length > 0 && (
+          <table class="ptable">
+            <caption class="visually-hidden">Produk dengan harga terpublikasi</caption>
+            <thead>
+              <tr>
+                <th scope="col">Produk</th>
+                <th scope="col">Ukuran</th>
+                <th scope="col">Harga</th>
+              </tr>
+            </thead>
+            <tbody>
+              {priced.map((p) => (
+                <tr>
+                  <th scope="row">
+                    <span class="pname">{p.name}</span>
+                    <span class="pcat">{p.category}</span>
+                    {p.note && <span class="pnote">{p.note}</span>}
+                  </th>
+                  <td>{p.size ?? '—'}</td>
+                  <td class="price">{p.price}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+
+        {unpriced.length > 0 && (
+          <>
+            <h2>Harga belum dipublikasikan</h2>
+            <p class="small">
+              Produk berikut ada di toko resmi, tapi harganya tidak terbaca saat riset. Cek harga terkini
+              di Shopee — jangan percaya angka dari sumber lain.
+            </p>
+            <ul class="ulist">
+              {unpriced.map((p) => (
+                <li>
+                  <span class="pname">{p.name}</span>
+                  {p.size && <span class="pcat">{p.size} · {p.category}</span>}
+                  <a class="plink" href={shopee.href} target="_blank" rel="noopener noreferrer nofollow">cek harga di Shopee</a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+
+        <p class="note">
+          Harga di atas adalah snapshot katalog publik dan bisa berubah kapan saja. Toko resmi selalu jadi
+          acuan, bukan halaman ini.
+        </p>
+      </div>
+
+      <aside class="prod__aside">
+        <div class="card">
+          <p class="eyebrow">Toko resmi</p>
+          <p class="small">Pembelian hanya melalui kanal resmi untuk menjamin keaslian produk.</p>
+          <a class="btn" href={shopee.href} target="_blank" rel="noopener noreferrer nofollow">
+            Buka Shopee
+          </a>
+        </div>
+        <div class="card card--quiet">
+          <p class="eyebrow">Terdaftar BPOM</p>
+          <p class="small">
+            <strong>Calm Down Skin Barrier Repair</strong> — No. BPOM NA18260112165, berlaku.
+            Diproduksi PT Soojin Nareswari Kosmetika.
+          </p>
+        </div>
+        <div class="card card--quiet">
+          <p class="eyebrow">Butuh rekomendasi?</p>
+          <p class="small">Rekomendasi produk diberikan setelah asesmen, bukan sebelum.</p>
+          <a class="link" href="/reservasi">Buat reservasi konsultasi</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+</Base>
+
+<style>
+  .page-head { background: var(--paper-2); border-bottom: 1px solid var(--line); padding-block: var(--s-7) var(--s-6); }
+  .prod { display: grid; grid-template-columns: 1.55fr 1fr; gap: var(--s-6); align-items: start; }
+  .prod__main h2 { margin-top: var(--s-6); }
+  .prod__main h2:first-child { margin-top: 0; }
+
+  .ptable { width: 100%; border-collapse: collapse; margin-top: var(--s-3); font-size: var(--step--1); }
+  .ptable th, .ptable td { text-align: left; padding: 0.7rem 0.6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .ptable thead th { font-size: var(--step--1); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); border-bottom: 2px solid var(--line); }
+  .ptable tbody th { font-weight: 400; }
+  .pname { display: block; color: var(--ink); font-weight: 500; }
+  .pcat { display: block; color: var(--ink-muted); font-size: var(--step--1); }
+  .pnote { display: block; color: var(--ink-muted); font-size: var(--step--1); font-style: italic; margin-top: 0.15rem; }
+  .price { white-space: nowrap; font-family: var(--font-display); font-size: var(--step-0); }
+
+  .ulist { list-style: none; padding: 0; margin: var(--s-3) 0; display: grid; gap: var(--s-3); }
+  .ulist li { border-top: 1px solid var(--line); padding-top: var(--s-2); display: grid; gap: 0.15rem; }
+  .plink { font-size: var(--step--1); color: var(--espresso); }
+
+  .prod__aside { display: grid; gap: var(--s-3); }
+  .card { border: 1px solid var(--line); background: var(--paper); padding: var(--s-4); display: grid; gap: var(--s-2); align-content: start; }
+  .card--quiet { background: var(--paper-2); }
+  .card .btn { justify-self: start; }
+  .small { font-size: var(--step--1); color: var(--ink-soft); }
+  .link { font-size: var(--step--1); color: var(--espresso); }
+  .note { margin-top: var(--s-5); }
+
+  @media (max-width: 900px) { .prod { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    .ptable, .ptable thead, .ptable tbody, .ptable tr, .ptable th, .ptable td { display: block; }
+    .ptable thead { display: none; }
+    .ptable tr { border-bottom: 1px solid var(--line); padding-block: var(--s-2); }
+    .ptable td { border: 0; padding: 0.1rem 0.6rem; }
+  }
+</style>

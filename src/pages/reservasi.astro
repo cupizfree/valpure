@@ -1,0 +1,311 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, branches, services } from '../data/site';
+
+// digits-only WhatsApp per branch, consumed by the client script below.
+const waMap = Object.fromEntries(branches.map((b) => [b.city, b.wa]));
+const treatments = services.flatMap((s) => s.treatments.map((t) => ({ group: s.title, name: t })));
+---
+
+<Base
+  title="Reservasi"
+  description="Buat reservasi VALPURE. Pilih cabang, treatment, dan tanggal — pesan terformat dikirim ke WhatsApp cabang yang kamu pilih."
+>
+
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Reservasi</p>
+    <h1>Ambil satu langkah.</h1>
+    <p class="lede">
+      Isi data di bawah. Pesan dirangkai otomatis dan dikirim ke WhatsApp cabang yang kamu pilih —
+      bukan ke satu nomor pusat, supaya yang menjawab adalah orang di lokasi itu.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap resv">
+    <form class="form" id="resv-form" novalidate>
+      <fieldset>
+        <legend>Data diri</legend>
+
+        <div class="field">
+          <label for="nama">Nama lengkap <span aria-hidden="true">*</span></label>
+          <input id="nama" name="nama" type="text" autocomplete="name" required minlength="2" maxlength="80"
+                 aria-describedby="nama-err" />
+          <p class="err" id="nama-err" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="telepon">Nomor WhatsApp <span aria-hidden="true">*</span></label>
+          <input id="telepon" name="telepon" type="tel" inputmode="tel" autocomplete="tel" required
+                 placeholder="08xxxxxxxxxx" pattern="^(\+?62|0)[0-9]{8,13}$"
+                 aria-describedby="telepon-hint telepon-err" />
+          <p class="hint" id="telepon-hint">Format Indonesia, contoh 081234567890.</p>
+          <p class="err" id="telepon-err" role="alert" hidden></p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Kunjungan</legend>
+
+        <div class="field">
+          <label for="cabang">Cabang <span aria-hidden="true">*</span></label>
+          <select id="cabang" name="cabang" required aria-describedby="cabang-err">
+            <option value="">Pilih cabang</option>
+            {branches.map((b) => (
+              <option value={b.city}>{b.city}</option>
+            ))}
+          </select>
+          <p class="hint" id="wa-target">Nomor tujuan muncul setelah cabang dipilih.</p>
+          <p class="err" id="cabang-err" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="layanan">Treatment / layanan <span aria-hidden="true">*</span></label>
+          <select id="layanan" name="layanan" required aria-describedby="layanan-err">
+            <option value="">Pilih treatment</option>
+            {services.map((s) => (
+              <optgroup label={s.title}>
+                {s.treatments.map((t) => <option value={t}>{t}</option>)}
+              </optgroup>
+            ))}
+            <option value="Konsultasi umum">Konsultasi umum (belum tentukan treatment)</option>
+          </select>
+          <p class="err" id="layanan-err" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="tanggal">Tanggal preferensi <span aria-hidden="true">*</span></label>
+          <input id="tanggal" name="tanggal" type="date" required aria-describedby="tanggal-err" />
+          <p class="err" id="tanggal-err" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="catatan">Catatan <span class="optional">(opsional)</span></label>
+          <textarea id="catatan" name="catatan" rows="4" maxlength="400"
+                    placeholder="Keluhan utama, riwayat, atau preferensi jam."></textarea>
+        </div>
+      </fieldset>
+
+      <div class="consent">
+        <input id="setuju" name="setuju" type="checkbox" required aria-describedby="setuju-err" />
+        <label for="setuju">
+          Saya memahami bahwa data ini dikirim melalui WhatsApp dan bukan merupakan konsultasi medis.
+        </label>
+      </div>
+      <p class="err" id="setuju-err" role="alert" hidden></p>
+
+      <button class="btn" type="submit">Kirim ke WhatsApp</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <pre id="demo-out" hidden aria-label="Isi pesan yang dirangkai"></pre>
+    </form>
+
+    <aside class="side">
+      <div class="card">
+        <p class="eyebrow">Yang terjadi setelah kirim</p>
+        <ol>
+          <li>WhatsApp terbuka dengan pesan yang sudah terisi.</li>
+          <li>Kamu tekan kirim; admin cabang membalas untuk konfirmasi slot.</li>
+          <li>Konsultasi pertama berisi asesmen, bukan tindakan.</li>
+        </ol>
+      </div>
+
+      <div class="card card--quiet">
+        <p class="eyebrow">Jam operasional</p>
+        <p class="small">{site.hours} — semua cabang.</p>
+      </div>
+
+      <div class="card card--quiet">
+        <p class="eyebrow">Sebelum datang</p>
+        <ul>
+          <li>Bawa KTP dan informasi riwayat medis.</li>
+          <li>Sebutkan obat yang sedang dikonsumsi.</li>
+          <li>Datang 10 menit lebih awal.</li>
+        </ul>
+      </div>
+
+      <p class="note">
+        Data yang kamu isi tidak disimpan di server mana pun pada situs ini. Tidak ada cookie, tidak ada
+        analytics pihak ketiga.
+      </p>
+    </aside>
+  </div>
+</section>
+
+<script type="application/json" id="wa-map" set:html={JSON.stringify(waMap)}></script>
+<script is:inline>
+  const waMap = JSON.parse(document.getElementById("wa-map").textContent);
+  const form = document.getElementById('resv-form');
+  const status = document.getElementById('status');
+  const waTarget = document.getElementById('wa-target');
+
+  const params = new URLSearchParams(location.search);
+  const cabangSel = document.getElementById('cabang');
+  const layananSel = document.getElementById('layanan');
+
+  const prefillCabang = params.get('cabang');
+  if (prefillCabang && [...cabangSel.options].some((o) => o.value === prefillCabang)) {
+    cabangSel.value = prefillCabang;
+  }
+  const prefillLayanan = params.get('layanan');
+  if (prefillLayanan && [...layananSel.options].some((o) => o.value === prefillLayanan)) {
+    layananSel.value = prefillLayanan;
+  }
+
+  const tgl = document.getElementById('tanggal');
+  const today = new Date();
+  const iso = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  tgl.min = iso;
+
+  function updateTarget() {
+    const digits = waMap[cabangSel.value];
+    waTarget.textContent = digits
+      ? `Pesan akan dikirim ke WhatsApp cabang ${cabangSel.value}.`
+      : 'Nomor tujuan muncul setelah cabang dipilih.';
+  }
+  cabangSel.addEventListener('change', updateTarget);
+  updateTarget();
+
+  const rules = {
+    nama: (v) => (v.trim().length >= 2 && v.trim().length <= 80 ? '' : 'Isi nama lengkap, minimal 2 karakter.'),
+    telepon: (v) => (/^(\+?62|0)[0-9]{8,13}$/.test(v.replace(/[\s-]/g, '')) ? '' : 'Nomor tidak valid. Contoh: 081234567890.'),
+    cabang: (v) => (v ? '' : 'Pilih cabang.'),
+    layanan: (v) => (v ? '' : 'Pilih treatment.'),
+    tanggal: (v) => (v && v >= iso ? '' : 'Pilih tanggal hari ini atau setelahnya.'),
+  };
+
+  function setError(name, msg) {
+    const field = form.elements[name];
+    const err = document.getElementById(`${name}-err`);
+    if (!err) return;
+    err.textContent = msg;
+    err.hidden = !msg;
+    field.setAttribute('aria-invalid', msg ? 'true' : 'false');
+  }
+
+  function validate() {
+    let ok = true;
+    for (const [name, rule] of Object.entries(rules)) {
+      const msg = rule(form.elements[name].value);
+      setError(name, msg);
+      if (msg) ok = false;
+    }
+    const setuju = form.elements.setuju;
+    const sErr = document.getElementById('setuju-err');
+    if (!setuju.checked) {
+      sErr.textContent = 'Centang pernyataan persetujuan sebelum mengirim.';
+      sErr.hidden = false;
+      ok = false;
+    } else {
+      sErr.hidden = true;
+    }
+    return ok;
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    status.textContent = '';
+    if (!validate()) {
+      const first = form.querySelector('[aria-invalid="true"]');
+      if (first) first.focus();
+      return;
+    }
+
+    const d = new FormData(form);
+    const cabang = String(d.get('cabang'));
+    const digits = waMap[cabang];
+
+    const lines = [
+      `Halo VALPURE ${cabang}, saya ingin reservasi.`,
+      '',
+      `Nama: ${String(d.get('nama')).trim()}`,
+      `WhatsApp: ${String(d.get('telepon')).trim()}`,
+      `Cabang: ${cabang}`,
+      `Treatment: ${d.get('layanan')}`,
+      `Tanggal preferensi: ${d.get('tanggal')}`,
+    ];
+    const catatan = String(d.get('catatan') || '').trim();
+    if (catatan) lines.push(`Catatan: ${catatan}`);
+    const message = lines.join('\n');
+
+    if (!digits) {
+      status.textContent = 'Cabang belum dipilih — nomor WhatsApp tidak diketahui.';
+      return;
+    }
+
+    const url = `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+    status.textContent = `Membuka WhatsApp cabang ${cabang}...`;
+    window.open(url, '_blank', 'noopener');
+    const box = document.getElementById('demo-out');
+    box.hidden = false;
+    box.textContent = message;
+  });
+</script>
+
+</Base>
+
+<style>
+  .page-head { background: var(--paper-2); border-bottom: 1px solid var(--line); padding-block: var(--s-7) var(--s-6); }
+
+  .resv { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--s-6); align-items: start; }
+
+  fieldset { border: 0; padding: 0; margin: 0 0 var(--s-5); }
+  legend {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    padding: 0;
+    margin-bottom: var(--s-3);
+  }
+
+  .field { margin-bottom: var(--s-4); display: grid; gap: 0.3rem; }
+
+  label { font-size: var(--step--1); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; }
+  .optional { text-transform: none; letter-spacing: 0; color: var(--ink-muted); font-weight: 400; }
+
+  input[type='text'],
+  input[type='tel'],
+  input[type='date'],
+  select,
+  textarea {
+    width: 100%;
+    padding: 0.75rem 0.85rem;
+    font: inherit;
+    font-size: var(--step-0);
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--tan); outline-offset: 2px; border-color: var(--tan); }
+  input[aria-invalid='true'], select[aria-invalid='true'] { border-color: #a33a2c; }
+
+  .hint { font-size: var(--step--1); color: var(--ink-muted); margin: 0; }
+  .err { font-size: var(--step--1); color: #a33a2c; margin: 0; font-weight: 500; }
+
+  .consent { display: flex; gap: 0.6rem; align-items: flex-start; margin-bottom: var(--s-2); }
+  .consent input { margin-top: 0.35rem; width: 1.05rem; height: 1.05rem; accent-color: var(--espresso-soft); }
+  .consent label { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: var(--step-0); color: var(--ink-soft); }
+
+  .status { font-size: var(--step--1); color: var(--espresso-soft); margin-top: var(--s-3); }
+
+  .side { display: grid; gap: var(--s-3); }
+  .card { border: 1px solid var(--line); background: var(--paper); padding: var(--s-4); display: grid; gap: var(--s-2); align-content: start; }
+  .card--quiet { background: var(--paper-2); }
+  .card ol, .card ul { margin: 0; padding-left: 1.1rem; font-size: var(--step--1); color: var(--ink-soft); }
+  .small { font-size: var(--step--1); color: var(--ink-soft); margin: 0; }
+  .note { font-size: var(--step--1); color: var(--ink-muted); }
+
+  #demo-out {
+    background: var(--paper-3);
+    padding: var(--s-3);
+    font-family: ui-monospace, monospace;
+    font-size: var(--step--1);
+    white-space: pre-wrap;
+    border-left: 2px solid var(--tan);
+    margin-top: var(--s-3);
+  }
+
+  @media (max-width: 900px) { .resv { grid-template-columns: 1fr; } }
+</style>

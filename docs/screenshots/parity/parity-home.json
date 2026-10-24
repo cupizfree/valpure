@@ -1,0 +1,554 @@
+{
+  "base": "http://127.0.0.1:4321",
+  "viewport": 881,
+  "sections": [
+    {
+      "name": "header",
+      "sel": "header.hdr",
+      "mockY": [
+        0,
+        71
+      ],
+      "mockH": 71,
+      "buildY": 0,
+      "buildH": 71,
+      "diffYPx": 0,
+      "diffPct": 0
+    },
+    {
+      "name": "hero",
+      "sel": "section.hero",
+      "mockY": [
+        71,
+        457
+      ],
+      "mockH": 386,
+      "buildY": 71,
+      "buildH": 386,
+      "diffYPx": 0,
+      "diffPct": 0
+    },
+    {
+      "name": "about",
+      "sel": "section.about",
+      "mockY": [
+        457,
+        661
+      ],
+      "mockH": 204,
+      "buildY": 457,
+      "buildH": 204,
+      "diffYPx": 0,
+      "diffPct": 0
+    },
+    {
+      "name": "treatments",
+      "sel": "section.treat",
+      "mockY": [
+        661,
+        961
+      ],
+      "mockH": 300,
+      "buildY": 661,
+      "buildH": 300,
+      "diffYPx": 0,
+      "diffPct": 0
+    },
+    {
+      "name": "skincare",
+      "sel": "section.band",
+      "mockY": [
+        961,
+        1197
+      ],
+      "mockH": 236,
+      "buildY": 961,
+      "buildH": 236,
+      "diffYPx": 0,
+      "diffPct": 0
+    },
+    {
+      "name": "clinics",
+      "sel": "section.clinics",
+      "mockY": [
+        1197,
+        1411
+      ],
+      "mockH": 214,
+      "buildY": 1197,
+      "buildH": 214,
+      "diffYPx": 0,
+      "diffPct": 0
+    },
+    {
+      "name": "testimonials",
+      "sel": "section.testi",
+      "mockY": [
+        1411,
+        1579
+      ],
+      "mockH": 168,
+      "buildY": 1411,
+      "buildH": 168,
+      "diffYPx": 0,
+      "diffPct": 0
+    },
+    {
+      "name": "cta",
+      "sel": "section.cta",
+      "mockY": [
+        1579,
+        1642
+      ],
+      "mockH": 63,
+      "buildY": 1579,
+      "buildH": 63,
+      "diffYPx": 0,
+      "diffPct": 0
+    },
+    {
+      "name": "footer",
+      "sel": "footer.ftr",
+      "mockY": [
+        1642,
+        1786
+      ],
+      "mockH": 144,
+      "buildY": 1642,
+      "buildH": 144,
+      "diffYPx": 0,
+      "diffPct": 0
+    }
+  ],
+  "doc": {
+    "scrollH": 1786,
+    "innerW": 881,
+    "clientW": 881,
+    "scrollW": 881
+  },
+  "images": {
+    "count": 18,
+    "fromParity": 18,
+    "broken": [],
+    "zeroBox": [],
+    "rows": [
+      {
+        "src": "/img/parity/hero-portrait.jpg",
+        "alt": "Placeholder: perempuan dengan kemeja putih, menoleh ke kiri.",
+        "natural": [
+          1600,
+          701
+        ],
+        "box": [
+          881,
+          457
+        ],
+        "complete": true
+      },
+      {
+        "src": "/img/parity/about-clinic-lobby.jpg",
+        "alt": "Placeholder: lobi klinik dengan meja resepsionis kayu dan kursi rotan.",
+        "natural": [
+          1600,
+          833
+        ],
+        "box": [
+          397,
+          207
+        ],
+        "complete": true
+      },
+      {
+        "src": "/img/parity/treatment-facial.jpg",
+        "alt": "Placeholder: perawatan facial pada wajah berbaring.",
+        "natural": [
+          1200,
+          818
+        ],
+        "box": [
+          154,
+          107
+        ],
+        "complete": true
+      },
+      {
+        "src": "/img/parity/treatment-slimming.jpg",
+        "alt": "Placeholder: pijat punggung untuk body slimming.",
+        "natural": [
+          1200,
+          818
+        ],
+        "box": [
+          154,
+          107
+        ],
+        "complete": true
+      },
+      {
+        "src": "/img/parity/treatment-laser.jpg",
+        "alt": "Placeholder: alat laser diarahkan ke kulit.",
+        "natural": [
+          1200,
+          818
+        ],
+        "box": [
+          154,
+          107
+        ],
+        "complete": true
+      },
+      {
+        "src": "/img/parity/treatment-eyelash.jpg",
+        "alt": "Placeholder: close-up mata dengan pinset bulu mata.",
+        "natural": [
+          1200,
+          818
+        ],
+        "box": [
+          154,
+          107
+        ],
+        "complete": true
+      },
+      {
+        "src": "/img/parity/treatment-pmu.jpg",
+        "alt": "Placeholder: close-up bibir dengan alat permanent make up.",
+        "natural": [
+          1200,
+          818
+        ],
+        "box": [
+          154,
+          107
+        ],
+        "complete": true
+      },
+      {
+        "src": "/img/parity/skincare-still-life.jpg",
+        "alt": "Placeholder: empat botol skincare di atas alas batu dengan dedaunan.",
+        "natural": [
+          1600,
+          429
+        ],
+        "box": [
+          881,
+          236
+        ],
+        "complete": true
+      },
+      {
+        "src": "/img/parity/clinic-purwokerto.jpg",
+        "alt": "Placeholder: interior klinik, koridor dan cermin.",
+        "natural": [
+          1600,
+          547
+        ],
+        "box": [
+          191,
+          64
+        ],
+        "complete": true
+      },
+      {
+        "src": "/img/parity/clinic-banyumas.jpg",
+        "alt": "Placeholder: interior klinik, dinding kayu dan bangku.",
+        "natural": [
+          1600,
+          547
+        ],
+        "box": [
+          191,
+          64
+        ],
+        "complete": true
+      },
+      {
+        "src": "/img/parity/clinic-karawang.jpg",
+        "alt": "Placeholder: interior klinik, batu hias dan tanaman.",
+        "natural": [
+          1600,
+          547
+        ],
+        "box": [
+          191,
+          64
+        ],
+        "complete": true
+      },
+      {
+        "src": "/img/parity/clinic-solo.jpg",
+        "alt": "Placeholder: interior klinik, cermin besar dan kursi.",
+        "natural": [
+          1600,
+          547
+        ],
+        "box": [
+          191,
+          64
+        ],
+        "complete": true
+      },
+      {
+        "src": "/img/parity/ba-salsa-before.jpg",
+        "alt": "Placeholder before: wajah perempuan, crop rapat.",
+        "natural": [
+          1000,
+          784
+        ],
+        "box": [
+          89,
+          69
+        ],
+        "complete": true
+      },
+      {
+        "src": "/img/parity/ba-salsa-after.jpg",
+        "alt": "Placeholder after: frame yang sama, crop longgar.",
+        "natural": [
+          1000,
+          784
+        ],
+        "box": [
+          89,
+          69
+        ],
+        "complete": true
+      },
+      {
+        "src": "/img/parity/ba-rina-before.jpg",
+        "alt": "Placeholder before: wajah perempuan, crop rapat.",
+        "natural": [
+          1000,
+          784
+        ],
+        "box": [
+          89,
+          69
+        ],
+        "complete": true
+      },
+      {
+        "src": "/img/parity/ba-rina-after.jpg",
+        "alt": "Placeholder after: frame yang sama, crop longgar.",
+        "natural": [
+          1000,
+          784
+        ],
+        "box": [
+          89,
+          69
+        ],
+        "complete": true
+      },
+      {
+        "src": "/img/parity/ba-dewi-before.jpg",
+        "alt": "Placeholder before: wajah perempuan, crop rapat.",
+        "natural": [
+          1000,
+          784
+        ],
+        "box": [
+          89,
+          69
+        ],
+        "complete": true
+      },
+      {
+        "src": "/img/parity/ba-dewi-after.jpg",
+        "alt": "Placeholder after: frame yang sama, crop longgar.",
+        "natural": [
+          1000,
+          784
+        ],
+        "box": [
+          89,
+          69
+        ],
+        "complete": true
+      }
+    ]
+  },
+  "overflow": {
+    "375": {
+      "scrollW": 375,
+      "clientW": 375,
+      "over": 0,
+      "widest": []
+    },
+    "768": {
+      "scrollW": 768,
+      "clientW": 768,
+      "over": 0,
+      "widest": []
+    }
+  },
+  "text": {
+    "header": [
+      "VAL",
+      "BEAUTY & SLIMMING",
+      "YOUR LUXURIOUS BEAUTY",
+      "Home",
+      "About",
+      "Treatments",
+      "VALPURE Skincare",
+      "Our Clinics",
+      "Articles",
+      "Contact",
+      "ID",
+      "Book Appointment"
+    ],
+    "hero": [
+      "YOUR LUXURIOUS BEAUTY",
+      "Confidence",
+      "Looks Good",
+      "On You",
+      "Wujudkan versi terbaik dirimu bersama VAL Beauty & Slimming",
+      "dengan perawatan profesional, teknologi modern, dan solusi",
+      "kecantikan yang dipersonalisasi.",
+      "Book Appointment",
+      "Explore Treatments",
+      "Healthy",
+      "Confident",
+      "More You",
+      "Profesional",
+      "& Berpengalaman",
+      "Teknologi",
+      "Modern",
+      "Treatment Aman",
+      "& Terpercaya",
+      "Hasil Nyata",
+      "dan Personal"
+    ],
+    "about": [
+      "Watch Our Story",
+      "ABOUT US",
+      "More Than a Beauty Clinic",
+      "A Trusted Beauty Partner",
+      "VAL Beauty & Slimming hadir untuk memberikan pengalaman",
+      "kecantikan yang aman, nyaman, dan hasil yang nyata dengan",
+      "didukung oleh tenaga ahli profesional, teknologi terkini, dan",
+      "standar pelayanan terbaik.",
+      "Tentang Kami",
+      "5",
+      "Cabang di Indonesia",
+      "10K+",
+      "Pelanggan Puas",
+      "50+",
+      "Jenis Treatment",
+      "4.9/5",
+      "Rating Pelanggan"
+    ],
+    "treatments": [
+      "OUR TREATMENTS",
+      "Solusi Kecantikan Lengkap",
+      "untuk Setiap Kebutuhanmu",
+      "Mulai dari perawatan wajah, tubuh, hingga prosedur estetika modern,",
+      "semua dirancang secara personal sesuai kondisi dan tujuan kecantikanmu.",
+      "Lihat Semua Treatment",
+      "Facial &",
+      "Skin Treatment",
+      "Kulit lebih bersih, sehat, dan glowing.",
+      "Body Slimming",
+      "& Contouring",
+      "Bentuk tubuh ideal dengan teknologi modern.",
+      "Laser Hair",
+      "Removal",
+      "Kulit lebih halus dan bebas bulu.",
+      "Eyelash &",
+      "Beauty Enhancement",
+      "Tampilan lebih percaya diri setiap hari.",
+      "Permanent",
+      "Make Up",
+      "Kecantikan natural yang tahan lama."
+    ],
+    "skincare": [
+      "VALPURE SKINCARE",
+      "Science-Backed Skincare",
+      "for Healthier, Glowing Skin",
+      "VALPURE menghadirkan rangkaian skincare dengan formula",
+      "aman, lembut, dan efektif untuk berbagai jenis kulit. Dirancang",
+      "untuk merawat kulitmu setiap hari, di setiap langkah.",
+      "Lihat Semua Produk",
+      "BPOM",
+      "Tersertifikasi",
+      "Halal",
+      "Terjamin",
+      "Dermatologically",
+      "Tested",
+      "Aman untuk",
+      "Semua Jenis Kulit"
+    ],
+    "clinics": [
+      "OUR CLINICS",
+      "Temukan Klinik VAL Terdekat",
+      "di Kotamu",
+      "Lihat Semua Cabang",
+      "Purwokerto",
+      "Jl. Di Panjaitan No. 167,",
+      "Purwokerto, Jawa Tengah",
+      "Banyumas",
+      "Banyumas, Jawa Tengah",
+      "Karawang",
+      "Karawang, Jawa Barat",
+      "Solo",
+      "Surakarta, Jawa Tengah"
+    ],
+    "testimonials": [
+      "REAL STORIES, REAL BEAUTY",
+      "Kata Mereka",
+      "tentang VAL",
+      "Ribuan pelanggan telah merasakan perubahan",
+      "nyata bersama VAL Beauty & Slimming.",
+      "Lihat Semua Testimoni",
+      "before",
+      "after",
+      "\"Kulit jauh lebih bersih dan glowing.",
+      "Pelayanan sangat ramah.\"",
+      "Salsa, Purwokerto",
+      "before",
+      "after",
+      "\"Lingkar tubuh berkurang, hasilnya",
+      "terlihat dan bikin makin percaya diri.\"",
+      "Rina, Karawang",
+      "before",
+      "after",
+      "\"Jerawat berkurang dan kulit lebih",
+      "halus setelah treatment rutin.\"",
+      "Dewi, Solo"
+    ],
+    "cta": [
+      "Mulai Perjalanan Kecantikanmu Sekarang",
+      "Dapatkan konsultasi dengan tim kami dan temukan treatment yang sesuai dengan kebutuhanmu.",
+      "Book Appointment"
+    ],
+    "footer": [
+      "VAL",
+      "BEAUTY & SLIMMING",
+      "YOUR LUXURIOUS BEAUTY",
+      "Navigasi",
+      "Beranda",
+      "Tentang Kami",
+      "Layanan",
+      "VALPURE Skincare",
+      "Cabang",
+      "Promo",
+      "Artikel",
+      "Kontak",
+      "Layanan Populer",
+      "Facial Treatment",
+      "Body Slimming",
+      "Laser Hair Removal",
+      "Eyelash Extension",
+      "Permanent Make Up",
+      "Hubungi Kami",
+      "+62 812-xxxx-xxxx",
+      "hello@valbeautyslimming.com",
+      "Dapatkan update promo terbaru",
+      "© 2026 VAL Beauty & Slimming. All Rights Reserved.",
+      "Kebijakan Privasi",
+      "|",
+      "Syarat & Ketentuan"
+    ]
+  },
+  "status": 200
+}

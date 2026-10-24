@@ -1,0 +1,448 @@
+---
+import { nav } from '../data/site';
+
+interface Props {
+  /** Homepage: header menumpang di atas foto hero, latar transparan (mockup y 0–71). */
+  overlay?: boolean;
+}
+
+const { overlay = false } = Astro.props;
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href.replace(/#.*$/, '')));
+---
+
+<header class:list={['hdr', overlay && 'hdr--overlay']}>
+  <div class="hdr__inner">
+    <a class="hdr__brand" href="/">
+      <svg class="hdr__crown" viewBox="0 0 32 22" width="20" height="14" aria-hidden="true" focusable="false">
+        <path d="M2 19h28M4 17 2 6l7 5 7-9 7 9 7-5-2 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+      </svg>
+      <span class="hdr__word">VAL</span>
+      <span class="hdr__sub">Beauty &amp; Slimming</span>
+      <span class="hdr__tag" aria-hidden="true">Your Luxurious Beauty</span>
+    </a>
+
+    <nav class="hdr__nav" aria-label="Navigasi utama">
+      <ul>
+        {nav.map((item) => (
+          <li class={item.children ? 'has-dd' : ''}>
+            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+              {item.label}
+              {item.children && (
+                <svg class="hdr__caret" viewBox="0 0 13 5" width="13" height="5" aria-hidden="true" focusable="false">
+                  <path d="M1 1l5.5 3L12 1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              )}
+            </a>
+            {item.children && (
+              <div class="hdr__panel">
+                <ul>
+                  {item.children.map((c) => (
+                    <li><a href={c.href}>{c.label}</a></li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="hdr__right">
+      <a class="hdr__icon" href="/artikel/" aria-label="Cari artikel">
+        <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" focusable="false">
+          <circle cx="5" cy="5" r="3.4" /><path d="M7.6 7.6 11 11" stroke-linecap="round" />
+        </svg>
+      </a>
+      <a class="hdr__icon" href="/reservasi/" aria-label="Reservasi dan akun pelanggan">
+        <svg viewBox="0 0 12 14" width="10" height="12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" focusable="false">
+          <circle cx="6" cy="4" r="2.4" /><path d="M1.6 13c0-2.4 2-4.2 4.4-4.2S10.4 10.6 10.4 13" stroke-linecap="round" />
+        </svg>
+      </a>
+      <span class="hdr__lang" title="Situs berbahasa Indonesia">
+        <svg class="hdr__globe" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" focusable="false">
+          <circle cx="6" cy="6" r="5" /><path d="M1 6h10M6 1c2.6 2.8 2.6 7.2 0 10M6 1c-2.6 2.8-2.6 7.2 0 10" />
+        </svg>
+        ID
+        <svg class="hdr__caret" viewBox="0 0 13 5" width="9" height="4" aria-hidden="true" focusable="false">
+          <path d="M1 1l5.5 3L12 1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <a class="btn hdr__book" href="/reservasi/">
+        Book Appointment
+        <svg class="hdr__arrow" viewBox="0 0 13 8" width="13" height="8" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false">
+          <path d="M0 4h12M8.5 1 12 4 8.5 7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+
+    <details class="hdr__mobile">
+      <summary aria-label="Buka menu navigasi">
+        <span class="hdr__bars" aria-hidden="true"><i></i><i></i></span>
+        <span>Menu</span>
+      </summary>
+      <nav aria-label="Navigasi seluler">
+        <ul>
+          {nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+              {item.children && (
+                <ul class="hdr__sub">
+                  {item.children.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+                </ul>
+              )}
+            </li>
+          ))}
+          <li><a class="hdr__mobilecta" href="/reservasi/">Book Appointment</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .hdr {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--paper) 94%, transparent);
+    backdrop-filter: saturate(1.05) blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hdr__inner {
+    display: flex;
+    align-items: center;
+    gap: var(--s-4);
+    min-height: var(--header-h);
+    max-width: var(--wrap);
+    margin-inline: auto;
+    padding-inline: var(--s-4);
+  }
+
+  .hdr__brand {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    column-gap: 0.5rem;
+    text-decoration: none;
+    margin-right: auto;
+    color: var(--espresso);
+  }
+
+  .hdr__crown { color: var(--espresso); }
+
+  .hdr__word {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    font-weight: 500;
+  }
+
+  .hdr__sub {
+    grid-column: 1 / -1;
+    font-size: 0.52rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-top: 0.2rem;
+  }
+
+  .hdr__tag { display: none; }
+
+  .hdr__nav ul {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.75rem, 1.4vw, 1.6rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hdr__nav li { margin: 0; position: relative; }
+
+  .hdr__nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.82rem;
+    text-decoration: none;
+    color: var(--ink-soft);
+    padding-block: 0.5rem;
+    border-bottom: 1px solid transparent;
+    white-space: nowrap;
+  }
+
+  .hdr__nav a:hover { color: var(--ink); border-bottom-color: var(--tan); }
+
+  .hdr__nav a[aria-current='page'] {
+    color: var(--espresso);
+    border-bottom-color: var(--espresso);
+  }
+
+  .hdr__caret { color: var(--tan-ink); }
+
+  /* Dropdown: hover for mouse, focus-within for keyboard — no JS needed */
+  .hdr__panel {
+    position: absolute;
+    top: 100%;
+    left: -0.9rem;
+    min-width: 15rem;
+    padding: 0.5rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 24px 48px -34px rgb(57 42 30 / 60%);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(4px);
+    transition: opacity 140ms var(--ease), transform 140ms var(--ease), visibility 140ms;
+  }
+
+  .has-dd:hover .hdr__panel,
+  .has-dd:focus-within .hdr__panel {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .hdr__panel ul { display: grid; gap: 0.1rem; }
+
+  .hdr__panel a {
+    display: block;
+    padding: 0.5rem 0.65rem;
+    border-bottom: 0;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+  }
+
+  .hdr__panel a:hover { background: var(--sand-2); border-bottom-color: transparent; }
+
+  .hdr__right { display: flex; align-items: center; gap: 0.75rem; }
+
+  .hdr__icon {
+    display: grid;
+    place-items: center;
+    color: var(--ink-soft);
+    text-decoration: none;
+    padding: 0.35rem;
+    border-radius: 50%;
+  }
+
+  .hdr__icon:hover { color: var(--espresso); background: var(--sand-2); }
+
+  .hdr__lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .hdr__lang .hdr__globe { color: var(--tan-ink); }
+
+  .hdr__book { padding: 0.62rem 1.15rem; font-size: 0.8rem; }
+
+  .hdr__arrow { flex: 0 0 auto; }
+
+  .hdr__mobile { display: none; }
+
+  /* ---------- Parity header (homepage, angka parity-map §3) ---------- */
+  .hdr--overlay {
+    position: absolute;
+    inset: 0 0 auto;
+    background: transparent;
+    border-bottom: 0;
+    backdrop-filter: none;
+  }
+
+  .hdr--overlay .hdr__inner {
+    min-height: calc(71 * var(--u));
+    max-width: none;
+    align-items: flex-start;
+    padding: calc(15 * var(--u)) calc(32 * var(--u)) 0 calc(50 * var(--u));
+    gap: calc(32 * var(--u));
+  }
+
+  /* Posisi vertikal per elemen mengikuti ink PNG (parity-map §3.3). */
+  .hdr--overlay .hdr__brand { margin-top: calc(-12 * var(--u)); }
+  .hdr--overlay .hdr__nav { margin-top: calc(6 * var(--u)); }
+  .hdr--overlay .hdr__icon,
+  .hdr--overlay .hdr__lang { margin-top: calc(8 * var(--u)); }
+  .hdr--overlay .hdr__book { margin-top: 0; }
+
+  .hdr--overlay .hdr__brand {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    row-gap: 0;
+    column-gap: 0;
+    width: calc(86 * var(--u));
+    margin-right: 0;
+    color: #2b1d12;
+  }
+
+  .hdr--overlay .hdr__crown { width: calc(12 * var(--u)); height: calc(10 * var(--u)); margin-bottom: calc(2 * var(--u)); }
+
+  .hdr--overlay .hdr__word {
+    font-size: calc(30 * var(--u));
+    line-height: calc(22 * var(--u));
+    letter-spacing: 0.1em;
+    font-weight: 400;
+    padding-left: 0.1em; /* letter-spacing menambah ruang kanan; imbangi agar tetap simetris */
+  }
+
+  .hdr--overlay .hdr__sub {
+    grid-column: 1;
+    margin-top: calc(2 * var(--u));
+    font-size: calc(6 * var(--u));
+    letter-spacing: calc(1.55 * var(--u));
+    white-space: nowrap;
+    text-transform: uppercase;
+    color: #2b1d12;
+  }
+
+  .hdr--overlay .hdr__tag {
+    display: block;
+    margin-top: calc(1 * var(--u));
+    font-size: max(5px, calc(5 * var(--u)));
+    letter-spacing: calc(1 * var(--u));
+    white-space: nowrap;
+    text-transform: uppercase;
+    color: #2b1d12;
+  }
+
+  .hdr--overlay .hdr__nav { margin-right: auto; }
+
+  .hdr--overlay .hdr__nav ul { gap: calc(11 * var(--u)); }
+
+  .hdr--overlay .hdr__nav a {
+    font-size: max(9.4px, calc(9.4 * var(--u)));
+    font-weight: 400;
+    color: #464340;
+    padding-block: calc(4 * var(--u));
+  }
+
+  .hdr--overlay .hdr__caret { width: calc(13 * var(--u)); height: calc(5 * var(--u)); }
+
+  .hdr--overlay .hdr__right { gap: calc(16 * var(--u)); }
+
+  .hdr--overlay .hdr__icon { padding: 0; color: #464340; }
+  .hdr--overlay .hdr__icon svg { width: calc(10 * var(--u)); height: calc(10 * var(--u)); }
+  .hdr--overlay .hdr__icon:nth-child(2) svg { width: calc(8 * var(--u)); height: calc(9 * var(--u)); }
+
+  .hdr--overlay .hdr__lang {
+    font-size: max(8.5px, calc(8.5 * var(--u)));
+    letter-spacing: 0;
+    color: #464340;
+    gap: calc(6 * var(--u));
+  }
+
+  .hdr--overlay .hdr__globe { width: calc(10 * var(--u)); height: calc(11 * var(--u)); color: #6b4e33; }
+
+  .hdr--overlay .hdr__book {
+    width: calc(114 * var(--u));
+    height: calc(25 * var(--u));
+    padding: 0;
+    justify-content: center;
+    gap: calc(9 * var(--u));
+    font-size: max(8.8px, calc(8.8 * var(--u)));
+    font-weight: 500;
+    background: var(--p-espresso);
+    border-color: var(--p-espresso);
+    color: var(--p-on-espresso);
+  }
+
+  .hdr--overlay .hdr__book:hover { background: #65462a; border-color: #65462a; }
+
+  .hdr--overlay .hdr__arrow { width: calc(13 * var(--u)); height: calc(8 * var(--u)); }
+
+  @media (max-width: 1120px) {
+    .hdr__nav,
+    .hdr__right { display: none; }
+
+    .hdr__mobile { display: block; position: relative; }
+
+    .hdr__mobile summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      list-style: none;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--espresso);
+      padding: 0.5rem 0.25rem;
+    }
+
+    .hdr__mobile summary::-webkit-details-marker { display: none; }
+
+    .hdr__bars { display: grid; gap: 4px; }
+    .hdr__bars i { display: block; width: 20px; height: 1.5px; background: var(--espresso); }
+
+    .hdr__mobile nav {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 0.6rem);
+      width: min(80vw, 320px);
+      max-height: 74vh;
+      overflow-y: auto;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 24px 48px -30px rgb(57 42 30 / 55%);
+      padding: var(--s-3);
+    }
+
+    .hdr__mobile ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.1rem; }
+
+    .hdr__mobile a {
+      display: block;
+      padding: 0.65rem 0.5rem;
+      text-decoration: none;
+      font-size: 0.95rem;
+      border-bottom: 1px solid var(--paper-3);
+    }
+
+    .hdr__mobile a[aria-current='page'] { font-weight: 600; color: var(--espresso); }
+
+    .hdr__sub { margin-left: 0.75rem; border-left: 1px solid var(--line); padding-left: 0.5rem; }
+    .hdr__sub a { font-size: 0.85rem; color: var(--ink-muted); }
+
+    .hdr__mobilecta {
+      margin-top: 0.5rem;
+      border: 0 !important;
+      background: var(--espresso);
+      color: var(--paper) !important;
+      text-align: center;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem !important;
+    }
+
+  }
+
+  /* Homepage 861–1120: header overlay punya skala sendiri dan nav-nya masih muat,
+     jadi nav desktop dipertahankan (halaman lain di rentang ini pakai menu seluler). */
+  @media (min-width: 861px) and (max-width: 1120px) {
+    .hdr--overlay .hdr__nav,
+    .hdr--overlay .hdr__right { display: flex; }
+    .hdr--overlay .hdr__mobile { display: none; }
+  }
+
+  /* Di bawah 861 header homepage ikut menu seluler; foto hero tetap mulai dari y 0. */
+  @media (max-width: 860px) {
+    .hdr--overlay .hdr__inner {
+      min-height: 56px;
+      padding-inline: 20px;
+    }
+
+    .hdr--overlay .hdr__brand { width: auto; justify-items: start; }
+    .hdr--overlay .hdr__word { font-size: 22px; line-height: 1; }
+    .hdr--overlay .hdr__sub { font-size: 6px; letter-spacing: 2px; }
+    .hdr--overlay .hdr__tag { display: none; }
+    .hdr--overlay .hdr__mobile summary { color: #2b1d12; }
+  }
+</style>

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.astro/
+.tmp/
+
+# One-off QA / measurement output. Everything in .scratch/ is disposable:
+# probe screenshots, mock-vs-build crops, Lighthouse dumps, ad-hoc python.
+# Evidence that actually matters lives in docs/ and is committed there.
+.scratch/
+
+# Guard the repo root against the next probe run. Scripts in scripts/ write
+# their intermediates here with a leading dot; none of them belong in git.
+.tmp-*
+.qa*
+.view_*
+.cmp*
+

@@ -1,0 +1,102 @@
+/* VALPURE design tokens — single source for colour, type, space, motion.
+   Palette sampled from docs/mockups/mockup-homepage.png (see docs/mockups/mockup-spec.md).
+   Cream paper, espresso ink, tan accent, one near-black band. */
+
+:root {
+  /* Paper */
+  --paper: #fbf8f6;
+  --paper-2: #f7f2ee;
+  --paper-3: #f4f0ec;
+
+  /* Ink */
+  --ink: #392a1e;
+  --ink-soft: #5a4334;
+  --ink-muted: #6e655d;
+
+  /* Structure */
+  --line: #e5d8ca;
+  --line-2: #e3d4ca;
+  --espresso: #392a1e;
+  --espresso-soft: #4a3628;
+  --dark: #1b130b;
+  --dark-2: #211910;
+
+  /* Accent */
+  --sand: #ebded7;
+  --sand-2: #f0e6de;
+  /* --tan is decorative only (borders, icons); --tan-ink is the readable eyebrow tone */
+  --tan: #9f7c63;
+  --tan-ink: #8a6247;
+  --tan-soft: #c7b4a5;
+  --tan-deep: #b48a68;
+  --skin: #e6b9a2;
+
+  /* Type */
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-script: 'Caveat Variable', 'Segoe Script', 'Bradley Hand', cursive;
+
+  --step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.86rem);
+  --step-0: clamp(0.95rem, 0.92rem + 0.15vw, 1.03rem);
+  --step-1: clamp(1.12rem, 1.05rem + 0.3vw, 1.32rem);
+  --step-2: clamp(1.35rem, 1.2rem + 0.6vw, 1.75rem);
+  --step-3: clamp(1.75rem, 1.45rem + 1.3vw, 2.6rem);
+  --step-4: clamp(2.1rem, 1.65rem + 2.2vw, 3.6rem);
+  --step-5: clamp(2.6rem, 1.85rem + 3.4vw, 4.6rem);
+
+  /* Space */
+  --s-1: 0.375rem;
+  --s-2: 0.625rem;
+  --s-3: 1rem;
+  --s-4: 1.5rem;
+  --s-5: 2.25rem;
+  --s-6: 3.5rem;
+  --s-7: 5rem;
+  --s-8: 7rem;
+
+  /* Layout */
+  --measure: 60ch;
+  --wrap: 1240px;
+  --wrap-narrow: 760px;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --radius-pill: 999px;
+  --header-h: 84px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* Parity scale — 1 unit = 1 px pada mockup 881 px.
+     Semua angka di docs/mockups/parity-map.md ditulis pada lebar 881, jadi
+     `calc(50.5 * var(--u))` = 50,5 px di 881 dan 82,5 px di 1440 (rasio 1,634).
+     Dipakai homepage + header/footer bersama; halaman lain tetap pakai --step-*. */
+  --u: 0.11351vw;
+
+  /* Warna hasil sampling PNG (parity-map §2.1). Tujuh warna yang gagal WCAG AA
+     diganti versi lebih gelap dari §11.1 — hue sama, paritas visual tetap. */
+  --p-paper: #fbf8f6;
+  --p-paper-2: #f5f1ee;
+  --p-band: #1b130b;
+  --p-cta: #ecdfd8;
+  --p-ink: #0b0b0c;
+  --p-ink-body: #716a65;
+  --p-ink-band: #c4bfb8;
+  --p-card: #fdfcfb;
+  --p-card-testi: #faf4ef;
+  --p-line: #e5dbd4;
+  --p-espresso: #7b5732;
+  --p-on-espresso: #eee4d4;
+  --p-sand-pill: #d5ae87;
+  --p-on-sand: #4f3a2b;
+  --p-tan-band: #b69a75;
+  --p-star: #f0b85b;
+  --p-eyebrow-hero: #7d5c3e;
+  --p-eyebrow-about: #7e6e61;
+  --p-eyebrow-testi: #7c6b5c;
+  --p-eyebrow-treat: #674d33;
+  --p-eyebrow-clinic: #6b4e33;
+  --p-card-desc: #757373;
+  --p-card-addr: #767373;
+  --p-footer-link: #716e6d;
+  --p-testi-name: #6f6862;
+}

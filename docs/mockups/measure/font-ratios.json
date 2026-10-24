@@ -1,0 +1,26 @@
+{
+ "fraunces": {
+  "cap_ratio": 0.7,
+  "x_ratio": 0.47,
+  "digit_ratio": 0.72,
+  "asc_ratio": 0.75,
+  "desc_ratio": 0.71,
+  "asc_desc_ratio": 0.94
+ },
+ "inter": {
+  "cap_ratio": 0.73,
+  "x_ratio": 0.55,
+  "digit_ratio": 0.73,
+  "asc_ratio": 0.74,
+  "desc_ratio": 0.76,
+  "asc_desc_ratio": 0.95
+ },
+ "caveat": {
+  "cap_ratio": 0.78,
+  "x_ratio": 0.33,
+  "digit_ratio": 0.57,
+  "asc_ratio": 0.47,
+  "desc_ratio": 0.59,
+  "asc_desc_ratio": 0.88
+ }
+}

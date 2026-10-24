@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import { team, branches, waLink } from '../data/site';
+---
+
+<Base
+  title="Tim & Dokter"
+  description="Praktik VALPURE dipimpin dr. Vincensia Valentine sebagai dokter penanggung jawab, dengan tim di lima cabang."
+>
+
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Tim</p>
+    <h1>Yang menangani, bukan yang menjual.</h1>
+    <p class="lede">
+      Setiap tindakan di VALPURE berada di bawah tanggung jawab dokter penanggung jawab. Konsultasi, rencana,
+      dan evaluasi ditangani orang yang sama yang bertanggung jawab atas hasilnya.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <article class="lead">
+      <div class="lead__art" aria-hidden="true">
+        <svg viewBox="0 0 240 300" role="presentation" focusable="false">
+          <rect width="240" height="300" fill="var(--paper-3)" />
+          <circle cx="120" cy="112" r="44" fill="none" stroke="var(--espresso)" stroke-width="1.3" />
+          <path d="M120 156c-38 0-66 26-72 68h144c-6-42-34-68-72-68z" fill="none" stroke="var(--espresso)" stroke-width="1.3" />
+          <path d="M120 68v88" stroke="var(--tan)" stroke-width="1" opacity="0.7" />
+          <path d="M76 112h88" stroke="var(--tan)" stroke-width="1" opacity="0.7" />
+        </svg>
+      </div>
+      <div class="lead__body">
+        {team.map((m) => (
+          <div>
+            <p class="eyebrow">{m.role}</p>
+            <h2>{m.name}</h2>
+            <p>{m.note}</p>
+            <p class="src">{m.source}</p>
+            <p class="honest">
+              Gelar spesialisasi, nomor izin praktik, dan riwayat pendidikan tidak dipublikasikan di kanal
+              resmi mana pun. Kami tidak menuliskannya di sini sampai ada sumber yang bisa dikutip.
+            </p>
+          </div>
+        ))}
+      </div>
+    </article>
+
+    <h2 class="sub">Lokasi praktik</h2>
+    <ul class="branchteam">
+      {branches.map((b) => (
+        <li>
+          <h3>{b.city}</h3>
+          <p class="small">{b.role}</p>
+          <a class="small wa" href={waLink(b.wa, `Halo VALPURE ${b.city}, saya ingin bertanya soal jadwal dokter.`)} rel="noopener noreferrer" target="_blank">
+            Tanya jadwal via WhatsApp
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <p class="note">
+      Jadwal dokter berbeda per cabang dan berubah tiap bulan. Konfirmasi lewat WhatsApp cabang yang kamu pilih
+      sebelum datang, supaya tidak menunggu.
+    </p>
+  </div>
+</section>
+
+<section class="section section--sand cta">
+  <div class="wrap cta">
+    <div>
+      <h2>Konsultasi dengan tim medis.</h2>
+      <p class="lede">Pilih cabang terdekat dan waktu yang tersedia.</p>
+    </div>
+    <a class="btn btn--on-dark" href="/reservasi">Buat Reservasi</a>
+  </div>
+</section>
+
+</Base>
+
+<style>
+  .page-head { background: var(--paper-2); border-bottom: 1px solid var(--line); padding-block: var(--s-7) var(--s-6); }
+
+  .lead { display: grid; grid-template-columns: 240px 1fr; gap: var(--s-5); align-items: start; }
+  .lead__art svg { width: 100%; height: auto; border: 1px solid var(--line); }
+  .lead h2 { margin-bottom: var(--s-2); }
+  .lead p { color: var(--ink-soft); }
+  .src { font-size: var(--step--1); color: var(--ink-muted); font-style: italic; }
+  .honest { font-size: var(--step--1); color: var(--ink-muted); border-left: 2px solid var(--tan); padding-left: var(--s-3); }
+
+  .sub { margin-top: var(--s-7); }
+
+  .branchteam {
+    list-style: none;
+    padding: 0;
+    margin: var(--s-4) 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: var(--s-4);
+  }
+
+  .branchteam li { border-top: 1px solid var(--line); padding-top: var(--s-3); }
+  .branchteam h3 { font-size: var(--step-1); margin-bottom: 0.2rem; }
+  .small { font-size: var(--step--1); color: var(--ink-muted); margin: 0; }
+  .wa { display: inline-block; margin-top: 0.4rem; color: var(--espresso); }
+  .note { margin-top: var(--s-5); max-width: var(--measure); }
+
+  .cta { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--s-5); }
+  .cta h2 { color: var(--ink); }
+  .cta .lede { color: var(--ink-soft); }
+
+  @media (max-width: 780px) {
+    .lead { grid-template-columns: 1fr; }
+    .lead__art { max-width: 200px; }
+    .cta { grid-template-columns: 1fr; }
+  }
+</style>

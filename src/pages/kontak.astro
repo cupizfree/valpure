@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import { branches, site, waLink } from '../data/site';
+---
+
+<Base
+  title="Cabang & Kontak"
+  description="Lima cabang VALPURE: Purwokerto, Banyumas, Kroya, Karawang, dan Solo. Alamat lengkap, nomor WhatsApp per cabang, buka setiap hari 09.00-19.00 WIB."
+>
+
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Cabang &amp; Kontak</p>
+    <h1>Lima kota, satu standar.</h1>
+    <p class="lede">
+      Purwokerto sebagai klinik pusat, dengan cabang di Banyumas, Kroya, Karawang, dan Solo.
+      Setiap cabang punya nomor WhatsApp sendiri — pesan masuk ke orang yang ada di lokasi itu.
+    </p>
+    <p class="hours"><strong>Jam operasional:</strong> {site.hours}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="branches">
+      {branches.map((b) => (
+        <article class="branch">
+          <p class="eyebrow">{b.role}</p>
+          <h2>{b.city}</h2>
+          <dl>
+            <div>
+              <dt>Alamat</dt>
+              <dd>
+                {b.address ?? <span class="noaddr">Alamat jalan tidak dipublikasikan. Hubungi WhatsApp untuk petunjuk lokasi.</span>}
+                {b.landmark && <span class="landmark">({b.landmark})</span>}
+              </dd>
+            </div>
+            <div>
+              <dt>WhatsApp</dt>
+              <dd><a href={waLink(b.wa, `Halo VALPURE ${b.city}, saya ingin bertanya.`)} rel="noopener noreferrer" target="_blank">{b.waDisplay}</a></dd>
+            </div>
+            <div>
+              <dt>Jam buka</dt>
+              <dd>{site.hours}</dd>
+            </div>
+          </dl>
+          <div class="branch__actions">
+            <a class="btn" href={waLink(b.wa, `Halo VALPURE ${b.city}, saya ingin bertanya.`)} rel="noopener noreferrer" target="_blank">Chat WhatsApp</a>
+            <a class="btn btn--ghost" href={`/reservasi?cabang=${b.city}`}>Reservasi</a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="channels">
+      <h2>Kanal resmi</h2>
+      <p>
+        Semua komunikasi resmi VALPURE hanya melalui kanal di bawah. Hati-hati terhadap akun yang mengaku
+        mewakili klinik di luar daftar ini.
+      </p>
+      <ul>
+        {site.socials.map((s) => (
+          <li>
+            <span class="channels__label">{s.label}</span>
+            <a href={s.href} target="_blank" rel="noopener noreferrer nofollow">{s.handle}</a>
+          </li>
+        ))}
+      </ul>
+      <p class="note">
+        WhatsApp di atas adalah nomor chat, bukan nomor telepon. Untuk konsultasi medis, datang langsung
+        atau buat reservasi lebih dulu.
+      </p>
+    </div>
+  </div>
+</section>
+
+</Base>
+
+<style>
+  .page-head { background: var(--paper-2); border-bottom: 1px solid var(--line); padding-block: var(--s-7) var(--s-6); }
+  .hours { margin-top: var(--s-4); font-size: var(--step-0); color: var(--ink-soft); }
+
+  .branches {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: var(--s-4);
+  }
+
+  .branch {
+    border: 1px solid var(--line);
+    background: var(--paper);
+    padding: var(--s-5);
+    display: grid;
+    align-content: start;
+    gap: var(--s-2);
+  }
+
+  .branch h2 { margin: 0; }
+
+  .branch dl { margin: var(--s-2) 0 var(--s-3); display: grid; gap: var(--s-2); }
+  .branch dl div { display: grid; grid-template-columns: 6.5rem 1fr; gap: var(--s-2); border-top: 1px solid var(--paper-3); padding-top: 0.45rem; }
+  .branch dt { font-size: var(--step--1); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); }
+  .branch dd { margin: 0; font-size: var(--step-0); color: var(--ink-soft); }
+  .branch dd a { color: var(--espresso); }
+  .landmark { display: block; font-size: var(--step--1); color: var(--ink-muted); }
+  .noaddr { color: var(--ink-muted); font-size: var(--step--1); }
+
+  .branch__actions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+
+  .channels { margin-top: var(--s-7); max-width: var(--wrap-narrow); }
+  .channels ul { list-style: none; padding: 0; margin: var(--s-3) 0; display: grid; gap: var(--s-2); }
+  .channels li { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 0.5rem; }
+  .channels__label { font-size: var(--step--1); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); min-width: 8rem; }
+
+  @media (max-width: 640px) {
+    .branch dl div { grid-template-columns: 1fr; gap: 0; }
+  }
+</style>

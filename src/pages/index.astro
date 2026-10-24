@@ -1,0 +1,1335 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+
+// Semua teks & angka di halaman ini disalin verbatim dari docs/mockups/mockup-homepage.png
+// (keputusan CEO di CUP-10: aturan "hanya data terverifikasi" tidak berlaku di homepage).
+// Ukuran/posisi mengikuti docs/mockups/parity-map.md; 1 unit = 1 px pada lebar 881.
+
+// Kartu treatment: judul & deskripsi verbatim PNG, tujuan tautan ke halaman layanan
+// yang benar-benar ada (tidak mengarang layanan baru).
+const treatments = [
+  { title: ['Facial &', 'Skin Treatment'], desc: 'Kulit lebih bersih, sehat, dan glowing.', href: '/layanan/kulit/', img: 'treatmentFacial2' },
+  { title: ['Body Slimming', '& Contouring'], desc: 'Bentuk tubuh ideal dengan teknologi modern.', href: '/layanan/slimming/', img: 'treatmentSlimming2' },
+  { title: ['Laser Hair', 'Removal'], desc: 'Kulit lebih halus dan bebas bulu.', href: '/layanan/hair-beauty/', img: 'treatmentLaser2' },
+  { title: ['Eyelash &', 'Beauty Enhancement'], desc: 'Tampilan lebih percaya diri setiap hari.', href: '/layanan/hair-beauty/', img: 'treatmentEyelash2' },
+  { title: ['Permanent', 'Make Up'], desc: 'Kecantikan natural yang tahan lama.', href: '/layanan/', img: 'treatmentPmu2' },
+];
+
+const clinics = [
+  { city: 'Purwokerto', lines: ['Jl. Di Panjaitan No. 167,', 'Purwokerto, Jawa Tengah'], img: 'clinicPurwokerto2', slug: 'purwokerto' },
+  { city: 'Banyumas', lines: ['Banyumas, Jawa Tengah'], img: 'clinicBanyumas2', slug: 'banyumas' },
+  { city: 'Karawang', lines: ['Karawang, Jawa Barat'], img: 'clinicKarawang2', slug: 'karawang' },
+  { city: 'Solo', lines: ['Surakarta, Jawa Tengah'], img: 'clinicSolo2', slug: 'solo' },
+];
+
+const testimonials = [
+  {
+    before: 'baSalsaBefore',
+    after: 'baSalsaAfter',
+    quote: ['"Kulit jauh lebih bersih dan glowing.', 'Pelayanan sangat ramah."'],
+    name: 'Salsa, Purwokerto',
+  },
+  {
+    before: 'baRinaBefore',
+    after: 'baRinaAfter',
+    quote: ['"Lingkar tubuh berkurang, hasilnya', 'terlihat dan bikin makin percaya diri."'],
+    name: 'Rina, Karawang',
+  },
+  {
+    before: 'baDewiBefore',
+    after: 'baDewiAfter',
+    quote: ['"Jerawat berkurang dan kulit lebih', 'halus setelah treatment rutin."'],
+    name: 'Dewi, Solo',
+  },
+];
+
+const stats = [
+  { value: '5', label: 'Cabang di Indonesia' },
+  { value: '10K+', label: 'Pelanggan Puas' },
+  { value: '50+', label: 'Jenis Treatment' },
+  { value: '4.9/5', label: 'Rating Pelanggan' },
+];
+
+const badges = [
+  { icon: 'bpom', lines: ['BPOM', 'Tersertifikasi'] },
+  { icon: 'halal', lines: ['Halal', 'Terjamin'] },
+  { icon: 'derma', lines: ['Dermatologically', 'Tested'] },
+  { icon: 'skin', lines: ['Aman untuk', 'Semua Jenis Kulit'] },
+];
+
+const features = [
+  { icon: 'person', lines: ['Profesional', '& Berpengalaman'] },
+  { icon: 'petal', lines: ['Teknologi', 'Modern'] },
+  { icon: 'shield', lines: ['Treatment Aman', '& Terpercaya'] },
+  { icon: 'hex', lines: ['Hasil Nyata', 'dan Personal'] },
+];
+---
+
+<Base
+  title="VAL Beauty & Slimming"
+  description="Klinik kecantikan & slimming VAL: facial, body slimming, laser, eyelash, dan permanent make up. Konsultasi dulu, treatment kemudian."
+  overlayHeader
+>
+
+<!-- 1. Hero [0, 457) -->
+<section class="hero">
+  <div class="hero__photo">
+    <Photo name="heroPortrait" loading="eager" width={1600} height={701} sizes="100vw" />
+  </div>
+
+  <div class="hero__copy">
+    <p class="hero__eyebrow">YOUR LUXURIOUS BEAUTY</p>
+    <h1>Confidence<br />Looks Good<br />On You</h1>
+    <p class="hero__lede">
+      Wujudkan versi terbaik dirimu bersama VAL Beauty &amp; Slimming <br />
+      dengan perawatan profesional, teknologi modern, dan solusi <br />
+      kecantikan yang dipersonalisasi.
+    </p>
+    <div class="hero__actions">
+      <a class="hero__pill" href="/reservasi/">
+        Book Appointment
+        <svg viewBox="0 0 13 8" width="13" height="8" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false">
+          <path d="M0 4h12M8.5 1 12 4 8.5 7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+      <a class="hero__explore" href="/layanan/">
+        Explore Treatments
+        <span class="hero__play" aria-hidden="true">
+          <svg viewBox="0 0 7 9" width="7" height="9" aria-hidden="true" focusable="false"><path d="M0 0l7 4.5L0 9z" fill="currentColor" /></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <p class="hero__script">Healthy<br />Confident<br />More You</p>
+
+  <ul class="hero__strip">
+    {features.map((f) => (
+      <li>
+        <svg viewBox="0 0 24 24" width="21" height="22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          {f.icon === 'person' && <><circle cx="12" cy="7.5" r="4" /><path d="M3.5 22c0-4.7 3.8-8.5 8.5-8.5s8.5 3.8 8.5 8.5" /></>}
+          {f.icon === 'petal' && <><path d="M12 2.5c2 3 2 6.5 0 9.5-2-3-2-6.5 0-9.5Z" /><path d="M12 21.5c-2-3-2-6.5 0-9.5 2 3 2 6.5 0 9.5Z" /><path d="M2.5 12c3-2 6.5-2 9.5 0-3 2-6.5 2-9.5 0Z" /><path d="M21.5 12c-3 2-6.5 2-9.5 0 3-2 6.5-2 9.5 0Z" /></>}
+          {f.icon === 'shield' && <><path d="M12 2.5 20 5.5v6c0 5-3.4 8.6-8 10.5-4.6-1.9-8-5.5-8-10.5v-6l8-3Z" /><path d="m8.6 12.2 2.4 2.4 4.4-4.6" /></>}
+          {f.icon === 'hex' && <><path d="M12 2.2 20.5 7v10L12 21.8 3.5 17V7L12 2.2Z" /><path d="m8.6 12.2 2.4 2.4 4.4-4.6" /></>}
+        </svg>
+        <span>{f.lines[0]}<br />{f.lines[1]}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<!-- 2. About [457, 661) -->
+<section class="about">
+  <div class="about__media">
+    <div class="about__photo">
+      <Photo name="aboutLobby" width={1600} height={833} sizes="(max-width: 900px) 100vw, 45vw" />
+    </div>
+    <a class="about__story" href="/tentang/">
+      <span class="about__storyplay" aria-hidden="true">
+        <svg viewBox="0 0 7 9" width="7" height="9" aria-hidden="true" focusable="false"><path d="M0 0l7 4.5L0 9z" fill="currentColor" /></svg>
+      </span>
+      <span class="about__storytext">Watch Our Story</span>
+    </a>
+  </div>
+
+  <div class="about__body">
+    <div class="about__text">
+      <p class="about__eyebrow">ABOUT US</p>
+      <h2>More Than a Beauty Clinic<br />A Trusted Beauty Partner</h2>
+      <p class="about__p">
+        VAL Beauty &amp; Slimming hadir untuk memberikan pengalaman <br />
+        kecantikan yang aman, nyaman, dan hasil yang nyata dengan <br />
+        didukung oleh tenaga ahli profesional, teknologi terkini, dan <br />
+        standar pelayanan terbaik.
+      </p>
+      <a class="about__link" href="/tentang/">
+        Tentang Kami
+        <svg viewBox="0 0 13 8" width="13" height="8" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false">
+          <path d="M0 4h12M8.5 1 12 4 8.5 7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+
+    <ul class="about__stats">
+      {stats.map((s) => (
+        <li>
+          <strong>{s.value}</strong>
+          <span>{s.label}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<!-- 3. Treatments [661, 961) -->
+<section class="treat" id="treatments">
+  <div class="treat__head">
+    <div>
+      <p class="treat__eyebrow">OUR TREATMENTS</p>
+      <h2>Solusi Kecantikan Lengkap<br />untuk Setiap Kebutuhanmu</h2>
+    </div>
+    <div class="treat__side">
+      <p>Mulai dari perawatan wajah, tubuh, hingga prosedur estetika modern, <br />semua dirancang secara personal sesuai kondisi dan tujuan kecantikanmu.</p>
+      <a class="link-arrow" href="/layanan/">
+        Lihat Semua Treatment
+        <svg viewBox="0 0 13 8" width="13" height="8" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false">
+          <path d="M0 4h12M8.5 1 12 4 8.5 7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <ul class="tcards">
+    {treatments.map((c) => (
+      <li class="tcard">
+        <div class="tcard__photo">
+          <Photo name={c.img} width={1200} height={818} sizes="(max-width: 700px) 90vw, 18vw" />
+        </div>
+        <div class="tcard__body">
+          <h3><a href={c.href}>{c.title[0]}<br />{c.title[1]}</a></h3>
+          <p>{c.desc}</p>
+          <a class="tcard__arrow" href={c.href} aria-label={`Selengkapnya: ${c.title.join(' ')}`}>
+            <svg viewBox="0 0 13 8" width="12" height="7" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false">
+              <path d="M0 4h12M8.5 1 12 4 8.5 7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<!-- 4. VALPURE Skincare band [961, 1197) -->
+<section class="band" id="skincare-band">
+  <div class="band__bg">
+    <Photo name="skincareStill" width={1600} height={429} sizes="100vw" />
+  </div>
+
+  <div class="band__grid">
+    <div class="band__copy">
+      <p class="band__eyebrow">VALPURE SKINCARE</p>
+      <h2>Science-Backed Skincare<br />for Healthier, Glowing Skin</h2>
+      <p class="band__p">
+        VALPURE menghadirkan rangkaian skincare dengan formula <br />
+        aman, lembut, dan efektif untuk berbagai jenis kulit. Dirancang <br />
+        untuk merawat kulitmu setiap hari, di setiap langkah.
+      </p>
+      <a class="band__pill" href="/produk/">
+        Lihat Semua Produk
+        <svg viewBox="0 0 13 8" width="13" height="8" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false">
+          <path d="M0 4h12M8.5 1 12 4 8.5 7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+
+    <ul class="band__badges">
+      {badges.map((b) => (
+        <li>
+          <span class="band__ring" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              {b.icon === 'bpom' && <><path d="M4.5 6.5V4a3.5 3.5 0 0 1 7 0v2.5" /><rect x="3" y="6.5" width="10" height="7.5" rx="2" /><path d="M6.3 10.2c.8-.9 2.6-.9 3.4 0" /></>}
+              {b.icon === 'halal' && <><path d="M8 1.8 14 5v3.4c0 3-2.4 5.2-6 6.4-3.6-1.2-6-3.4-6-6.4V5l6-3.2Z" /><path d="M8 5.4c-.9 1-1.4 2-1.4 3 0 1 .6 1.8 1.4 1.8s1.4-.8 1.4-1.8c0-1-.5-2-1.4-3Z" /></>}
+              {b.icon === 'derma' && <><circle cx="8" cy="5.6" r="2.6" /><path d="M2.6 14.4c0-2.9 2.4-5 5.4-5s5.4 2.1 5.4 5" /><path d="m10.6 10.9 1.2 1.2 2-2.2" /></>}
+              {b.icon === 'skin' && <><circle cx="8" cy="8" r="5.6" /><path d="M5.6 7.2h.1M10.3 7.2h.1M5.9 10.2c1.2 1 3 1 4.2 0" /></>}
+            </svg>
+          </span>
+          <span class="band__badgetext">
+            <span>{b.lines[0]}</span>
+            <span>{b.lines[1]}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<!-- 5. Clinics [1197, 1411) -->
+<section class="clinics" id="clinics">
+  <div class="clinics__head">
+    <div>
+      <p class="clinics__eyebrow">OUR CLINICS</p>
+      <h2>Temukan Klinik VAL Terdekat<br />di Kotamu</h2>
+    </div>
+    <a class="clinics__all" href="/cabang/">
+      Lihat Semua Cabang
+      <svg viewBox="0 0 13 8" width="13" height="8" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false">
+        <path d="M0 4h12M8.5 1 12 4 8.5 7" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </a>
+  </div>
+
+  <ul class="ccards">
+    {clinics.map((c) => (
+      <li class="ccard">
+        <div class="ccard__photo">
+          <Photo name={c.img} width={1600} height={547} sizes="(max-width: 700px) 90vw, 22vw" />
+        </div>
+        <div class="ccard__body">
+          <h3><a href={`/cabang/#${c.slug}`}>{c.city}</a></h3>
+          <p>{c.lines.map((l) => <span>{l}</span>)}</p>
+        </div>
+        <a class="ccard__arrow" href={`/cabang/#${c.slug}`} aria-label={`Detail cabang ${c.city}`}>
+          <svg viewBox="0 0 13 8" width="14" height="8" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false">
+            <path d="M0 4h12M8.5 1 12 4 8.5 7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <a class="clinics__next" href="/cabang/" aria-label="Cabang berikutnya">
+    <svg viewBox="0 0 12 17" width="12" height="17" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false">
+      <path d="M2 1.5 10 8.5 2 15.5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </a>
+</section>
+
+<!-- 6. Testimonials [1411, 1579) -->
+<section class="testi" id="testimonials">
+  <div class="testi__intro">
+    <p class="testi__eyebrow">REAL STORIES, REAL BEAUTY</p>
+    <h2>Kata Mereka<br />tentang VAL</h2>
+    <p class="testi__p">Ribuan pelanggan telah merasakan perubahan <br />nyata bersama VAL Beauty &amp; Slimming.</p>
+    <a class="testi__link" href="/kontak/">
+      Lihat Semua Testimoni
+      <svg viewBox="0 0 13 8" width="13" height="8" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false">
+        <path d="M0 4h12M8.5 1 12 4 8.5 7" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </a>
+  </div>
+
+  <ul class="titems">
+    {testimonials.map((t) => (
+      <li class="titem">
+        <div class="titem__photos">
+          <div class="titem__half">
+            <Photo name={t.before} width={1000} height={784} sizes="(max-width: 700px) 45vw, 10vw" />
+            <span class="titem__chip">before</span>
+          </div>
+          <div class="titem__half">
+            <Photo name={t.after} width={1000} height={784} sizes="(max-width: 700px) 45vw, 10vw" />
+            <span class="titem__chip">after</span>
+          </div>
+        </div>
+        <div class="titem__body">
+          <blockquote>
+            <p>{t.quote[0]} <br />{t.quote[1]}</p>
+          </blockquote>
+          <p class="titem__stars" role="img" aria-label="5 dari 5 bintang">
+            {Array.from({ length: 5 }).map(() => (
+              <svg viewBox="0 0 20 19" width="19" height="19" fill="currentColor" aria-hidden="true" focusable="false">
+                <path d="m10 0 2.6 6.3 6.8.6-5.2 4.5 1.6 6.6L10 14.3 4.2 18l1.6-6.6L.6 6.9l6.8-.6z" />
+              </svg>
+            ))}
+          </p>
+          <p class="titem__name">{t.name}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<!-- 7. CTA [1579, 1642) -->
+<section class="cta">
+  <div class="cta__copy">
+    <h2>Mulai Perjalanan Kecantikanmu Sekarang</h2>
+    <p>Dapatkan konsultasi dengan tim kami dan temukan treatment yang sesuai dengan kebutuhanmu.</p>
+  </div>
+  <a class="cta__pill" href="/reservasi/">
+    Book Appointment
+    <svg viewBox="0 0 13 8" width="13" height="8" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true" focusable="false">
+      <path d="M0 4h12M8.5 1 12 4 8.5 7" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </a>
+</section>
+
+</Base>
+
+<style>
+  /* ============================================================
+     Homepage parity 881 px — semua angka dari docs/mockups/parity-map.md
+     Tinggi section dipatok supaya batas y (71/457/661/961/1197/1411/1579/1642)
+     tidak bergeser oleh wrapping teks.
+     ============================================================ */
+
+  /* ---------- 1. Hero ---------- */
+  .hero {
+    position: relative;
+    height: calc(386 * var(--u));
+    margin-top: calc(71 * var(--u));
+    background: #e9e0da;
+    overflow: hidden;
+  }
+
+  .hero__photo { position: absolute; inset: calc(-71 * var(--u)) 0 0; }
+  .hero__photo :global(figure) { height: 100%; margin: 0; background: none; }
+  .hero__photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 70% 42%; }
+
+  .hero__copy {
+    position: absolute;
+    left: calc(86 * var(--u));
+    top: 0;
+    width: calc(320 * var(--u));
+    padding-top: calc(13 * var(--u));
+  }
+
+  .hero__eyebrow {
+    margin: 0;
+    font-size: calc(8.5 * var(--u));
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: calc(3.36 * var(--u));
+    color: var(--p-eyebrow-hero);
+  }
+
+  .hero h1 {
+    margin: calc(14 * var(--u)) 0 0;
+    font-size: calc(46 * var(--u));
+    line-height: calc(48 * var(--u));
+    letter-spacing: 0;
+    font-weight: 400;
+    color: var(--p-ink);
+    font-variation-settings: 'SOFT' 0, 'WONK' 0;
+    text-wrap: nowrap;
+  }
+
+  .hero__lede {
+    margin: calc(6 * var(--u)) 0 0;
+    width: calc(296 * var(--u));
+    font-size: calc(9.3 * var(--u));
+    line-height: calc(14.5 * var(--u));
+    letter-spacing: calc(0.27 * var(--u));
+    color: #665f5a;
+  }
+
+  .hero__actions {
+    display: flex;
+    align-items: center;
+    gap: calc(24 * var(--u));
+    margin-top: calc(21 * var(--u));
+  }
+
+  .hero__pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(11 * var(--u));
+    width: calc(133 * var(--u));
+    height: calc(30 * var(--u));
+    border-radius: calc(15 * var(--u));
+    background: var(--p-espresso);
+    color: var(--p-on-espresso);
+    font-size: calc(9 * var(--u));
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .hero__pill:hover { background: #65462a; }
+  .hero__pill svg { width: calc(13 * var(--u)); height: calc(8 * var(--u)); }
+
+  .hero__explore {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(9 * var(--u));
+    font-size: calc(10.5 * var(--u));
+    font-weight: 500;
+    color: #2b1d12;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .hero__play {
+    display: grid;
+    place-items: center;
+    width: calc(21 * var(--u));
+    height: calc(21 * var(--u));
+    border-radius: 50%;
+    border: 1px solid #6b4e33;
+    color: #6b4e33;
+  }
+
+  .hero__play svg { width: calc(6 * var(--u)); height: calc(8 * var(--u)); margin-left: calc(1 * var(--u)); }
+  .hero__explore:hover .hero__play { background: var(--p-espresso); color: #fff; border-color: var(--p-espresso); }
+
+  .hero__script {
+    position: absolute;
+    right: calc(44 * var(--u));
+    top: calc(119 * var(--u));
+    margin: 0;
+    font-family: var(--font-script);
+    font-size: calc(22 * var(--u));
+    line-height: calc(41 * var(--u));
+    color: #6a4a2e;
+    text-align: left;
+    /* Foto aset punya rambut gelap di area ini (PNG mockup di area sama berisi
+       dinding krem). Halo tipis menjaga keterbacaan tanpa memindahkan blok. */
+    text-shadow:
+      0 0 calc(6 * var(--u)) rgb(255 247 238 / 90%),
+      0 0 calc(16 * var(--u)) rgb(255 247 238 / 85%);
+  }
+
+  .hero__strip {
+    position: absolute;
+    left: calc(52 * var(--u));
+    top: calc(303 * var(--u));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+  }
+
+  .hero__strip li {
+    width: calc(97 * var(--u));
+    margin: 0;
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    color: #5a4334;
+  }
+
+  .hero__strip svg { width: calc(21 * var(--u)); height: calc(22 * var(--u)); color: #5a4334; }
+
+  .hero__strip span {
+    margin-top: calc(11 * var(--u));
+    font-size: calc(8 * var(--u));
+    line-height: calc(12 * var(--u));
+    color: #504c49;
+  }
+
+  /* ---------- 2. About ---------- */
+  .about {
+    display: grid;
+    grid-template-columns: calc(397 * var(--u)) 1fr;
+    height: calc(204 * var(--u));
+    background: var(--p-paper);
+    overflow: hidden;
+  }
+
+  .about__media { position: relative; height: 100%; }
+
+  .about__photo { height: 100%; }
+  .about__photo :global(figure) { height: 100%; margin: 0; background: none; }
+  .about__photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+
+  .about__story {
+    position: absolute;
+    left: calc(30 * var(--u));
+    bottom: calc(15 * var(--u));
+    display: inline-flex;
+    align-items: center;
+    gap: calc(4 * var(--u));
+    text-decoration: none;
+    color: #fff;
+  }
+
+  .about__storyplay {
+    display: grid;
+    place-items: center;
+    width: calc(24 * var(--u));
+    height: calc(24 * var(--u));
+    border-radius: 50%;
+    background: #fff;
+    color: #2b1d12;
+  }
+
+  .about__storyplay svg { width: calc(7 * var(--u)); height: calc(9 * var(--u)); margin-left: calc(1 * var(--u)); }
+
+  .about__storytext {
+    display: inline-flex;
+    align-items: center;
+    height: calc(20 * var(--u));
+    padding-inline: calc(10 * var(--u));
+    border-radius: calc(10 * var(--u));
+    background: rgb(43 29 18 / 55%);
+    font-size: calc(8 * var(--u));
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  .about__body {
+    display: grid;
+    grid-template-columns: calc(268 * var(--u)) calc(142 * var(--u));
+    column-gap: calc(21 * var(--u));
+    padding: calc(24 * var(--u)) 0 0 calc(35 * var(--u));
+  }
+
+  .about__eyebrow {
+    margin: 0;
+    font-size: calc(7.5 * var(--u));
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: calc(1.84 * var(--u));
+    color: var(--p-eyebrow-about);
+  }
+
+  .about h2 {
+    margin: calc(14 * var(--u)) 0 0;
+    font-size: calc(21.8 * var(--u));
+    line-height: calc(29 * var(--u));
+    letter-spacing: calc(-0.47 * var(--u));
+    font-weight: 400;
+    color: #010101;
+    text-wrap: nowrap;
+  }
+
+  .about__p {
+    margin: calc(6 * var(--u)) 0 0;
+    width: calc(272 * var(--u));
+    font-size: calc(9.3 * var(--u));
+    line-height: calc(13 * var(--u));
+    color: #6f6d6a;
+  }
+
+  .about__link {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(6 * var(--u));
+    margin-top: calc(9 * var(--u));
+    font-size: calc(11 * var(--u));
+    font-weight: 500;
+    color: #2b1d12;
+    text-decoration: none;
+  }
+
+  .about__link svg { width: calc(13 * var(--u)); height: calc(8 * var(--u)); }
+  .about__link:hover { text-decoration: underline; }
+
+  .about__stats {
+    list-style: none;
+    margin: calc(23 * var(--u)) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+    row-gap: calc(23 * var(--u));
+    column-gap: calc(8 * var(--u));
+  }
+
+  .about__stats li {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .about__stats strong {
+    font-size: calc(15.5 * var(--u));
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: calc(1.25 * var(--u));
+    color: #1b181b;
+  }
+
+  .about__stats span {
+    margin-top: 0;
+    font-size: calc(7.2 * var(--u));
+    line-height: 1;
+    letter-spacing: calc(0.55 * var(--u));
+    color: #6f6862;
+    white-space: nowrap;
+  }
+
+  /* ---------- 3. Treatments ---------- */
+  .treat {
+    position: relative;
+    height: calc(300 * var(--u));
+    background: var(--p-paper);
+    overflow: hidden;
+  }
+
+  .treat__head {
+    display: grid;
+    grid-template-columns: calc(519 * var(--u)) 1fr;
+    height: calc(97 * var(--u));
+    padding: calc(19 * var(--u)) calc(35 * var(--u)) 0 calc(41 * var(--u));
+  }
+
+  .treat__eyebrow {
+    margin: 0;
+    font-size: calc(7.5 * var(--u));
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: calc(1.67 * var(--u));
+    color: var(--p-eyebrow-treat);
+  }
+
+  .treat h2 {
+    margin: calc(9 * var(--u)) 0 0;
+    font-size: calc(20.7 * var(--u));
+    line-height: calc(24 * var(--u));
+    letter-spacing: 0;
+    font-weight: 400;
+    color: var(--p-ink);
+    text-wrap: nowrap;
+  }
+
+  .treat__side { padding-top: calc(17 * var(--u)); }
+
+  .treat__side p {
+    margin: 0;
+    width: calc(300 * var(--u));
+    font-size: calc(8.3 * var(--u));
+    line-height: calc(13 * var(--u));
+    color: #706d6c;
+  }
+
+  .treat__side .link-arrow {
+    margin-top: calc(35 * var(--u));
+    margin-left: calc(5 * var(--u));
+    font-size: calc(10 * var(--u));
+    font-weight: 600;
+    font-weight: 500;
+    color: #2b1d12;
+    border-bottom: 0;
+    padding-bottom: 0;
+    gap: calc(7 * var(--u));
+  }
+
+  .treat__side .link-arrow svg { width: calc(13 * var(--u)); height: calc(8 * var(--u)); }
+
+  .tcards {
+    position: absolute;
+    top: calc(97 * var(--u));
+    left: 0;
+    right: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0 calc(33 * var(--u)) 0 calc(30 * var(--u));
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: calc(12 * var(--u));
+  }
+
+  .tcard {
+    margin: 0;
+    background: var(--p-card);
+    border-radius: calc(10 * var(--u));
+    box-shadow: 0 calc(2 * var(--u)) calc(8 * var(--u)) rgb(57 42 30 / 6%);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: calc(178 * var(--u));
+  }
+
+  .tcard__photo { height: calc(107 * var(--u)); }
+  .tcard__photo :global(figure) { height: 100%; margin: 0; background: none; }
+  .tcard__photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+
+  .tcard__body {
+    position: relative;
+    padding: calc(12 * var(--u)) calc(11 * var(--u)) 0;
+    flex: 1;
+  }
+
+  .tcard__body h3 {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: calc(10.5 * var(--u));
+    line-height: calc(13 * var(--u));
+    font-weight: 600;
+    letter-spacing: 0;
+    color: #19171a;
+    text-wrap: nowrap;
+  }
+
+  .tcard__body h3 a { text-decoration: none; }
+
+  .tcard__body p {
+    margin: calc(10 * var(--u)) 0 0;
+    font-size: calc(7.5 * var(--u));
+    line-height: calc(9.5 * var(--u));
+    color: var(--p-card-desc);
+  }
+
+  .tcard__arrow {
+    position: absolute;
+    right: calc(11 * var(--u));
+    top: calc(12 * var(--u));
+    display: grid;
+    place-items: center;
+    width: calc(22 * var(--u));
+    height: calc(22 * var(--u));
+    border-radius: 50%;
+    background: #e0ccb9;
+    color: #6b4e33;
+  }
+
+  .tcard__arrow:hover { background: var(--p-espresso); color: #fff; }
+  .tcard__arrow svg { width: calc(11 * var(--u)); height: calc(7 * var(--u)); }
+
+  /* ---------- 4. Skincare band ---------- */
+  .band {
+    position: relative;
+    height: calc(236 * var(--u));
+    background: var(--p-band);
+    overflow: hidden;
+    color: #fff;
+  }
+
+  .band__bg { position: absolute; inset: 0; }
+  .band__bg :global(figure) { height: 100%; margin: 0; background: none; }
+  .band__bg :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 55% 45%; }
+
+  .band::after {
+    /* Foto still-life masih terang di kiri; scrim ini menjaga kontras teks putih
+       (mockup juga gelap di kiri). Bukan elemen dekoratif baru. */
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(27 19 11 / 88%) 0%, rgb(27 19 11 / 70%) 38%, rgb(27 19 11 / 0%) 62%);
+    pointer-events: none;
+  }
+
+  .band__grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: calc(462 * var(--u)) 1fr calc(106 * var(--u));
+    padding: calc(32 * var(--u)) calc(35 * var(--u)) 0 calc(41 * var(--u));
+  }
+
+  .band__eyebrow {
+    margin: 0;
+    font-size: calc(7.5 * var(--u));
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: calc(3.31 * var(--u));
+    color: var(--p-tan-band);
+  }
+
+  .band h2 {
+    margin: calc(14 * var(--u)) 0 0;
+    font-size: calc(36.4 * var(--u));
+    line-height: calc(30 * var(--u));
+    letter-spacing: calc(-0.86 * var(--u));
+    font-weight: 400;
+    color: #fff;
+    text-wrap: nowrap;
+  }
+
+  .band__p {
+    margin: calc(7 * var(--u)) 0 0;
+    width: calc(446 * var(--u));
+    font-size: calc(14.6 * var(--u));
+    line-height: calc(14 * var(--u));
+    color: var(--p-ink-band);
+  }
+
+  .band__pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(9 * var(--u));
+    margin-top: calc(12 * var(--u));
+    width: calc(141 * var(--u));
+    height: calc(29 * var(--u));
+    border-radius: calc(14.5 * var(--u));
+    background: var(--p-sand-pill);
+    color: var(--p-on-sand);
+    font-size: calc(9 * var(--u));
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .band__pill:hover { background: #e2bd97; }
+  .band__pill svg { width: calc(13 * var(--u)); height: calc(8 * var(--u)); }
+
+  .band__badges {
+    grid-column: 3;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: calc(11 * var(--u));
+    align-content: start;
+  }
+
+  .band__badges li {
+    display: flex;
+    align-items: center;
+    gap: calc(13 * var(--u));
+    margin: 0;
+    height: calc(33 * var(--u));
+  }
+
+  .band__ring {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: calc(32 * var(--u));
+    height: calc(32 * var(--u));
+    border: 1px solid var(--p-tan-band);
+    border-radius: 50%;
+    color: var(--p-tan-band);
+  }
+
+  .band__ring svg { width: calc(16 * var(--u)); height: calc(16 * var(--u)); }
+
+  .band__badgetext {
+    display: grid;
+    gap: calc(3 * var(--u));
+    font-size: calc(7.2 * var(--u));
+    line-height: calc(10 * var(--u));
+    white-space: nowrap;
+  }
+  .band__badgetext span:first-child { color: #ede6dc; font-weight: 500; }
+  .band__badgetext span:last-child { color: #d8cfc4; }
+
+  /* ---------- 5. Clinics ---------- */
+  .clinics {
+    position: relative;
+    height: calc(214 * var(--u));
+    background: var(--p-paper);
+    overflow: hidden;
+  }
+
+  .clinics__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    height: calc(86 * var(--u));
+    padding: calc(16 * var(--u)) calc(39 * var(--u)) 0 calc(41 * var(--u));
+  }
+
+  .clinics__eyebrow {
+    margin: 0;
+    font-size: calc(7.5 * var(--u));
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: calc(1.26 * var(--u));
+    color: var(--p-eyebrow-clinic);
+  }
+
+  .clinics h2 {
+    margin: calc(9 * var(--u)) 0 0;
+    font-size: calc(20.2 * var(--u));
+    line-height: calc(25 * var(--u));
+    letter-spacing: 0;
+    font-weight: 400;
+    color: var(--p-ink);
+    text-wrap: nowrap;
+  }
+
+  .clinics__all {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(9 * var(--u));
+    width: calc(121 * var(--u));
+    height: calc(26 * var(--u));
+    margin-top: calc(11 * var(--u));
+    border-radius: calc(13 * var(--u));
+    background: var(--p-espresso);
+    color: var(--p-on-espresso);
+    font-size: calc(8.8 * var(--u));
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .clinics__all:hover { background: #65462a; }
+  .clinics__all svg { width: calc(13 * var(--u)); height: calc(8 * var(--u)); }
+
+  .ccards {
+    position: absolute;
+    top: calc(86 * var(--u));
+    left: 0;
+    right: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0 calc(34 * var(--u)) 0 calc(41 * var(--u));
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: calc(14 * var(--u));
+  }
+
+  .ccard {
+    position: relative;
+    margin: 0;
+    height: calc(104 * var(--u));
+    background: var(--p-card);
+    border-radius: calc(10 * var(--u));
+    box-shadow: 0 calc(2 * var(--u)) calc(8 * var(--u)) rgb(57 42 30 / 6%);
+    overflow: hidden;
+  }
+
+  .ccard__photo { height: calc(64 * var(--u)); }
+  .ccard__photo :global(figure) { height: 100%; margin: 0; background: none; }
+  .ccard__photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+
+  .ccard__body { padding: calc(5 * var(--u)) calc(12 * var(--u)) 0; }
+
+  .ccard__body h3 {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: calc(13.5 * var(--u));
+    line-height: calc(13 * var(--u));
+    font-weight: 600;
+    letter-spacing: 0;
+    color: #151413;
+  }
+
+  .ccard__body h3 a { text-decoration: none; }
+
+  .ccard__body p {
+    margin: calc(1 * var(--u)) 0 0;
+    font-size: calc(7.5 * var(--u));
+    line-height: calc(9.5 * var(--u));
+    color: var(--p-card-addr);
+    display: grid;
+  }
+
+  .ccard__arrow {
+    position: absolute;
+    right: calc(2 * var(--u));
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: calc(40 * var(--u));
+    height: calc(40 * var(--u));
+    border-radius: 50%;
+    background: #bd9573;
+    color: #fff;
+  }
+
+  .ccard__arrow:hover { background: var(--p-espresso); }
+  .ccard__arrow svg { width: calc(13 * var(--u)); height: calc(8 * var(--u)); }
+
+  .clinics__next {
+    position: absolute;
+    right: calc(11 * var(--u));
+    top: calc(136 * var(--u));
+    display: grid;
+    place-items: center;
+    width: calc(14 * var(--u));
+    height: calc(19 * var(--u));
+    color: #6b4e33;
+    text-decoration: none;
+  }
+
+  .clinics__next svg { width: calc(12 * var(--u)); height: calc(17 * var(--u)); }
+
+  /* ---------- 6. Testimonials ---------- */
+  .testi {
+    display: grid;
+    grid-template-columns: calc(234 * var(--u)) 1fr;
+    padding: calc(18 * var(--u)) calc(35 * var(--u)) 0 calc(41 * var(--u));
+    height: calc(168 * var(--u));
+    background: var(--p-paper-2);
+    overflow: hidden;
+  }
+
+  .testi__eyebrow {
+    margin: 0;
+    font-size: calc(7.5 * var(--u));
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: calc(1.04 * var(--u));
+    color: var(--p-eyebrow-testi);
+  }
+
+  .testi h2 {
+    margin: calc(11 * var(--u)) 0 0;
+    font-size: calc(21.9 * var(--u));
+    line-height: calc(29 * var(--u));
+    letter-spacing: calc(0.87 * var(--u));
+    font-weight: 400;
+    color: var(--p-ink);
+    text-wrap: nowrap;
+  }
+
+  .testi__p {
+    margin: calc(7 * var(--u)) 0 0;
+    width: calc(198 * var(--u));
+    font-size: calc(8.9 * var(--u));
+    line-height: calc(12.5 * var(--u));
+    color: #6f6d6a;
+  }
+
+  .testi__link {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(6 * var(--u));
+    margin-top: calc(6 * var(--u));
+    font-size: calc(10 * var(--u));
+    font-weight: 600;
+    font-weight: 500;
+    color: #2b1d12;
+    text-decoration: none;
+  }
+
+  .testi__link svg { width: calc(13 * var(--u)); height: calc(8 * var(--u)); }
+  .testi__link:hover { text-decoration: underline; }
+
+  .titems {
+    align-self: start;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(17 * var(--u));
+  }
+
+  .titem {
+    margin: 0;
+    height: calc(140 * var(--u));
+    border-radius: calc(10 * var(--u));
+    background: var(--p-card-testi);
+    overflow: hidden;
+  }
+
+  .titem__photos { display: flex; height: calc(69 * var(--u)); gap: calc(2 * var(--u)); background: #fff; }
+  .titem__half { position: relative; flex: 1; overflow: hidden; }
+  .titem__half :global(figure) { height: 100%; margin: 0; background: none; }
+  .titem__half :global(img) { width: 100%; height: 100%; object-fit: cover; }
+
+  .titem__chip {
+    position: absolute;
+    left: calc(5 * var(--u));
+    bottom: calc(5 * var(--u));
+    padding: calc(2 * var(--u)) calc(6 * var(--u));
+    border-radius: calc(4 * var(--u));
+    background: rgb(43 29 18 / 45%);
+    color: #fff;
+    font-size: calc(7 * var(--u));
+    line-height: 1.2;
+  }
+
+  .titem__body { padding: calc(11 * var(--u)) calc(8 * var(--u)) 0; }
+
+  .titem blockquote { margin: 0; }
+  .titem blockquote p {
+    margin: 0;
+    font-size: calc(9.2 * var(--u));
+    line-height: calc(12.5 * var(--u));
+    color: #6d6b6a;
+    text-wrap: nowrap;
+  }
+
+  .titem__stars {
+    display: flex;
+    gap: calc(2 * var(--u));
+    margin: calc(5 * var(--u)) 0 0;
+    color: var(--p-star);
+  }
+
+  .titem__stars svg { width: calc(19 * var(--u)); height: calc(19 * var(--u)); }
+
+  .titem__name {
+    margin: calc(2 * var(--u)) 0 0;
+    font-size: calc(8.5 * var(--u));
+    line-height: 1;
+    color: var(--p-testi-name);
+  }
+
+  /* ---------- 7. CTA ---------- */
+  .cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: calc(63 * var(--u));
+    padding: 0 calc(76 * var(--u)) 0 calc(79 * var(--u));
+    background: var(--p-cta);
+  }
+
+  .cta h2 {
+    margin: 0;
+    font-size: calc(16.6 * var(--u));
+    line-height: 1;
+    letter-spacing: 0;
+    font-weight: 400;
+    color: #0d0909;
+    text-wrap: nowrap;
+  }
+
+  .cta__copy p {
+    margin: calc(9 * var(--u)) 0 0;
+    font-size: calc(10.4 * var(--u));
+    line-height: 1;
+    color: #6b6360;
+    white-space: nowrap;
+  }
+
+  .cta__pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(9 * var(--u));
+    width: calc(144 * var(--u));
+    height: calc(32 * var(--u));
+    border-radius: calc(16 * var(--u));
+    background: var(--p-espresso);
+    color: var(--p-on-espresso);
+    font-size: calc(9 * var(--u));
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .cta__pill:hover { background: #65462a; }
+  .cta__pill svg { width: calc(13 * var(--u)); height: calc(8 * var(--u)); }
+
+  /* ---------- Mobile / tablet: proporsi dilepas, isi tetap sama ---------- */
+  @media (max-width: 860px) {
+    /* <br> paritas 881 dilepas di layar sempit supaya baris tidak patah di tengah */
+    .hero__lede br,
+    .about__p br,
+    .treat__side p br,
+    .band__p br,
+    .testi__p br,
+    .titem blockquote br { display: none; }
+
+    .hero {
+      height: auto;
+      padding: 96px 20px 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero__photo { position: relative; inset: auto; order: -1; height: 300px; margin: -96px -20px 0; }
+
+    .hero__copy { position: static; width: auto; padding-top: 24px; }
+
+    .hero__eyebrow { font-size: 10px; letter-spacing: 2.6px; }
+
+    .hero h1 { margin-top: 10px; font-size: 44px; line-height: 1.02; }
+    .hero__lede { width: auto; font-size: 15px; line-height: 1.55; letter-spacing: 0; margin-top: 14px; }
+
+    .hero__actions { margin-top: 22px; gap: 18px; flex-wrap: wrap; }
+    .hero__pill { width: auto; height: 44px; padding-inline: 22px; font-size: 14px; border-radius: 22px; gap: 10px; }
+    .hero__pill svg { width: 15px; height: 9px; }
+    .hero__explore { font-size: 14px; gap: 10px; }
+    .hero__play { width: 34px; height: 34px; }
+    .hero__play svg { width: 9px; height: 11px; }
+
+    .hero__script { position: static; margin: 22px 0 0; font-size: 34px; line-height: 1.1; }
+
+    .hero__strip {
+      position: static;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 10px;
+      margin: 26px 0 0;
+      padding: 22px 0 26px;
+      border-top: 1px solid rgb(43 29 18 / 12%);
+    }
+
+    .hero__strip li { width: auto; }
+    .hero__strip svg { width: 24px; height: 25px; }
+    .hero__strip span { margin-top: 8px; font-size: 12px; line-height: 1.35; }
+
+    .about { grid-template-columns: 1fr; height: auto; }
+    .about__media { height: 220px; }
+    .about__story { left: 16px; bottom: 16px; gap: 6px; }
+    .about__storyplay { width: 32px; height: 32px; }
+    .about__storyplay svg { width: 9px; height: 11px; }
+    .about__storytext { height: 28px; padding-inline: 14px; font-size: 12px; border-radius: 14px; }
+
+    .about__body { grid-template-columns: 1fr; padding: 24px 20px 30px; row-gap: 22px; }
+    .about__eyebrow { font-size: 10px; letter-spacing: 2px; }
+    .about h2 { font-size: 26px; line-height: 1.18; letter-spacing: 0; margin-top: 10px; white-space: normal; }
+    .about__p { width: auto; font-size: 15px; line-height: 1.6; margin-top: 12px; }
+    .about__link { font-size: 15px; margin-top: 14px; }
+    .about__link svg { width: 15px; height: 9px; }
+
+    .about__stats { margin: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
+    .about__stats strong { font-size: 26px; letter-spacing: 0; }
+    .about__stats span { font-size: 12px; letter-spacing: 0.6px; margin-top: 6px; white-space: normal; }
+
+    .treat { height: auto; padding-bottom: 34px; }
+    .treat__head { grid-template-columns: 1fr; height: auto; padding: 28px 20px 0; row-gap: 14px; }
+    .treat__eyebrow { font-size: 10px; letter-spacing: 2px; }
+    .treat h2 { font-size: 28px; line-height: 1.14; margin-top: 10px; white-space: normal; }
+    .treat__side { padding-top: 0; }
+    .treat__side p { width: auto; font-size: 14px; line-height: 1.55; }
+    .treat__side .link-arrow { margin-top: 12px; font-size: 15px; }
+
+    .tcards {
+      position: static;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 20px 20px 0;
+      gap: 14px;
+      margin-top: 0;
+    }
+    .tcard { height: auto; }
+    .tcard__photo { height: 140px; }
+    .tcard__body { padding: 12px 12px 14px; }
+    .tcard__body h3 { font-size: 14px; line-height: 1.25; white-space: normal; }
+    .tcard__body p { font-size: 12px; line-height: 1.4; margin-top: 8px; }
+    .tcard__arrow { width: 30px; height: 30px; top: 12px; right: 12px; }
+    .tcard__arrow svg { width: 14px; height: 8px; }
+
+    .band { height: auto; }
+    .band::after {
+      background: linear-gradient(180deg, rgb(27 19 11 / 90%) 0%, rgb(27 19 11 / 72%) 55%, rgb(27 19 11 / 40%) 100%);
+    }
+    .band__grid { grid-template-columns: 1fr; padding: 30px 20px 32px; row-gap: 24px; }
+    .band__eyebrow { font-size: 10px; letter-spacing: 2.4px; }
+    .band h2 { font-size: 30px; line-height: 1.14; margin-top: 10px; white-space: normal; }
+    .band__p { width: auto; font-size: 14px; line-height: 1.6; margin-top: 12px; }
+    .band__pill { width: auto; height: 44px; padding-inline: 22px; font-size: 14px; border-radius: 22px; margin-top: 18px; }
+    .band__pill svg { width: 15px; height: 9px; }
+    .band__badges { grid-column: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+    .band__badges li { height: auto; gap: 10px; }
+    .band__ring { width: 40px; height: 40px; }
+    .band__ring svg { width: 20px; height: 20px; }
+    .band__badgetext { font-size: 12px; line-height: 1.35; gap: 2px; white-space: normal; }
+
+    .clinics { height: auto; padding-bottom: 30px; }
+    .clinics__head { flex-direction: column; height: auto; padding: 28px 20px 0; row-gap: 14px; }
+    .clinics__eyebrow { font-size: 10px; letter-spacing: 2px; }
+    .clinics h2 { font-size: 26px; line-height: 1.18; margin-top: 10px; white-space: normal; }
+    .clinics__all { width: auto; height: 44px; padding-inline: 22px; font-size: 14px; border-radius: 22px; margin-top: 0; }
+    .clinics__all svg { width: 15px; height: 9px; }
+    .ccards {
+      position: static;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 20px 20px 0;
+      gap: 14px;
+      margin-top: 0;
+    }
+    .ccard { height: auto; }
+    .ccard__photo { height: 96px; }
+    .ccard__body { padding: 8px 12px 14px; }
+    .ccard__body h3 { font-size: 16px; line-height: 1.2; }
+    .ccard__body p { font-size: 12px; line-height: 1.4; margin-top: 4px; }
+    .ccard__arrow { width: 34px; height: 34px; right: 10px; }
+    .clinics__next { display: none; }
+
+    .testi { grid-template-columns: 1fr; height: auto; padding: 28px 20px 32px; row-gap: 22px; }
+    .testi__eyebrow { font-size: 10px; letter-spacing: 2px; }
+    .testi h2 { font-size: 30px; line-height: 1.12; margin-top: 10px; letter-spacing: 0; white-space: normal; }
+    .testi__p { width: auto; font-size: 14px; line-height: 1.6; margin-top: 10px; }
+    .testi__link { font-size: 15px; margin-top: 12px; }
+    .titems { grid-template-columns: 1fr; gap: 14px; }
+    .titem { height: auto; }
+    .titem__photos { height: 150px; }
+    .titem__chip { font-size: 11px; padding: 3px 8px; border-radius: 6px; left: 8px; bottom: 8px; }
+    .titem__body { padding: 12px 14px 16px; }
+    .titem blockquote p { font-size: 13px; line-height: 1.5; white-space: normal; }
+    .titem__stars { gap: 3px; margin-top: 8px; }
+    .titem__stars svg { width: 15px; height: 15px; }
+    .titem__name { font-size: 12px; margin-top: 6px; }
+
+    .cta { flex-direction: column; align-items: flex-start; height: auto; padding: 26px 20px; gap: 16px; }
+    .cta h2 { font-size: 26px; line-height: 1.15; white-space: normal; }
+    .cta__copy p { font-size: 14px; line-height: 1.5; white-space: normal; margin-top: 8px; }
+    .cta__pill { width: auto; height: 44px; padding-inline: 22px; font-size: 14px; border-radius: 22px; }
+    .cta__pill svg { width: 15px; height: 9px; }
+  }
+
+  @media (max-width: 560px) {
+    .tcards,
+    .ccards,
+    .band__badges { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 38px; }
+    .tcard__photo { height: 180px; }
+    .ccard__photo { height: 120px; }
+  }
+</style>

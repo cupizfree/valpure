@@ -1,0 +1,142 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, team, branches, services } from '../data/site';
+---
+
+<Base
+  title="Tentang"
+  description="Visi dan pendekatan VALPURE — klinik kecantikan & slimming dengan 5 cabang di Purwokerto, Banyumas, Kroya, Karawang, dan Solo."
+>
+
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Tentang</p>
+    <h1>Klinik yang menolak janji tanpa angka.</h1>
+    <p class="lede">
+      Industri kecantikan menjual harapan. VALPURE memilih jalur yang lebih lambat: mengukur dulu,
+      menyepakati target, lalu membuktikan hasilnya pada evaluasi berkala.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap prose">
+    <h2>Kenapa kami ada</h2>
+    <p>
+      Banyak orang datang ke klinik setelah bertahun-tahun mencoba sendiri: diet yang berhenti di tengah,
+      olahraga yang tidak konsisten, produk yang tidak cocok. Yang mereka butuhkan bukan semangat baru,
+      melainkan rencana yang bisa dievaluasi — dan orang yang jujur ketika rencananya perlu diubah.
+    </p>
+    <p>
+      VALPURE berjalan di empat kategori: <strong>slimming</strong> untuk menurunkan lemak tubuh,
+      <strong>contouring</strong> untuk membentuk area spesifik, <strong>kulit &amp; wajah</strong> untuk
+      masalah permukaan sampai peremajaan, dan <strong>hair &amp; beauty</strong> untuk perawatan rutin.
+      Semuanya dengan urutan yang sama: konsultasi, rencana, tindakan, evaluasi.
+    </p>
+
+    <h2>Prinsip yang tidak kami tawar</h2>
+    <ul class="principles">
+      <li>
+        <h3>Konsultasi sebelum tindakan</h3>
+        <p>Tidak ada sesi pertama yang langsung berupa tindakan. Riwayat medis dan target dibahas lebih dulu.</p>
+      </li>
+      <li>
+        <h3>Alat dipilih sesuai indikasi</h3>
+        <p>Bukan satu mesin untuk semua orang. Area lemak besar dan area kecil butuh modalitas berbeda.</p>
+      </li>
+      <li>
+        <h3>Batas yang disepakati</h3>
+        <p>Jumlah sesi dan area yang ditangani disepakati di depan, supaya tidak ada tagihan yang membengkak.</p>
+      </li>
+      <li>
+        <h3>Berhenti kalau tidak bekerja</h3>
+        <p>Kalau evaluasi menunjukkan hasil tidak sesuai, rencana dihentikan atau diubah. Kami tidak melanjutkan demi paket.</p>
+      </li>
+    </ul>
+
+    <h2>Siapa yang menangani</h2>
+    <p>
+      Praktik dipimpin oleh <strong>{team[0].name}</strong> sebagai {team[0].role.toLowerCase()}.
+      Nama ini yang tercantum di seluruh kanal resmi brand.
+    </p>
+    <p><a class="btn btn--ghost" href="/tim">Lihat tim</a></p>
+
+    <h2>Di mana kami</h2>
+    <p>
+      {branches.length} cabang: {branches.map((b) => b.city).join(', ')}.
+      Semua buka {site.hours.toLowerCase()}. Alamat lengkap dan nomor WhatsApp per cabang ada di halaman
+      <a href="/kontak">Cabang &amp; Kontak</a>.
+    </p>
+
+    <h2>Yang kami pilih untuk tidak tulis</h2>
+    <p>
+      Klaim "klinik nomor satu" dan "pertama di kota ini" beredar di industri ini tanpa data pendukung.
+      Kami tidak memakainya sebagai headline. Yang bisa diverifikasi: jumlah cabang, alamat, jam buka,
+      daftar alat, dan nomor BPOM produk. Sisanya biar hasil yang bicara.
+    </p>
+  </div>
+</section>
+
+<section class="section section--paper2">
+  <div class="wrap">
+    <p class="eyebrow">Kategori layanan</p>
+    <h2>Yang bisa kamu mulai</h2>
+    <ul class="cats">
+      {services.map((s) => (
+        <li>
+          <h3><a href={`/layanan/${s.slug}`}>{s.title}</a></h3>
+          <p>{s.summary}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+</Base>
+
+<style>
+  .page-head {
+    background: var(--paper-2);
+    border-bottom: 1px solid var(--line);
+    padding-block: var(--s-7) var(--s-6);
+  }
+
+  .page-head h1 { max-width: 22ch; }
+
+  .prose { max-width: var(--wrap-narrow); }
+  .prose h2 { margin-top: var(--s-6); }
+  .prose h2:first-child { margin-top: 0; }
+  .prose p { color: var(--ink-soft); }
+  .prose strong { color: var(--ink); }
+
+  .principles {
+    list-style: none;
+    padding: 0;
+    margin: var(--s-4) 0;
+    display: grid;
+    gap: var(--s-3);
+  }
+
+  .principles li {
+    border-left: 2px solid var(--tan);
+    padding-left: var(--s-4);
+    margin: 0;
+  }
+
+  .principles h3 { font-size: var(--step-1); margin-bottom: 0.2rem; }
+  .principles p { margin: 0; }
+
+  .cats {
+    list-style: none;
+    padding: 0;
+    margin: var(--s-4) 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: var(--s-4);
+  }
+  .cats li { border-top: 1px solid var(--line); padding-top: var(--s-3); }
+  .cats h3 { font-size: var(--step-1); margin-bottom: 0.2rem; }
+  .cats h3 a { text-decoration: none; }
+  .cats h3 a:hover { text-decoration: underline; text-decoration-color: var(--tan); }
+  .cats p { margin: 0; color: var(--ink-soft); font-size: var(--step--1); }
+</style>

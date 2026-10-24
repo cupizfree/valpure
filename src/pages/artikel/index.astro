@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import { articles } from '../../data/articles';
+---
+
+<Base
+  title="Artikel"
+  description="Catatan VALPURE tentang treatment, produk, dan cabang — hanya dari sumber yang bisa dicek."
+>
+  <section class="section section--paper">
+    <div class="wrap">
+      <p class="eyebrow">Articles</p>
+      <h1 class="page-h1">Catatan VALPURE</h1>
+      <p class="lede">
+        Tiga tulisan yang isinya bisa dilacak ke sumber publik brand. Kalau belum ada bahan yang
+        terverifikasi, belum ada artikelnya.
+      </p>
+
+      <ul class="alist">
+        {articles.map((a) => (
+          <li class="card acard">
+            <p class="acard__kicker">{a.slug === 'lima-cabang' ? 'Cabang' : a.slug === 'cek-produk-sebelum-beli' ? 'Produk' : 'Treatment'}</p>
+            <h2><a href={`/artikel/${a.slug}/`}>{a.title}</a></h2>
+            <p>{a.dek}</p>
+            <a class="link-arrow" href={`/artikel/${a.slug}/`}>Baca <span aria-hidden="true">→</span></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-h1 { font-size: clamp(2rem, 1.5rem + 2.4vw, 3.2rem); margin-bottom: var(--s-3); }
+
+  .alist {
+    list-style: none;
+    margin: var(--s-6) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: var(--s-4);
+  }
+
+  .acard { margin: 0; padding: var(--s-5); gap: 0.4rem; }
+  .acard__kicker {
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--tan-ink);
+    margin: 0;
+  }
+  .acard h2 { font-size: 1.25rem; margin: 0.2rem 0 0.4rem; }
+  .acard h2 a { text-decoration: none; }
+  .acard p { font-size: 0.88rem; color: var(--ink-muted); }
+  .acard .link-arrow { margin-top: auto; justify-self: start; }
+</style>

@@ -1,0 +1,83 @@
+---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site, branches } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  ogType?: string;
+  path?: string;
+  /** Homepage only: header menumpang di atas foto hero (mockup y 0–71). */
+  overlayHeader?: boolean;
+}
+
+const { title, description, ogType = 'website', path = Astro.url.pathname, overlayHeader = false } = Astro.props;
+const canonical = new URL(path, Astro.site ?? site.url).href;
+// tagline is verbatim "- Your Luxurious Beauty -"; strip its dashes so the <title> reads clean.
+const titleTagline = site.tagline.replace(/^-\s*|\s*-$/g, '');
+const fullTitle = title === site.name ? `${site.name} — ${titleTagline}` : `${title} | ${site.name}`;
+
+// schema.org MedicalClinic — one node, emitted site-wide.
+// Only facts the research confirmed: legal name, branches, hours, founder, social profiles.
+const clinicSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalClinic',
+  name: site.legalName,
+  alternateName: site.name,
+  slogan: site.tagline,
+  description: site.description,
+  url: site.url,
+  image: new URL('/og.svg', Astro.site ?? site.url).href,
+  areaServed: branches.map((b) => ({ '@type': 'City', name: b.city })),
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: '09:00',
+    closes: '19:00',
+  },
+  founder: { '@type': 'Person', name: 'dr. Vincensia Valentine' },
+  sameAs: site.socials.map((s) => s.href),
+  department: branches.map((b) => ({
+    '@type': 'MedicalClinic',
+    name: `${site.name} ${b.city}`,
+    ...(b.address ? { address: { '@type': 'PostalAddress', streetAddress: b.address, addressLocality: b.city, addressRegion: b.region, addressCountry: 'ID' } } : {}),
+    telephone: `+${b.wa}`,
+  })),
+};
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#392a1e" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:image" content={new URL('/og.svg', Astro.site ?? site.url).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(clinicSchema)} />
+  </head>
+  <body class={overlayHeader ? 'has-overlay-header' : undefined}>
+    <a class="skip" href="#main">Lewati ke konten utama</a>
+    <Header overlay={overlayHeader} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

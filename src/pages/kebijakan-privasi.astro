@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base
+  title="Kebijakan Privasi"
+  description="Kebijakan privasi situs VAL Beauty & Slimming: data apa yang diproses, apa yang tidak, dan bagaimana menghubungi kami."
+>
+
+<section class="legal">
+  <div class="wrap narrow">
+    <p class="eyebrow">Legal</p>
+    <h1>Kebijakan Privasi</h1>
+    <p class="legal__meta">Berlaku sejak 23 Oktober 2026.</p>
+
+    <h2>Data yang kami proses</h2>
+    <p>
+      Situs ini adalah situs statis. Kami tidak memasang cookie pelacak, tidak memakai analitik
+      pihak ketiga, dan tidak menyimpan data pengunjung di server kami.
+    </p>
+    <p>
+      Formulir newsletter tidak mengirim data ke server mana pun. Saat kamu menekan tombol kirim,
+      browser membuka WhatsApp dengan pesan yang sudah terisi alamat emailmu — pengiriman baru
+      terjadi kalau kamu sendiri menekan tombol kirim di WhatsApp.
+    </p>
+
+    <h2>Pihak ketiga</h2>
+    <p>
+      Tautan ke Instagram, TikTok, Threads, Shopee, dan WhatsApp akan membuka layanan milik pihak
+      ketiga. Data yang mereka proses diatur oleh kebijakan privasi masing-masing layanan, bukan
+      oleh kami.
+    </p>
+
+    <h2>Foto dan konten</h2>
+    <p>
+      Foto di situs ini masih berupa placeholder berlisensi, bukan foto pelanggan. Foto before/after
+      yang ditampilkan adalah ilustrasi dari frame yang sama, bukan bukti hasil treatment seseorang.
+    </p>
+
+    <h2>Menghubungi kami</h2>
+    <p>
+      Pertanyaan soal data pribadi bisa disampaikan ke cabang Purwokerto lewat WhatsApp
+      <a href="/kontak/">halaman kontak</a>. Nomor dan jam operasional ada di sana.
+    </p>
+
+    <p class="legal__back"><a href="/">← Kembali ke beranda</a></p>
+  </div>
+</section>
+
+</Base>
+
+<style>
+  .legal { padding-block: var(--s-7) var(--s-8); }
+  .legal h1 { font-size: var(--step-4); margin-bottom: var(--s-2); }
+  .legal h2 { font-size: var(--step-2); margin-top: var(--s-6); }
+  .legal p { color: var(--ink-soft); }
+  .legal__meta { font-size: var(--step--1); color: var(--ink-muted); margin-bottom: var(--s-5); }
+  .legal__back { margin-top: var(--s-7); }
+</style>

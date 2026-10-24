@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Halaman tidak ditemukan" description="Halaman yang kamu cari tidak tersedia di situs VALPURE.">
+  <section class="section nf">
+    <div class="wrap">
+      <p class="eyebrow">404</p>
+      <h1>Halaman ini tidak ada.</h1>
+      <p class="lede">Mungkin tautannya berubah, atau alamatnya salah ketik.</p>
+      <p class="nf__actions">
+        <a class="btn" href="/">Kembali ke Home</a>
+        <a class="btn btn--ghost" href="/layanan">Lihat Layanan</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { min-height: 55vh; display: grid; align-content: center; }
+  .nf__actions { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-4); }
+</style>

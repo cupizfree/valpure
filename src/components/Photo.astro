@@ -1,0 +1,64 @@
+---
+// One <img> for every photo slot. Layout never references a path directly,
+// so swapping a placeholder for brand photography is a one-file change (images.ts).
+import { photo, type Photo } from '../data/images';
+
+interface Props {
+  name: string;
+  class?: string;
+  sizes?: string;
+  loading?: 'lazy' | 'eager';
+  width?: number;
+  height?: number;
+  showCredit?: boolean;
+}
+
+const {
+  name,
+  class: className = '',
+  sizes = '(max-width: 900px) 100vw, 50vw',
+  loading = 'lazy',
+  width = 1200,
+  height = 900,
+  showCredit = false,
+} = Astro.props;
+
+const p: Photo = photo(name);
+---
+
+<figure class={`ph ${className}`}>
+  <img
+    src={p.src}
+    alt={p.alt}
+    width={width}
+    height={height}
+    sizes={sizes}
+    loading={loading}
+    fetchpriority={loading === 'eager' ? 'high' : undefined}
+    decoding="async"
+    data-placeholder={p.placeholder ? 'true' : undefined}
+  />
+  {showCredit && <figcaption class="ph__credit">{p.credit}</figcaption>}
+</figure>
+
+<style>
+  .ph {
+    margin: 0;
+    overflow: hidden;
+    background: var(--sand-2);
+  }
+
+  .ph img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .ph__credit {
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    padding: 0.4rem 0 0;
+  }
+</style>

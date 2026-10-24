@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://valpure.id/sitemap-index.xml
