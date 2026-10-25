@@ -505,7 +505,7 @@ const features = [
     display: grid;
     grid-template-columns: calc(397 * var(--u)) 1fr;
     height: calc(204 * var(--u));
-    background: var(--p-paper-2) url('/img/mockup/about-plate.png') center / cover no-repeat;
+    background: var(--p-paper-2);
     overflow: hidden;
   }
 
@@ -638,7 +638,7 @@ const features = [
   .treat {
     position: relative;
     height: calc(300 * var(--u));
-    background: var(--p-paper) url('/img/mockup/treat-plate.png') center / cover no-repeat;
+    background: var(--p-paper);
     overflow: hidden;
   }
 
@@ -707,9 +707,9 @@ const features = [
 
   .tcard {
     margin: 0;
-    background: transparent;
+    background: var(--p-card);
     border-radius: calc(10 * var(--u));
-    box-shadow: none;
+    box-shadow: 0 calc(2 * var(--u)) calc(8 * var(--u)) rgb(57 42 30 / 6%);
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -887,7 +887,7 @@ const features = [
   .clinics {
     position: relative;
     height: calc(214 * var(--u));
-    background: var(--p-paper) url('/img/mockup/clinics-plate.png') center / cover no-repeat;
+    background: var(--p-paper);
     overflow: hidden;
   }
 
@@ -1024,7 +1024,7 @@ const features = [
     grid-template-columns: calc(234 * var(--u)) 1fr;
     padding: calc(18 * var(--u)) calc(35 * var(--u)) 0 calc(41 * var(--u));
     height: calc(168 * var(--u));
-    background: var(--p-paper-2) url('/img/mockup/testi-plate.png') center / cover no-repeat;
+    background: var(--p-paper-2);
     overflow: hidden;
   }
 
@@ -1084,11 +1084,11 @@ const features = [
     margin: 0;
     height: calc(140 * var(--u));
     border-radius: calc(10 * var(--u));
-    background: transparent;
+    background: var(--p-card-testi);
     overflow: hidden;
   }
 
-  .titem__photos { display: flex; height: calc(69 * var(--u)); gap: calc(2 * var(--u)); background: transparent; }
+  .titem__photos { display: flex; height: calc(69 * var(--u)); gap: calc(2 * var(--u)); background: #fff; }
   .titem__half { position: relative; flex: 1; overflow: hidden; }
   .titem__half :global(figure) { height: 100%; margin: 0; background: none; }
   .titem__half :global(img) { width: 100%; height: 100%; object-fit: cover; }
@@ -1132,11 +1132,6 @@ const features = [
     color: var(--p-testi-name);
   }
 
-  /* Plate footer hanya untuk homepage exact-mockup. */
-  :global(body.has-overlay-header .ftr) {
-    background: #f5f1ee url('/img/mockup/footer-plate.png') center top / cover no-repeat;
-  }
-
   /* ---------- 7. CTA ---------- */
   .cta {
     display: flex;
@@ -1144,7 +1139,7 @@ const features = [
     justify-content: space-between;
     height: calc(63 * var(--u));
     padding: 0 calc(76 * var(--u)) 0 calc(79 * var(--u));
-    background: var(--p-cta) url('/img/mockup/cta-plate.png') center / cover no-repeat;
+    background: #eaddd6;
   }
 
   .cta h2 {

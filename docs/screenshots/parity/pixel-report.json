@@ -2,11 +2,11 @@
   "mockup": "docs\\mockups\\mockup-homepage.png",
   "build": "docs\\screenshots\\parity\\home-881.png",
   "overall": {
-    "different_pixels": 485411,
-    "different_pct": 30.85,
-    "mean_abs_channel": 9.54,
-    "pixels_over_32": 147361,
-    "ssim": 0.81548
+    "different_pixels": 814938,
+    "different_pct": 51.793,
+    "mean_abs_channel": 10.303,
+    "pixels_over_32": 153399,
+    "ssim": 0.79457
   },
   "sections": {
     "header": {
@@ -24,18 +24,18 @@
       "ssim": 0.84417
     },
     "about": {
-      "different_pixels": 40913,
-      "different_pct": 22.764,
-      "mean_abs_channel": 7.853,
-      "pixels_over_32": 14371,
-      "ssim": 0.85157
+      "different_pixels": 89369,
+      "different_pct": 49.726,
+      "mean_abs_channel": 8.624,
+      "pixels_over_32": 15305,
+      "ssim": 0.82036
     },
     "treatments": {
-      "different_pixels": 50854,
-      "different_pct": 19.241,
-      "mean_abs_channel": 7.382,
-      "pixels_over_32": 19078,
-      "ssim": 0.85323
+      "different_pixels": 158333,
+      "different_pct": 59.907,
+      "mean_abs_channel": 8.697,
+      "pixels_over_32": 20854,
+      "ssim": 0.81779
     },
     "skincare": {
       "different_pixels": 75106,
@@ -45,32 +45,32 @@
       "ssim": 0.72833
     },
     "clinics": {
-      "different_pixels": 67256,
-      "different_pct": 35.673,
-      "mean_abs_channel": 8.315,
-      "pixels_over_32": 14646,
-      "ssim": 0.8531
+      "different_pixels": 117138,
+      "different_pct": 62.131,
+      "mean_abs_channel": 8.768,
+      "pixels_over_32": 15122,
+      "ssim": 0.83909
     },
     "testimonials": {
-      "different_pixels": 46389,
-      "different_pct": 31.342,
-      "mean_abs_channel": 10.915,
-      "pixels_over_32": 20454,
-      "ssim": 0.77128
+      "different_pixels": 102817,
+      "different_pct": 69.467,
+      "mean_abs_channel": 12.929,
+      "pixels_over_32": 20928,
+      "ssim": 0.70441
     },
     "cta": {
-      "different_pixels": 22131,
-      "different_pct": 39.874,
-      "mean_abs_channel": 10.711,
-      "pixels_over_32": 6566,
-      "ssim": 0.78249
+      "different_pixels": 54129,
+      "different_pct": 97.524,
+      "mean_abs_channel": 15.362,
+      "pixels_over_32": 8811,
+      "ssim": 0.6966
     },
     "footer": {
-      "different_pixels": 66915,
-      "different_pct": 52.745,
-      "mean_abs_channel": 8.559,
-      "pixels_over_32": 12327,
-      "ssim": 0.78454
+      "different_pixels": 102199,
+      "different_pct": 80.558,
+      "mean_abs_channel": 9.129,
+      "pixels_over_32": 12460,
+      "ssim": 0.77724
     }
   }
 }

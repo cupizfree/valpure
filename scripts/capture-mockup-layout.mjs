@@ -44,37 +44,7 @@ const overlays = await page.evaluate((selectors) => selectors.flatMap((sel) => [
   };
 })), OVERLAY_SELECTORS);
 
-const plates = await page.evaluate(({ sections, surfaces }) => sections.map(([name, sel, y0, y1]) => {
-  const root = document.querySelector(sel);
-  const rects = [];
-  const describe = (el) => {
-    let value = el.tagName.toLowerCase();
-    if (el.className && typeof el.className === 'string') value += '.' + el.className.trim().split(/\s+/).join('.');
-    return value;
-  };
-  const add = (el, kind, full = false) => {
-    const range = document.createRange();
-    range.selectNodeContents(el);
-    const source = full ? [el.getBoundingClientRect()] : [...range.getClientRects()];
-    for (const r of source) {
-      if (r.width <= 0 || r.height <= 0) continue;
-      rects.push({ sel: describe(el), kind, text: el.textContent.trim().replace(/\s+/g, ' ').slice(0, 70), x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height });
-    }
-  };
-  for (const el of root.querySelectorAll('*')) {
-    if (el.matches('img,svg,input,button')) { add(el, el.tagName.toLowerCase(), true); continue; }
-    if (surfaces.some((s) => el.matches(s))) { add(el, 'surface', true); continue; }
-    const direct = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
-    if (!direct) continue;
-    const bg = getComputedStyle(el).backgroundColor;
-    const opaque = bg && !/rgba\(0, 0, 0, 0\)|transparent/.test(bg);
-    add(el, opaque ? 'surface' : 'text', opaque && !el.matches('.tcard,.ccard,.titem'));
-  }
-  return { name, y0, y1, rects };
-}), { sections: SECTIONS, surfaces: SURFACES });
-
 await writeFile(`${OUT}/slots.json`, JSON.stringify(slots, null, 2));
 await writeFile(`${OUT}/overlays.json`, JSON.stringify(overlays, null, 2));
-await writeFile(`${OUT}/plate-overlays.json`, JSON.stringify(plates, null, 2));
-console.log(`captured ${slots.imgs.length} slots, ${overlays.length} overlays, ${plates.length} plates from ${BASE}`);
+console.log(`captured ${slots.imgs.length} slots and ${overlays.length} overlays from ${BASE}`);
 await browser.close();
