@@ -11,9 +11,9 @@
       ],
       "mockH": 71,
       "buildY": 0,
-      "buildH": 72,
+      "buildH": 73,
       "diffYPx": 0,
-      "diffPct": 1.4
+      "diffPct": 2.8
     },
     {
       "name": "hero",
@@ -376,19 +376,19 @@
       "widest": [
         {
           "el": "li",
-          "right": 481
+          "right": 488
         },
         {
-          "el": "a",
-          "right": 481
+          "el": "a.hdr__mall",
+          "right": 488
         },
         {
           "el": "li",
-          "right": 481
+          "right": 488
         },
         {
           "el": "a",
-          "right": 481
+          "right": 488
         }
       ]
     },
@@ -399,19 +399,19 @@
       "widest": [
         {
           "el": "li",
-          "right": 874
+          "right": 881
         },
         {
-          "el": "a",
-          "right": 874
+          "el": "a.hdr__mall",
+          "right": 881
         },
         {
           "el": "li",
-          "right": 874
+          "right": 881
         },
         {
           "el": "a",
-          "right": 874
+          "right": 881
         }
       ]
     }

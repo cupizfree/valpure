@@ -12,9 +12,13 @@ Bukan lagi pengejaran piksel identik terhadap mockup.
 - Permukaan section dibuat CSS: latar, kartu, border, bayangan, gradasi.
 - Tidak ada plate gambar dan tidak ada aset hasil ekstraksi 881 px.
 - Foto memakai aset high-res v1 di `public/img/parity/` (placeholder berlisensi).
-- Header homepage fixed: transparan di atas hero, solid setelah scroll > 8px.
+- Header homepage fixed: transparan di atas hero di desktop, solid setelah scroll > 8px.
+- Di <=860px header selalu solid dan hero dimulai tepat di bawahnya; tidak ada foto
+  yang menembus header.
 - Menu mobile berupa drawer full-width yang menempel di bawah header, dengan scrim,
   tombol X, Esc, klik area header, fokus kembali, dan body scroll lock.
+- Submenu mobile memakai accordion: hanya judul grup yang terlihat; submenu dibuka
+  per grup dan punya tautan "Lihat semua".
 - Copy Rina diselaraskan dengan foto before/after yang tersedia.
 
 ## Kenapa hybrid
@@ -40,6 +44,8 @@ gradasi radial; desktop tetap memakai foto. Ini menghilangkan blur yang tidak pe
 | Overflow 768 / 1024 | 0 px |
 | Console error | 0 |
 | Header saat scroll | tetap di y=0, class `hdr--scrolled`, latar solid |
+| Header mobile | solid 64px, hero mulai y=64, tanpa bleed |
+| Submenu mobile | accordion tertutup; tinggi menu 475px |
 | Menu mobile | drawer penuh, X, Esc, klik header, fokus kembali, link navigasi |
 | Rasio gambar mobile | semua <= 0,29 (downscale, bukan upscale) |
 
