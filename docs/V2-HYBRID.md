@@ -11,7 +11,10 @@ Bukan lagi pengejaran piksel identik terhadap mockup.
   clinics, testimonials, CTA, footer.
 - Permukaan section dibuat CSS: latar, kartu, border, bayangan, gradasi.
 - Tidak ada plate gambar dan tidak ada aset hasil ekstraksi 881 px.
-- Foto memakai aset high-res v1 di `public/img/parity/` (placeholder berlisensi).
+- Foto homepage memakai aset high-res v1 di `public/img/parity/` (placeholder
+  berlisensi). Hero dan enam gambar konten memakai ilustrasi AI di `public/img/ai/`.
+- Ilustrasi AI diberi caption "Ilustrasi AI" di halaman; bukan foto brand, staf,
+  pasien, atau bukti before/after. Provenance di `docs/AI-IMAGES.md`.
 - Header homepage fixed: transparan di atas hero di desktop, solid setelah scroll > 8px.
 - Di <=860px header selalu solid dan hero dimulai tepat di bawahnya; tidak ada foto
   yang menembus header.
@@ -35,11 +38,12 @@ gradasi radial; desktop tetap memakai foto. Ini menghilangkan blur yang tidak pe
 | Pemeriksaan | Hasil |
 |---|---:|
 | `npm run build` | 19 halaman |
-| `npm run check` | 1.168 referensi internal, 0 broken link |
+| `npm run check` | 1.181 referensi internal, 0 broken link |
 | `parity:text` | 9/9 section sesuai fixture |
 | Tinggi dokumen 881 | 1.786 px |
 | Batas 9 section | 0 px selisih |
-| Gambar homepage | 18, 0 broken, 0 zero-box |
+| Gambar homepage | 18, 0 broken, 0 zero-box (17 parity + 1 AI hero) |
+| Gambar konten | 6 ilustrasi di 8 halaman, 0 broken |
 | Overflow 390 | 0 px di 13 route |
 | Overflow 768 / 1024 | 0 px |
 | Console error | 0 |
@@ -57,10 +61,12 @@ belum diubah agar warna tetap dekat dengan desain v2.
 - `src/pages/index.astro` — homepage, seluruh aturan visual.
 - `src/components/Header.astro` — nav desktop, menu mobile, perilaku keyboard.
 - `src/components/Footer.astro` — footer lima kolom.
+- `src/components/PageMedia.astro` — gambar konten dengan caption dan rasio.
 - `src/data/site.ts` — konten, cabang, layanan, produk, artikel.
 - `src/data/images.ts` — manifest gambar; hanya path gambar di sini.
 - `src/styles/tokens.css` — warna, spacing, radius, tipografi.
-- `public/img/parity/` — 18 foto high-res berlisensi.
+- `public/img/parity/` — 17 foto high-res berlisensi.
+- `public/img/ai/` — 7 ilustrasi AI, caption wajib.
 
 ## Menjalankan
 
@@ -83,9 +89,10 @@ BASE_URL=http://127.0.0.1:4420 node scripts/parity-home.mjs
 
 ## Catatan data
 
-Semua foto adalah placeholder berlisensi, bukan fotografi VALPURE. Provenance ada di
-`docs/placeholder-assets.md`. Alamat, nomor, dan testimoni adalah data demo; jangan
-dianggap sebagai data resmi.
+Semua foto berlisensi adalah placeholder, bukan fotografi VALPURE. Provenance ada di
+`docs/placeholder-assets.md`. Tujuh ilustrasi AI dan captionnya dijelaskan di
+`docs/AI-IMAGES.md`; gambar itu bukan staf, pasien, atau hasil treatment asli.
+Alamat, nomor, dan testimoni adalah data demo; jangan dianggap sebagai data resmi.
 
 ## Perbandingan branch
 

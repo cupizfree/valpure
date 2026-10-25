@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageMedia from '../../components/PageMedia.astro';
 import { services, branches, waLink } from '../../data/site';
 
 export function getStaticPaths() {
@@ -8,6 +9,13 @@ export function getStaticPaths() {
 
 const { service } = Astro.props;
 const others = services.filter((s) => s.slug !== service.slug);
+const mediaBySlug: Record<string, string> = {
+  slimming: 'aiTreatmentSlimming',
+  contouring: 'aiTreatmentSlimming',
+  kulit: 'aiTreatmentFacial',
+  'hair-beauty': 'aiSkincareProducts',
+};
+const media = mediaBySlug[service.slug] ?? 'aiAboutClinic';
 const branchList = branches.map((b) => b.city).join(', ');
 ---
 
@@ -38,6 +46,12 @@ const branchList = branches.map((b) => b.city).join(', ');
   <section class="section">
     <div class="wrap detail">
       <div class="detail__main">
+        <PageMedia
+          name={media}
+          ratio="16 / 9"
+          class="detail-media"
+          caption={`Ilustrasi AI untuk kategori ${service.title}, bukan hasil treatment.`}
+        />
         <h2>Treatment di kategori ini</h2>
         <ul class="treat">
           {service.treatments.map((t) => (
@@ -119,6 +133,7 @@ const branchList = branches.map((b) => b.city).join(', ');
   .page-head { padding-block: var(--s-6) var(--s-5); background: var(--paper-2); border-bottom: 1px solid var(--line); }
 
   .detail { display: grid; grid-template-columns: 1.5fr 1fr; gap: var(--s-6); align-items: start; }
+  .detail-media { margin-bottom: var(--s-5); }
   .detail__main h2 { margin-top: var(--s-6); }
   .detail__main h2:first-child { margin-top: 0; }
   .detail__main p { color: var(--ink-soft); }

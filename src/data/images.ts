@@ -1,9 +1,10 @@
 // Image manifest — the only place image paths live.
 // Swap a file in public/img/ and update `src` here; no layout file changes.
-// Every entry is a licensed placeholder, NOT brand photography.
-// Full provenance (author, licence, source page, dimensions) lives in
-// docs/placeholder-assets.md — regenerate that file from docs/placeholder-assets.json.
-// No AI-generated faces anywhere in this manifest.
+// Contains licensed placeholder photography AND AI-generated illustrations.
+// AI images are labelled in the manifest and in visible captions. They are not
+// brand photography, real staff, real patients, or before/after evidence.
+// Licensed-photo provenance lives in docs/placeholder-assets.md.
+// AI-image provenance and prompts live in docs/AI-IMAGES.md.
 
 export type Photo = {
   src: string;
@@ -97,11 +98,48 @@ export const photos: Record<string, Photo> = {
   // CUP-11 parity assets — sudah dipotong ke rasio slot mockup 881 px
   // (lihat docs/mockups/parity-map.md §12). Jangan di-crop ulang di CSS.
   heroPortrait: {
-    src: '/img/parity/hero-portrait.jpg',
-    alt: 'Placeholder: perempuan dengan kemeja putih, menoleh ke kiri.',
-    credit: 'Foto placeholder: Arina Krasnikova / Pexels',
+    src: '/img/ai/hero-korean.jpg',
+    alt: 'Ilustrasi AI: perempuan Korea dengan kemeja putih, tangan di dagu, latar krem.',
+    credit: 'Ilustrasi AI dibuat dengan Manus, bukan foto brand',
     placeholder: true,
   },
+  aiAboutClinic: {
+    src: '/img/ai/about-clinic.jpg',
+    alt: 'Ilustrasi AI: interior klinik kecantikan dengan meja kayu, batu terang, dan anggrek.',
+    credit: 'Ilustrasi AI dibuat dengan Manus, bukan foto brand',
+    placeholder: true,
+  },
+  aiTreatmentFacial: {
+    src: '/img/ai/treatment-facial.jpg',
+    alt: 'Ilustrasi AI: klien berbaring dengan masker wajah di ruang perawatan.',
+    credit: 'Ilustrasi AI dibuat dengan Manus, bukan foto brand',
+    placeholder: true,
+  },
+  aiTreatmentSlimming: {
+    src: '/img/ai/treatment-slimming.jpg',
+    alt: 'Ilustrasi AI: ruang body contouring dengan bed dan alat perawatan.',
+    credit: 'Ilustrasi AI dibuat dengan Manus, bukan foto brand',
+    placeholder: true,
+  },
+  aiSkincareProducts: {
+    src: '/img/ai/skincare-products.jpg',
+    alt: 'Ilustrasi AI: botol dan jar skincare tanpa merek di atas batu travertine.',
+    credit: 'Ilustrasi AI dibuat dengan Manus, bukan foto brand',
+    placeholder: true,
+  },
+  aiArticleSkincare: {
+    src: '/img/ai/article-skincare.jpg',
+    alt: 'Ilustrasi AI: flat lay produk skincare dan handuk di atas batu beige.',
+    credit: 'Ilustrasi AI dibuat dengan Manus, bukan foto brand',
+    placeholder: true,
+  },
+  aiConsultation: {
+    src: '/img/ai/consultation.jpg',
+    alt: 'Ilustrasi AI: dua perempuan dalam sesi konsultasi di klinik.',
+    credit: 'Ilustrasi AI dibuat dengan Manus, bukan foto brand',
+    placeholder: true,
+  },
+
   aboutLobby: {
     src: '/img/parity/about-clinic-lobby.jpg',
     alt: 'Placeholder: lobi hotel terang dengan meja resepsionis kayu dan tanaman hijau.',

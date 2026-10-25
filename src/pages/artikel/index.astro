@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageMedia from '../../components/PageMedia.astro';
 import { articles } from '../../data/articles';
 ---
 
@@ -15,6 +16,13 @@ import { articles } from '../../data/articles';
         Tiga tulisan yang isinya bisa dilacak ke sumber publik brand. Kalau belum ada bahan yang
         terverifikasi, belum ada artikelnya.
       </p>
+
+      <PageMedia
+        name="aiArticleSkincare"
+        ratio="21 / 9"
+        class="page-media"
+        caption="Ilustrasi AI: rutinitas skincare, bukan foto produk."
+      />
 
       <ul class="alist">
         {articles.map((a) => (
@@ -32,6 +40,8 @@ import { articles } from '../../data/articles';
 
 <style>
   .page-h1 { font-size: clamp(2rem, 1.5rem + 2.4vw, 3.2rem); margin-bottom: var(--s-3); }
+
+  .page-media { margin-top: var(--s-6); }
 
   .alist {
     list-style: none;

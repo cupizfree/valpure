@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageMedia from '../../components/PageMedia.astro';
 import { articles, articleBySlug } from '../../data/articles';
 
 export function getStaticPaths() {
@@ -8,6 +9,11 @@ export function getStaticPaths() {
 
 const { article } = Astro.props;
 const related = articles.filter((a) => a.slug !== article.slug);
+const mediaBySlug: Record<string, string> = {
+  'lima-cabang': 'aiAboutClinic',
+  'cek-produk-sebelum-beli': 'aiSkincareProducts',
+};
+const media = mediaBySlug[article.slug] ?? 'aiTreatmentFacial';
 ---
 
 <Base title={article.title} description={article.dek} ogType="article">
@@ -16,6 +22,13 @@ const related = articles.filter((a) => a.slug !== article.slug);
       <p class="eyebrow">Artikel</p>
       <h1 class="page-h1">{article.title}</h1>
       <p class="lede">{article.dek}</p>
+
+      <PageMedia
+        name={media}
+        ratio="16 / 9"
+        class="page-media"
+        caption="Ilustrasi AI, bukan dokumentasi cabang atau produk."
+      />
 
       <div class="body">
         {article.paragraphs.map((p) => <p>{p}</p>)}
@@ -56,6 +69,7 @@ const related = articles.filter((a) => a.slug !== article.slug);
 <style>
   .wrap--narrow { max-width: 760px; }
   .page-h1 { font-size: clamp(1.9rem, 1.4rem + 2.2vw, 2.9rem); margin-bottom: var(--s-3); }
+  .page-media { margin-top: var(--s-5); }
   .body { margin-top: var(--s-5); }
   .body p { font-size: 1.02rem; color: var(--ink-soft); }
 

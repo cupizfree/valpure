@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageMedia from '../components/PageMedia.astro';
 import { site, team, branches, services } from '../data/site';
 ---
 
@@ -20,7 +21,15 @@ import { site, team, branches, services } from '../data/site';
 </section>
 
 <section class="section">
-  <div class="wrap prose">
+  <div class="wrap">
+    <PageMedia
+      name="aiAboutClinic"
+      ratio="16 / 9"
+      class="page-media"
+      loading="eager"
+      caption="Ilustrasi AI: ruang perawatan VALPURE, bukan foto cabang."
+    />
+    <div class="prose">
     <h2>Kenapa kami ada</h2>
     <p>
       Banyak orang datang ke klinik setelah bertahun-tahun mencoba sendiri: diet yang berhenti di tengah,
@@ -74,6 +83,7 @@ import { site, team, branches, services } from '../data/site';
       Kami tidak memakainya sebagai headline. Yang bisa diverifikasi: jumlah cabang, alamat, jam buka,
       daftar alat, dan nomor BPOM produk. Sisanya biar hasil yang bicara.
     </p>
+    </div>
   </div>
 </section>
 
@@ -103,6 +113,7 @@ import { site, team, branches, services } from '../data/site';
 
   .page-head h1 { max-width: 22ch; }
 
+  .page-media { margin-bottom: var(--s-6); }
   .prose { max-width: var(--wrap-narrow); }
   .prose h2 { margin-top: var(--s-6); }
   .prose h2:first-child { margin-top: 0; }

@@ -128,16 +128,16 @@
   },
   "images": {
     "count": 18,
-    "fromParity": 18,
+    "fromParity": 17,
     "broken": [],
     "zeroBox": [],
     "rows": [
       {
-        "src": "/img/parity/hero-portrait.jpg",
-        "alt": "Placeholder: perempuan dengan kemeja putih, menoleh ke kiri.",
+        "src": "/img/ai/hero-korean.jpg",
+        "alt": "Ilustrasi AI: perempuan Korea dengan kemeja putih, tangan di dagu, latar krem.",
         "natural": [
-          1600,
-          701
+          1664,
+          2080
         ],
         "box": [
           881,

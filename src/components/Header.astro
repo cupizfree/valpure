@@ -308,7 +308,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   .hdr--overlay {
     position: fixed;
     inset: 0 0 auto;
-    background: transparent;
+    background: linear-gradient(to bottom, rgb(251 248 246 / 92%), rgb(251 248 246 / 48%) 72%, rgb(251 248 246 / 0%));
     border-bottom: 0;
     backdrop-filter: none;
     transition: background-color 180ms var(--ease), box-shadow 180ms var(--ease);

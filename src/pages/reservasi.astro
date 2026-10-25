@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageMedia from '../components/PageMedia.astro';
 import { site, branches, services } from '../data/site';
 
 // digits-only WhatsApp per branch, consumed by the client script below.
@@ -25,6 +26,13 @@ const treatments = services.flatMap((s) => s.treatments.map((t) => ({ group: s.t
 
 <section class="section">
   <div class="wrap resv">
+    <PageMedia
+      name="aiConsultation"
+      ratio="21 / 9"
+      class="resv-media"
+      loading="eager"
+      caption="Ilustrasi AI: sesi konsultasi."
+    />
     <form class="form" id="resv-form" novalidate>
       <fieldset>
         <legend>Data diri</legend>
@@ -289,6 +297,8 @@ const treatments = services.flatMap((s) => s.treatments.map((t) => ({ group: s.t
   .consent label { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: var(--step-0); color: var(--ink-soft); }
 
   .status { font-size: var(--step--1); color: var(--espresso-soft); margin-top: var(--s-3); }
+
+  .resv-media { grid-column: 1 / -1; margin-bottom: var(--s-2); }
 
   .side { display: grid; gap: var(--s-3); }
   .card { border: 1px solid var(--line); background: var(--paper); padding: var(--s-4); display: grid; gap: var(--s-2); align-content: start; }

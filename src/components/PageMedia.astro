@@ -1,0 +1,71 @@
+---
+import { photo } from '../data/images';
+
+interface Props {
+  name: string;
+  caption?: string;
+  ratio?: string;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+  width?: number;
+  height?: number;
+  sizes?: string;
+}
+
+const {
+  name,
+  caption,
+  ratio = '3 / 2',
+  class: className = '',
+  loading = 'lazy',
+  width = 1600,
+  height = 1067,
+  sizes = '(max-width: 900px) 100vw, 80vw',
+} = Astro.props;
+
+const p = photo(name);
+---
+
+<figure class={`media ${className}`} style={`--media-ratio:${ratio}`}>
+  <div class="media__frame">
+    <img
+      src={p.src}
+      alt={p.alt}
+      width={width}
+      height={height}
+      sizes={sizes}
+      loading={loading}
+      decoding="async"
+      data-placeholder={p.placeholder ? 'true' : undefined}
+    />
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .media {
+    margin: 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .media__frame {
+    overflow: hidden;
+    background: var(--sand-2);
+    aspect-ratio: var(--media-ratio, 3 / 2);
+  }
+
+  .media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .media figcaption {
+    font-size: 0.72rem;
+    line-height: 1.5;
+    letter-spacing: 0.03em;
+    color: var(--ink-soft);
+  }
+</style>
