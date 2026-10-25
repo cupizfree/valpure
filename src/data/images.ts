@@ -1,4 +1,4 @@
-// Image manifest — the only place image paths live.
+// Image manifest - the only place image paths live.
 // Swap a file in public/img/ and update `src` here; no layout file changes.
 // Contains licensed placeholder photography AND AI-generated illustrations.
 // AI images are labelled in the manifest and in visible captions. They are not
@@ -95,7 +95,7 @@ export const photos: Record<string, Photo> = {
     placeholder: true,
   },
 
-  // CUP-11 parity assets — sudah dipotong ke rasio slot mockup 881 px
+  // CUP-11 parity assets - sudah dipotong ke rasio slot mockup 881 px
   // (lihat docs/mockups/parity-map.md §12). Jangan di-crop ulang di CSS.
   heroPortrait: {
     src: '/img/ai/hero-korean.jpg',

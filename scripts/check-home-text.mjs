@@ -13,7 +13,7 @@ const BASE = process.env.BASE_URL ?? 'http://127.0.0.1:4321';
 const EXPECTED = {
   header: [
     'VAL', 'BEAUTY & SLIMMING',
-    'Home', 'About', 'Treatments', 'VALPURE Skincare', 'Our Clinics', 'Articles', 'Contact',
+    'Home', 'About', 'Treatments', 'Skincare', 'Our Clinics', 'Articles', 'Contact',
     'ID', 'Book Appointment',
   ],
   hero: [
@@ -23,7 +23,6 @@ const EXPECTED = {
     'dengan perawatan profesional, teknologi modern, dan solusi',
     'kecantikan yang dipersonalisasi.',
     'Book Appointment', 'Explore Treatments',
-    'Healthy', 'Confident', 'More You',
     'Profesional', '& Berpengalaman',
     'Teknologi', 'Modern',
     'Treatment Aman', '& Terpercaya',
@@ -37,7 +36,7 @@ const EXPECTED = {
     'didukung oleh tenaga ahli profesional, teknologi terkini, dan',
     'standar pelayanan terbaik.',
     'Tentang Kami',
-    '5', 'Cabang di Indonesia',
+    '4', 'Cabang di Indonesia',
     '10K+', 'Pelanggan Puas',
     '50+', 'Jenis Treatment',
     '4.9/5', 'Rating Pelanggan',
@@ -74,7 +73,7 @@ const EXPECTED = {
     'Purwokerto', 'Jl. Di Panjaitan No. 167,', 'Purwokerto, Jawa Tengah',
     'Banyumas', 'Banyumas, Jawa Tengah',
     'Karawang', 'Karawang, Jawa Barat',
-    'Solo', 'Surakarta, Jawa Tengah',
+    'Kroya', 'Kroya, Jawa Tengah',
   ],
   testimonials: [
     'REAL STORIES, REAL BEAUTY',
@@ -90,7 +89,7 @@ const EXPECTED = {
     'Rina, Karawang',
     'before', 'after',
     '"Jerawat berkurang dan kulit lebih', 'halus setelah treatment rutin."',
-    'Dewi, Solo',
+    'Dewi, Banyumas',
   ],
   cta: [
     'Mulai Perjalanan Kecantikanmu Sekarang',
@@ -100,10 +99,10 @@ const EXPECTED = {
   footer: [
     'VAL', 'BEAUTY & SLIMMING', 'YOUR LUXURIOUS BEAUTY',
     'Navigasi',
-    'Beranda', 'Tentang Kami', 'Layanan', 'VALPURE Skincare', 'Cabang', 'Promo', 'Artikel', 'Kontak',
+    'Beranda', 'Tentang Kami', 'Layanan', 'Skincare', 'Cabang', 'Promo', 'Artikel', 'Kontak',
     'Layanan Populer',
     'Facial Treatment', 'Body Slimming', 'Laser Hair Removal', 'Eyelash Extension', 'Permanent Make Up',
-    'Hubungi Kami', '+62 812-xxxx-xxxx', 'hello@valbeautyslimming.com',
+    'Hubungi Kami', '0895-4032-50140',
     '© 2026 VAL Beauty & Slimming. All Rights Reserved.',
     'Kebijakan Privasi', 'Syarat & Ketentuan',
   ],

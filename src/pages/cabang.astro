@@ -8,12 +8,8 @@ const photoBySlug: Record<string, string> = {
   banyumas: 'clinicBanyumas',
   kroya: 'clinicKroya',
   karawang: 'clinicKarawang',
-  solo: 'clinicSolo',
 };
 
-// Solo publishes the same WhatsApp digits as Kroya in every source found.
-// Shown as published; awaiting brand confirmation before it is treated as Solo's own line.
-const duplicateWa = branches.filter((b) => b.wa === branches.find((x) => x.slug === 'kroya')!.wa).map((b) => b.city);
 ---
 
 <Base
@@ -41,7 +37,7 @@ const duplicateWa = branches.filter((b) => b.wa === branches.find((x) => x.slug 
               <dl class="brow__facts">
                 <div>
                   <dt>Alamat</dt>
-                  <dd>{b.address ?? 'Alamat jalan belum dipublikasikan — konfirmasi lewat WhatsApp.'}</dd>
+                  <dd>{b.address ?? 'Alamat jalan belum dipublikasikan - konfirmasi lewat WhatsApp.'}</dd>
                 </div>
                 {b.landmark && (
                   <div>
@@ -58,13 +54,7 @@ const duplicateWa = branches.filter((b) => b.wa === branches.find((x) => x.slug 
                   <dd>{b.waDisplay}</dd>
                 </div>
               </dl>
-              {b.slug === 'solo' && (
-                <p class="note">
-                  Nomor WhatsApp Solo masih sama dengan nomor Kroya di sumber publik. Konfirmasi dulu
-                  ke admin sebelum dianggap nomor khusus Solo.
-                </p>
-              )}
-              <a class="btn" href={waLink(b.wa, `Halo VALPURE ${b.city}, saya ingin bertanya soal jadwal.`)} rel="noopener noreferrer" target="_blank">
+              <a class="btn" href={waLink(b.wa, `Halo VAL Beauty & Slimming ${b.city}, saya ingin bertanya soal jadwal.`)} rel="noopener noreferrer" target="_blank">
                 Chat WhatsApp {b.city} <span class="btn__arrow" aria-hidden="true">→</span>
               </a>
             </div>
@@ -72,10 +62,6 @@ const duplicateWa = branches.filter((b) => b.wa === branches.find((x) => x.slug 
         ))}
       </ul>
 
-      <p class="note">
-        Nomor yang tampil sama di lebih dari satu cabang: {duplicateWa.join(', ')}. Belum ada nomor
-        terpisah yang terverifikasi untuk cabang tersebut.
-      </p>
     </div>
   </section>
 </Base>

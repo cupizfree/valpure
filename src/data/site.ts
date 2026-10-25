@@ -3,16 +3,16 @@
 // Fields the research could not confirm are omitted, not filled with placeholders.
 
 export const site = {
-  name: 'VALPURE',
+  name: 'VAL Beauty & Slimming',
   legalName: 'VAL BEAUTY & SLIMMING',
   // Verbatim from the logo artwork and Linktree: "- Your Luxurious Beauty -"
   tagline: '- Your Luxurious Beauty -',
   url: 'https://valpure.id',
   // Functional positioning that repeats across every channel. The brand's own
   // "#1 Slimming & Contouring" claim is unverified and is deliberately not used.
-  positioning: 'Klinik kecantikan & slimming — alat lengkap, harga terjangkau.',
+  positioning: 'Klinik kecantikan & slimming - alat lengkap, harga terjangkau.',
   description:
-    'VALPURE — klinik kecantikan & slimming dengan 5 cabang: Purwokerto, Banyumas, Kroya, Karawang, dan Solo. Buka setiap hari 09.00-19.00 WIB.',
+    'VAL Beauty & Slimming - klinik kecantikan & slimming dengan 4 cabang: Purwokerto, Banyumas, Kroya, dan Karawang. Buka setiap hari 09.00-19.00 WIB.',
   // Promoted on every branch post; applies to all locations.
   hours: 'Setiap hari, 09.00-19.00 WIB',
   socials: [
@@ -67,19 +67,6 @@ export const branches = [
     wa: '6285746149200',
     waDisplay: '0857-46-149-200',
   },
-  {
-    slug: 'solo',
-    city: 'Solo',
-    region: 'Jawa Tengah',
-    role: 'Cabang',
-    // Street address is not published anywhere; only the WhatsApp number is.
-    address: null,
-    landmark: null,
-    // WA Solo still carries the same digits as Kroya in every published source —
-    // shown as-is, pending confirmation from the brand. Do not "fix" by guessing.
-    wa: '6285225841607',
-    waDisplay: '085-225-84-1607',
-  },
 ];
 
 export const branchByCity = (city) => branches.find((b) => b.city === city) ?? null;
@@ -95,7 +82,7 @@ export const services = [
     summary:
       'Program penurunan lemak tubuh dengan alat yang dipilih sesuai area, bukan satu mesin untuk semua orang.',
     intro:
-      'Slimming di VALPURE memakai beberapa modalitas berbeda. Yang menentukan pilihan bukan tren, tapi area lemak, ketebalan jaringan, dan target yang kamu bawa saat konsultasi.',
+      'Slimming di VAL Beauty & Slimming memakai beberapa modalitas berbeda. Yang menentukan pilihan bukan tren, tapi area lemak, ketebalan jaringan, dan target yang kamu bawa saat konsultasi.',
     treatments: [
       'Fat Freezing (cryolipolysis)',
       'EMSculpt+ body sculpting',
@@ -105,7 +92,7 @@ export const services = [
     ],
     points: [
       'Konsultasi awal memetakan area dan menetapkan target yang bisa dievaluasi.',
-      'Alat dipilih per area — fat freezing untuk area lemak besar, mesolipo untuk area kecil.',
+      'Alat dipilih per area - fat freezing untuk area lemak besar, mesolipo untuk area kecil.',
       'Evaluasi berkala dengan ukur dan foto, bukan perasaan setelah sesi.',
     ],
     note: 'Untuk area lemak membandel yang besar, fat freezing umumnya lebih awet dibanding mesolipo yang butuh volume lebih banyak.',
@@ -117,7 +104,7 @@ export const services = [
     summary:
       'Pembentukan garis wajah dan tubuh pada area spesifik: rahang, pipi, hidung, dagu, sampai kontur tubuh.',
     intro:
-      'Contouring menangani area yang tidak berubah hanya dengan diet — garis rahang, pipi chubby, smile line, sampai proporsi tubuh. Rencana dibuat per area, dengan batas yang jelas sejak konsultasi pertama.',
+      'Contouring menangani area yang tidak berubah hanya dengan diet - garis rahang, pipi chubby, smile line, sampai proporsi tubuh. Rencana dibuat per area, dengan batas yang jelas sejak konsultasi pertama.',
     treatments: [
       'Threadlift',
       'Botox Korea (dahi / rahang / full face)',
@@ -139,7 +126,7 @@ export const services = [
     summary:
       'Perawatan kulit berbasis alat dan booster: pigmentasi, jerawat, kusam, sampai peremajaan.',
     intro:
-      'Lini kulit menangani masalah permukaan dan lapisan lebih dalam — flek, jerawat, bekas jerawat, kusam, dan tanda penuaan. Pendekatannya bertahap, disesuaikan kondisi kulit saat asesmen.',
+      'Lini kulit menangani masalah permukaan dan lapisan lebih dalam - flek, jerawat, bekas jerawat, kusam, dan tanda penuaan. Pendekatannya bertahap, disesuaikan kondisi kulit saat asesmen.',
     treatments: [
       'PICO+ laser',
       'ZIFU+',
@@ -168,7 +155,7 @@ export const services = [
     summary:
       'Rambut, kuku, dan perawatan tubuh: smoothing, keratin, hair coloring, nail art, waxing, eyelash, brow.',
     intro:
-      'VALPURE bukan hanya klinik medis — layanan salon dan beauty ikut berjalan di cabang yang sama. Ini yang membuat kunjungan bisa digabung: satu jadwal untuk treatment dan perawatan rutin.',
+      'VAL Beauty & Slimming bukan hanya klinik medis - layanan salon dan beauty ikut berjalan di cabang yang sama. Ini yang membuat kunjungan bisa digabung: satu jadwal untuk treatment dan perawatan rutin.',
     treatments: [
       'Smoothing',
       'Keratin',
@@ -253,31 +240,31 @@ export const products = [
 ];
 
 // Only names that appear in a public source. No specialist title is published anywhere,
-// so none is written here — the doctor is credited exactly as the brand credits her.
+// so none is written here - the doctor is credited exactly as the brand credits her.
 export const team = [
   {
     name: 'dr. Vincensia Valentine',
     role: 'Founder & Dokter Penanggung Jawab',
     note: 'Tampil sebagai wajah brand di seluruh kanal resmi (@valbeautyslimming).',
-    source: 'Bio resmi Instagram, TikTok, dan Threads VALPURE.',
+    source: 'Bio resmi Instagram, TikTok, dan Threads VAL Beauty & Slimming.',
   },
 ];
 
 // Verbatim public reviews. Attributed, unedited. The first two are about beauty services,
-// not slimming — kept because they are real, not because they prove a slimming claim.
+// not slimming - kept because they are real, not because they prove a slimming claim.
 export const testimonials = [
   {
     quote:
       'Pernah manicure pedicure di Val Beauty, sangat fast respon pengerjaan manicure dan pedicure memuaskan dan detail.',
     author: 'SC Wulandarii',
-    source: 'idfirms, 16 Juni 2023 — cabang Purwokerto',
+    source: 'idfirms, 16 Juni 2023 - cabang Purwokerto',
     topic: 'Beauty',
   },
   {
     quote:
       'Besttt banget deh sama pelayanan di VAL sangat baik, tempatnya super clean jdi tambah betah. Hasil eylashnya yg nyaman ga bikin risih bulutnya lembutt.',
     author: 'Riski',
-    source: 'idfirms, 19 Juli 2023 — cabang Banyumas',
+    source: 'idfirms, 19 Juli 2023 - cabang Banyumas',
     topic: 'Beauty',
   },
   {
@@ -293,7 +280,7 @@ export const nav = [
   { href: '/', label: 'Home' },
   { href: '/tentang/', label: 'About' },
   { href: '/layanan/', label: 'Treatments', children: services.map((s) => ({ href: `/layanan/${s.slug}/`, label: s.title })) },
-  { href: '/produk/', label: 'VALPURE Skincare' },
+  { href: '/produk/', label: 'Skincare' },
   { href: '/cabang/', label: 'Our Clinics', children: branches.map((b) => ({ href: `/cabang/#${b.slug}`, label: b.city })) },
   { href: '/artikel/', label: 'Articles' },
   { href: '/kontak/', label: 'Contact' },

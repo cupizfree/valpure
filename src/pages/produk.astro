@@ -19,7 +19,7 @@ const unpriced = products.filter((p) => !p.price);
     <h1>Perawatan lanjutan di rumah.</h1>
     <p class="lede">
       Produk VALPURE dipakai sebagai pendamping program klinik, bukan pengganti. Nama dan ukuran di bawah
-      diambil dari katalog toko resmi. Harga yang tidak dipublikasikan tidak kami tebak — cek langsung di Shopee.
+      diambil dari katalog toko resmi. Harga yang tidak dipublikasikan tidak kami tebak - cek langsung di Shopee.
     </p>
   </div>
 </section>
@@ -54,7 +54,7 @@ const unpriced = products.filter((p) => !p.price);
                     <span class="pcat">{p.category}</span>
                     {p.note && <span class="pnote">{p.note}</span>}
                   </th>
-                  <td>{p.size ?? '—'}</td>
+                  <td>{p.size ?? '-'}</td>
                   <td class="price">{p.price}</td>
                 </tr>
               ))}
@@ -67,7 +67,7 @@ const unpriced = products.filter((p) => !p.price);
             <h2>Harga belum dipublikasikan</h2>
             <p class="small">
               Produk berikut ada di toko resmi, tapi harganya tidak terbaca saat riset. Cek harga terkini
-              di Shopee — jangan percaya angka dari sumber lain.
+              di Shopee - jangan percaya angka dari sumber lain.
             </p>
             <ul class="ulist">
               {unpriced.map((p) => (
@@ -98,7 +98,7 @@ const unpriced = products.filter((p) => !p.price);
         <div class="card card--quiet">
           <p class="eyebrow">Terdaftar BPOM</p>
           <p class="small">
-            <strong>Calm Down Skin Barrier Repair</strong> — No. BPOM NA18260112165, berlaku.
+            <strong>Calm Down Skin Barrier Repair</strong> - No. BPOM NA18260112165, berlaku.
             Diproduksi PT Soojin Nareswari Kosmetika.
           </p>
         </div>

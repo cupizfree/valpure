@@ -19,9 +19,9 @@ const { title, description, ogType = 'website', path = Astro.url.pathname, overl
 const canonical = new URL(path, Astro.site ?? site.url).href;
 // tagline is verbatim "- Your Luxurious Beauty -"; strip its dashes so the <title> reads clean.
 const titleTagline = site.tagline.replace(/^-\s*|\s*-$/g, '');
-const fullTitle = title === site.name ? `${site.name} — ${titleTagline}` : `${title} | ${site.name}`;
+const fullTitle = title === site.name ? `${site.name} | ${titleTagline}` : `${title} | ${site.name}`;
 
-// schema.org MedicalClinic — one node, emitted site-wide.
+// schema.org MedicalClinic - one node, emitted site-wide.
 // Only facts the research confirmed: legal name, branches, hours, founder, social profiles.
 const clinicSchema = {
   '@context': 'https://schema.org',

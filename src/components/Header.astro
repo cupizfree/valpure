@@ -14,7 +14,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 <header class:list={['hdr', overlay && 'hdr--overlay']}>
   <div class="hdr__inner">
     <a class="hdr__brand" href="/">
-      <img class="hdr__mark" src="/img/brand/mark-black.png" alt="" width="512" height="572" aria-hidden="true" />
+      <img class="hdr__mark" src="/img/brand/mark-black-bold5.png" alt="" width="512" height="572" aria-hidden="true" />
       <span class="hdr__word">VAL</span>
       <span class="hdr__sub">Beauty &amp; Slimming</span>
       <span class="hdr__tag" aria-hidden="true">Your Luxurious Beauty</span>
@@ -157,8 +157,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     position: sticky;
     top: 0;
     z-index: 50;
-    background: color-mix(in srgb, var(--paper) 94%, transparent);
-    backdrop-filter: saturate(1.05) blur(8px);
+    background: var(--paper);
     border-bottom: 1px solid var(--line);
   }
 
@@ -182,23 +181,25 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     color: var(--espresso);
   }
 
-  .hdr__mark { width: 24px; height: auto; display: block; }
+  .hdr__mark { width: 50px; height: auto; display: block; }
 
   .hdr__word {
     font-family: var(--font-display);
-    font-size: 1.5rem;
-    letter-spacing: 0.16em;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
     line-height: 1;
     font-weight: 500;
   }
 
   .hdr__sub {
     grid-column: 1 / -1;
-    font-size: 0.52rem;
-    letter-spacing: 0.28em;
+    font-size: 0.38rem;
+    line-height: 1;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ink-muted);
     margin-top: 0.2rem;
+    white-space: nowrap;
   }
 
   .hdr__tag { display: none; }
@@ -235,7 +236,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
   .hdr__caret { color: var(--tan-ink); }
 
-  /* Dropdown: hover for mouse, focus-within for keyboard — no JS needed */
+  /* Dropdown: hover for mouse, focus-within for keyboard - no JS needed */
   .hdr__panel {
     position: absolute;
     top: 100%;
@@ -607,10 +608,10 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   /* Homepage 861–1120: header overlay punya skala sendiri dan nav-nya masih muat,
      jadi nav desktop dipertahankan (halaman lain di rentang ini pakai menu seluler). */
   @media (min-width: 861px) and (max-width: 1120px) {
-    .hdr--overlay .hdr__nav,
-    .hdr--overlay .hdr__right { display: flex; }
-    .hdr--overlay .hdr__mobile { display: none; }
-    .hdr:not(.hdr--overlay) .hdr__inner { min-height: 71px; }
+    .hdr__nav,
+    .hdr__right { display: flex; }
+    .hdr__mobile { display: none; }
+    .hdr:not(.hdr--overlay) .hdr__inner { min-height: 70px; }
   }
 
   /* Di bawah 861 header homepage ikut menu seluler; foto hero tetap mulai dari y 0. */
@@ -619,6 +620,10 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       min-height: 56px;
       padding-inline: 20px;
     }
+
+    .hdr__mark { width: 48px; }
+    .hdr__word { font-size: 1.05rem; letter-spacing: 0.06em; }
+    .hdr__sub { font-size: 0.38rem; letter-spacing: 0.08em; }
 
     .hdr:not(.hdr--overlay) .hdr__inner { min-height: 64px; }
 
@@ -663,6 +668,47 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     .hdr--overlay .hdr__mark { width: 30px; }
     .hdr--overlay .hdr__word { font-size: 34px; }
     .hdr--overlay .hdr__sub { font-size: 7px; letter-spacing: 1.2px; }
+
+    .hdr__mark { width: 60px; }
+    .hdr__word { font-size: 1.05rem; }
+  }
+
+  /* Homepage overlay: layout sama dengan halaman lain, hanya latar yang transparan. */
+  .hdr--overlay .hdr__inner {
+    align-items: center;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .hdr--overlay .hdr__brand,
+  .hdr--overlay .hdr__nav,
+  .hdr--overlay .hdr__icon,
+  .hdr--overlay .hdr__lang { margin-top: 0; }
+
+  .hdr--overlay .hdr__mark { width: 50px; }
+
+  .hdr--overlay .hdr__word {
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+    padding-left: 0;
+  }
+
+  .hdr--overlay .hdr__sub {
+    font-size: 0.38rem;
+    letter-spacing: 0.08em;
+    margin-top: 0.2rem;
+    color: #2b1d12;
+  }
+
+  @media (min-width: 1100px) {
+    .hdr--overlay .hdr__mark { width: 60px; }
+    .hdr--overlay .hdr__word { font-size: 1.05rem; }
+  }
+
+  @media (max-width: 860px) {
+    .hdr--overlay .hdr__mark { width: 48px; }
+    .hdr--overlay .hdr__word { font-size: 1.05rem; }
   }
 
 </style>

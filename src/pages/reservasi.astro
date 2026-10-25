@@ -10,7 +10,7 @@ const treatments = services.flatMap((s) => s.treatments.map((t) => ({ group: s.t
 
 <Base
   title="Reservasi"
-  description="Buat reservasi VALPURE. Pilih cabang, treatment, dan tanggal — pesan terformat dikirim ke WhatsApp cabang yang kamu pilih."
+  description="Buat reservasi VAL Beauty & Slimming. Pilih cabang, treatment, dan tanggal - pesan terformat dikirim ke WhatsApp cabang yang kamu pilih."
 >
 
 <section class="page-head">
@@ -18,7 +18,7 @@ const treatments = services.flatMap((s) => s.treatments.map((t) => ({ group: s.t
     <p class="eyebrow">Reservasi</p>
     <h1>Ambil satu langkah.</h1>
     <p class="lede">
-      Isi data di bawah. Pesan dirangkai otomatis dan dikirim ke WhatsApp cabang yang kamu pilih —
+      Isi data di bawah. Pesan dirangkai otomatis dan dikirim ke WhatsApp cabang yang kamu pilih -
       bukan ke satu nomor pusat, supaya yang menjawab adalah orang di lokasi itu.
     </p>
   </div>
@@ -121,7 +121,7 @@ const treatments = services.flatMap((s) => s.treatments.map((t) => ({ group: s.t
 
       <div class="card card--quiet">
         <p class="eyebrow">Jam operasional</p>
-        <p class="small">{site.hours} — semua cabang.</p>
+        <p class="small">{site.hours} - semua cabang.</p>
       </div>
 
       <div class="card card--quiet">
@@ -225,7 +225,7 @@ const treatments = services.flatMap((s) => s.treatments.map((t) => ({ group: s.t
     const digits = waMap[cabang];
 
     const lines = [
-      `Halo VALPURE ${cabang}, saya ingin reservasi.`,
+      `Halo VAL Beauty & Slimming ${cabang}, saya ingin reservasi.`,
       '',
       `Nama: ${String(d.get('nama')).trim()}`,
       `WhatsApp: ${String(d.get('telepon')).trim()}`,
@@ -238,7 +238,7 @@ const treatments = services.flatMap((s) => s.treatments.map((t) => ({ group: s.t
     const message = lines.join('\n');
 
     if (!digits) {
-      status.textContent = 'Cabang belum dipilih — nomor WhatsApp tidak diketahui.';
+      status.textContent = 'Cabang belum dipilih - nomor WhatsApp tidak diketahui.';
       return;
     }
 

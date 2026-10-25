@@ -133,7 +133,7 @@ li { margin-bottom: var(--s-1); }
 .section--dark .eyebrow { color: var(--tan); }
 .section--dark .lede { color: var(--tan-soft); }
 
-/* Buttons — pill, sentence case, arrow */
+/* Buttons - pill, sentence case, arrow */
 .btn {
   display: inline-flex;
   align-items: center;

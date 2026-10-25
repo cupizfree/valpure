@@ -1,4 +1,4 @@
-/* VALPURE design tokens — single source for colour, type, space, motion.
+/* VALPURE design tokens - single source for colour, type, space, motion.
    Palette sampled from docs/mockups/mockup-homepage.png (see docs/mockups/mockup-spec.md).
    Cream paper, espresso ink, tan accent, one near-black band. */
 
@@ -66,14 +66,14 @@
   /* Motion */
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 
-  /* Parity scale — 1 unit = 1 px pada mockup 881 px.
+  /* Parity scale - 1 unit = 1 px pada mockup 881 px.
      Semua angka di docs/mockups/parity-map.md ditulis pada lebar 881, jadi
      `calc(50.5 * var(--u))` = 50,5 px di 881 dan 82,5 px di 1440 (rasio 1,634).
      Dipakai homepage + header/footer bersama; halaman lain tetap pakai --step-*. */
   --u: 0.11351vw;
 
   /* Warna hasil sampling PNG (parity-map §2.1). Tujuh warna yang gagal WCAG AA
-     diganti versi lebih gelap dari §11.1 — hue sama, paritas visual tetap. */
+     diganti versi lebih gelap dari §11.1 - hue sama, paritas visual tetap. */
   --p-paper: #fbf8f6;
   --p-paper-2: #f5f1ee;
   --p-band: #1b130b;

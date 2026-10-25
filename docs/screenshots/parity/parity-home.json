@@ -128,20 +128,20 @@
   },
   "images": {
     "count": 20,
-    "fromParity": 17,
+    "fromParity": 16,
     "broken": [],
     "zeroBox": [],
     "rows": [
       {
-        "src": "/img/brand/mark-black.png",
+        "src": "/img/brand/mark-black-bold5.png",
         "alt": "",
         "natural": [
           512,
           572
         ],
         "box": [
-          32,
-          36
+          50,
+          56
         ],
         "complete": true
       },
@@ -289,11 +289,11 @@
         "complete": true
       },
       {
-        "src": "/img/parity/clinic-solo.jpg",
-        "alt": "Placeholder: interior klinik, cermin besar dan kursi.",
+        "src": "/img/clinic-kroya.jpg",
+        "alt": "Placeholder: lounge klinik dengan sofa rotan dan meja kayu.",
         "natural": [
-          1600,
-          547
+          1920,
+          1517
         ],
         "box": [
           191,
@@ -380,15 +380,15 @@
         "complete": true
       },
       {
-        "src": "/img/brand/mark-black.png",
+        "src": "/img/brand/mark-black-bold5.png",
         "alt": "",
         "natural": [
           512,
           572
         ],
         "box": [
-          20,
-          22
+          34,
+          38
         ],
         "complete": true
       }
@@ -449,7 +449,7 @@
       "Home",
       "About",
       "Treatments",
-      "VALPURE Skincare",
+      "Skincare",
       "Our Clinics",
       "Articles",
       "Contact",
@@ -466,9 +466,6 @@
       "kecantikan yang dipersonalisasi.",
       "Book Appointment",
       "Explore Treatments",
-      "Healthy",
-      "Confident",
-      "More You",
       "Profesional",
       "& Berpengalaman",
       "Teknologi",
@@ -488,7 +485,7 @@
       "didukung oleh tenaga ahli profesional, teknologi terkini, dan",
       "standar pelayanan terbaik.",
       "Tentang Kami",
-      "5",
+      "4",
       "Cabang di Indonesia",
       "10K+",
       "Pelanggan Puas",
@@ -549,8 +546,8 @@
       "Banyumas, Jawa Tengah",
       "Karawang",
       "Karawang, Jawa Barat",
-      "Solo",
-      "Surakarta, Jawa Tengah"
+      "Kroya",
+      "Kroya, Jawa Tengah"
     ],
     "testimonials": [
       "REAL STORIES, REAL BEAUTY",
@@ -573,7 +570,7 @@
       "after",
       "\"Jerawat berkurang dan kulit lebih",
       "halus setelah treatment rutin.\"",
-      "Dewi, Solo"
+      "Dewi, Banyumas"
     ],
     "cta": [
       "Mulai Perjalanan Kecantikanmu Sekarang",
@@ -588,7 +585,7 @@
       "Beranda",
       "Tentang Kami",
       "Layanan",
-      "VALPURE Skincare",
+      "Skincare",
       "Cabang",
       "Promo",
       "Artikel",
@@ -600,8 +597,7 @@
       "Eyelash Extension",
       "Permanent Make Up",
       "Hubungi Kami",
-      "+62 812-xxxx-xxxx",
-      "hello@valbeautyslimming.com",
+      "0895-4032-50140",
       "© 2026 VAL Beauty & Slimming. All Rights Reserved.",
       "Kebijakan Privasi",
       "|",
