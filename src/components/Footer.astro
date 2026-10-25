@@ -31,9 +31,7 @@ const popular = [
   <div class="ftr__top">
     <div class="ftr__brand">
       <a class="ftr__logo" href="/" aria-label="VAL Beauty & Slimming — beranda">
-        <svg viewBox="0 0 32 22" width="24" height="16" aria-hidden="true" focusable="false">
-          <path d="M2 19h28M4 17 2 6l7 5 7-9 7 9 7-5-2 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
-        </svg>
+        <img class="ftr__mark" src="/img/brand/mark-black.png" alt="" width="512" height="572" aria-hidden="true" />
         <span class="ftr__word">VAL</span>
       </a>
       <p class="ftr__sub">Beauty &amp; Slimming</p>
@@ -176,7 +174,11 @@ const popular = [
     color: #2b1d12;
   }
 
-  .ftr__logo svg { width: calc(14 * var(--u)); height: calc(10 * var(--u)); margin-bottom: calc(6 * var(--u)); }
+  .ftr__mark {
+    width: calc(20 * var(--u));
+    height: auto;
+    margin-bottom: calc(6 * var(--u));
+  }
 
   .ftr__word {
     font-family: var(--font-display);
@@ -329,7 +331,7 @@ const popular = [
     }
 
     .ftr__brand { grid-column: 1 / -1; padding-top: 0; }
-    .ftr__logo svg { width: 18px; height: 13px; margin-bottom: 4px; }
+    .ftr__mark { width: 18px; margin-bottom: 4px; }
     .ftr__word { font-size: 30px; line-height: 1; }
     .ftr__sub { font-size: 7px; letter-spacing: 2px; margin-top: 6px; }
     .ftr__tag { font-size: 6px; letter-spacing: 1.2px; }

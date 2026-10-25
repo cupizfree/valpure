@@ -38,7 +38,7 @@ gradasi radial; desktop tetap memakai foto. Ini menghilangkan blur yang tidak pe
 | Pemeriksaan | Hasil |
 |---|---:|
 | `npm run build` | 19 halaman |
-| `npm run check` | 1.181 referensi internal, 0 broken link |
+| `npm run check` | 1.295 referensi internal, 0 broken link |
 | `parity:text` | 9/9 section sesuai fixture |
 | Tinggi dokumen 881 | 1.786 px |
 | Batas 9 section | 0 px selisih |
@@ -51,6 +51,8 @@ gradasi radial; desktop tetap memakai foto. Ini menghilangkan blur yang tidak pe
 | Header mobile | solid 64px, hero mulai y=64, tanpa bleed |
 | Submenu mobile | accordion tertutup; tinggi menu 475px |
 | Menu mobile | drawer penuh, X, Esc, klik header, fokus kembali, link navigasi |
+| Logo header/footer | mark baru, tidak overflow di 320–1440 |
+| Favicon | ico + 32/180/192/512 + manifest, semua HTTP 200 |
 | Rasio gambar mobile | semua <= 0,29 (downscale, bukan upscale) |
 
 Enam kontras teks masih 4,36–4,46 (ambang AA 4,5). Ini diwarisi dari mockup dan
@@ -67,6 +69,9 @@ belum diubah agar warna tetap dekat dengan desain v2.
 - `src/styles/tokens.css` — warna, spacing, radius, tipografi.
 - `public/img/parity/` — 17 foto high-res berlisensi.
 - `public/img/ai/` — 7 ilustrasi AI, caption wajib.
+- `public/img/brand/` — mark dan lockup transparan.
+- `docs/brand-source/` — empat file logo sumber, tidak disajikan.
+- `public/favicon*` + `site.webmanifest` — favicon monogram V.
 
 ## Menjalankan
 

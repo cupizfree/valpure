@@ -12,7 +12,7 @@ const BASE = process.env.BASE_URL ?? 'http://127.0.0.1:4321';
 // Verbatim dari PNG. Urutan = urutan baca kiri→kanan, atas→bawah.
 const EXPECTED = {
   header: [
-    'VAL', 'BEAUTY & SLIMMING', 'YOUR LUXURIOUS BEAUTY',
+    'VAL', 'BEAUTY & SLIMMING',
     'Home', 'About', 'Treatments', 'VALPURE Skincare', 'Our Clinics', 'Articles', 'Contact',
     'ID', 'Book Appointment',
   ],

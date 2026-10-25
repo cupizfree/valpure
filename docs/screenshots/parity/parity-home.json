@@ -11,9 +11,9 @@
       ],
       "mockH": 71,
       "buildY": 0,
-      "buildH": 73,
+      "buildH": 71,
       "diffYPx": 0,
-      "diffPct": 2.8
+      "diffPct": 0
     },
     {
       "name": "hero",
@@ -127,11 +127,24 @@
     "scrollW": 881
   },
   "images": {
-    "count": 18,
+    "count": 20,
     "fromParity": 17,
     "broken": [],
     "zeroBox": [],
     "rows": [
+      {
+        "src": "/img/brand/mark-black.png",
+        "alt": "",
+        "natural": [
+          512,
+          572
+        ],
+        "box": [
+          32,
+          36
+        ],
+        "complete": true
+      },
       {
         "src": "/img/ai/hero-korean.jpg",
         "alt": "Ilustrasi AI: perempuan Korea dengan kemeja putih, tangan di dagu, latar krem.",
@@ -365,6 +378,19 @@
           69
         ],
         "complete": true
+      },
+      {
+        "src": "/img/brand/mark-black.png",
+        "alt": "",
+        "natural": [
+          512,
+          572
+        ],
+        "box": [
+          20,
+          22
+        ],
+        "complete": true
       }
     ]
   },
@@ -420,7 +446,6 @@
     "header": [
       "VAL",
       "BEAUTY & SLIMMING",
-      "YOUR LUXURIOUS BEAUTY",
       "Home",
       "About",
       "Treatments",
