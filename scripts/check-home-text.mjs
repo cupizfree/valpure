@@ -104,7 +104,6 @@ const EXPECTED = {
     'Layanan Populer',
     'Facial Treatment', 'Body Slimming', 'Laser Hair Removal', 'Eyelash Extension', 'Permanent Make Up',
     'Hubungi Kami', '+62 812-xxxx-xxxx', 'hello@valbeautyslimming.com',
-    'Dapatkan update promo terbaru',
     '© 2026 VAL Beauty & Slimming. All Rights Reserved.',
     'Kebijakan Privasi', 'Syarat & Ketentuan',
   ],

@@ -610,6 +610,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     .hdr--overlay .hdr__nav,
     .hdr--overlay .hdr__right { display: flex; }
     .hdr--overlay .hdr__mobile { display: none; }
+    .hdr:not(.hdr--overlay) .hdr__inner { min-height: 71px; }
   }
 
   /* Di bawah 861 header homepage ikut menu seluler; foto hero tetap mulai dari y 0. */
@@ -618,6 +619,8 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       min-height: 56px;
       padding-inline: 20px;
     }
+
+    .hdr:not(.hdr--overlay) .hdr__inner { min-height: 64px; }
 
     .hdr--overlay .hdr__brand { width: auto; justify-items: start; }
     .hdr--overlay .hdr__word { font-size: 22px; line-height: 1; }
@@ -641,6 +644,25 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
   @media (max-width: 560px) {
     .hdr--overlay .hdr__tag { display: none; }
+  }
+
+  @media (min-width: 1100px) {
+    .hdr--overlay .hdr__inner {
+      min-height: 84px;
+      padding: 0 32px 0 50px;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hdr--overlay .hdr__brand,
+    .hdr--overlay .hdr__nav,
+    .hdr--overlay .hdr__icon,
+    .hdr--overlay .hdr__lang,
+    .hdr--overlay .hdr__book { margin-top: 0; }
+
+    .hdr--overlay .hdr__mark { width: 30px; }
+    .hdr--overlay .hdr__word { font-size: 34px; }
+    .hdr--overlay .hdr__sub { font-size: 7px; letter-spacing: 1.2px; }
   }
 
 </style>

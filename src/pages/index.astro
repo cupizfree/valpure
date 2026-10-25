@@ -463,13 +463,15 @@ const features = [
     font-family: var(--font-script);
     font-size: calc(22 * var(--u));
     line-height: calc(41 * var(--u));
-    color: #6a4a2e;
+    color: #3f2a18;
     text-align: left;
-    /* Foto aset punya rambut gelap di area ini (PNG mockup di area sama berisi
-       dinding krem). Halo tipis menjaga keterbacaan tanpa memindahkan blok. */
+    /* Foto aset punya rambut gelap di area ini; halo krem lebih tebal supaya
+       tulisan tetap terbaca tanpa memindahkan blok. */
     text-shadow:
-      0 0 calc(6 * var(--u)) rgb(255 247 238 / 90%),
-      0 0 calc(16 * var(--u)) rgb(255 247 238 / 85%);
+      0 0 2px #fff,
+      0 0 calc(7 * var(--u)) #fff,
+      0 0 calc(18 * var(--u)) rgb(255 247 238 / 95%),
+      0 0 calc(30 * var(--u)) rgb(255 247 238 / 80%);
   }
 
   .hero__strip {
@@ -776,20 +778,19 @@ const features = [
   .band__bg :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 55% 45%; }
 
   .band::after {
-    /* Foto still-life masih terang di kiri; scrim ini menjaga kontras teks putih
-       (mockup juga gelap di kiri). Bukan elemen dekoratif baru. */
+    /* Scrim kiri: foto punya botol putih di area copy, jadi teks putih butuh
+       bidang gelap. Gradient berhenti sebelum badge kanan. */
     content: '';
     position: absolute;
     inset: 0;
-    /* Aset v2 diekstrak dari tampilan akhir mockup; scrim lama akan menggelapkan
-       foto dua kali. Scrim mobile tetap didefinisikan di media query. */
-    background: none;
+    background: linear-gradient(90deg, rgb(20 17 16 / 88%) 0%, rgb(20 17 16 / 62%) 42%, rgb(20 17 16 / 0%) 72%);
     pointer-events: none;
+    z-index: 1;
   }
 
   .band__grid {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     display: grid;
     grid-template-columns: calc(462 * var(--u)) 1fr calc(106 * var(--u));
     padding: calc(32 * var(--u)) calc(35 * var(--u)) 0 calc(41 * var(--u));
@@ -1099,10 +1100,13 @@ const features = [
     bottom: calc(5 * var(--u));
     padding: calc(2 * var(--u)) calc(6 * var(--u));
     border-radius: calc(4 * var(--u));
-    background: rgb(43 29 18 / 45%);
+    background: rgb(20 17 16 / 78%);
     color: #fff;
     font-size: calc(7 * var(--u));
     line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 45%);
   }
 
   .titem__body { padding: calc(11 * var(--u)) calc(8 * var(--u)) 0; }
@@ -1160,7 +1164,7 @@ const features = [
     margin: calc(9 * var(--u)) 0 0;
     font-size: calc(10.4 * var(--u));
     line-height: 1;
-    color: #6b6360;
+    color: #625a57;
     white-space: nowrap;
   }
 
@@ -1290,7 +1294,7 @@ const features = [
     .tcard__arrow { width: 30px; height: 30px; top: 12px; right: 12px; }
     .tcard__arrow svg { width: 14px; height: 8px; }
 
-    .band { height: auto; background: radial-gradient(circle at 82% 0%, #3a2a1c 0%, #1b130b 58%); }
+    .band { height: auto; background-color: #1b130b; background-image: radial-gradient(circle at 82% 0%, #3a2a1c 0%, #1b130b 58%); }
     .band__bg { display: none; }
     .band::after { display: none; }
     .band__grid { background: transparent; }
@@ -1356,5 +1360,10 @@ const features = [
     .hero h1 { font-size: 38px; }
     .tcard__photo { height: 180px; }
     .ccard__photo { height: 120px; }
+  }
+
+  @media (min-width: 1100px) {
+    .hero { margin-top: 84px; }
+    .hero__photo { inset: -84px 0 0; }
   }
 </style>

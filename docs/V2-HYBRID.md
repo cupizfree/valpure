@@ -16,8 +16,12 @@ Bukan lagi pengejaran piksel identik terhadap mockup.
 - Ilustrasi AI diberi caption "Ilustrasi AI" di halaman; bukan foto brand, staf,
   pasien, atau bukti before/after. Provenance di `docs/AI-IMAGES.md`.
 - Header homepage fixed: transparan di atas hero di desktop, solid setelah scroll > 8px.
+  Tinggi di-cap 84 px di >=1100 px dan 64 px di mobile; halaman lain memakai
+  tinggi yang sama (64/71/84) dengan latar solid.
 - Di <=860px header selalu solid dan hero dimulai tepat di bawahnya; tidak ada foto
   yang menembus header.
+- Footer memakai 4 kolom di desktop dan 2 kolom di mobile; newsletter email dihapus.
+  Ikon sosial memakai kotak 24 px agar sejajar.
 - Menu mobile berupa drawer full-width yang menempel di bawah header, dengan scrim,
   tombol X, Esc, klik area header, fokus kembali, dan body scroll lock.
 - Submenu mobile memakai accordion: hanya judul grup yang terlihat; submenu dibuka
@@ -49,14 +53,17 @@ gradasi radial; desktop tetap memakai foto. Ini menghilangkan blur yang tidak pe
 | Console error | 0 |
 | Header saat scroll | tetap di y=0, class `hdr--scrolled`, latar solid |
 | Header mobile | solid 64px, hero mulai y=64, tanpa bleed |
+| Header desktop | 84px di >=1100px, halaman lain 85px |
+| Footer mobile | 511px, 2 kolom, tanpa newsletter |
+| Kontras teks | 0 gagal AA di 881px dan 375px |
 | Submenu mobile | accordion tertutup; tinggi menu 475px |
 | Menu mobile | drawer penuh, X, Esc, klik header, fokus kembali, link navigasi |
 | Logo header/footer | mark baru, tidak overflow di 320–1440 |
 | Favicon | ico + 32/180/192/512 + manifest, semua HTTP 200 |
 | Rasio gambar mobile | semua <= 0,29 (downscale, bukan upscale) |
 
-Enam kontras teks masih 4,36–4,46 (ambang AA 4,5). Ini diwarisi dari mockup dan
-belum diubah agar warna tetap dekat dengan desain v2.
+Enam kontras teks lama sudah diperbaiki. `contrast-home.mjs` sekarang melaporkan
+0 gagal AA di 881px dan 375px.
 
 ## Struktur
 
