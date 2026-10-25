@@ -2,7 +2,11 @@
 
 Situs statis multi-halaman untuk VALPURE (VAL BEAUTY & SLIMMING), 5 cabang.
 Dibangun dengan Astro 7, output `static` — tanpa server dan tanpa backend berbayar.
-Semua data brand berasal dari `docs/brand-research.md`; tidak ada data karangan.
+Semua data brand berasal dari `docs/brand-research.md`.
+
+> **Valpure-v2:** cabang exact-mockup dari v1 `9056a17`. Homepage mengikuti PNG
+> termasuk copy-nya; halaman lain tetap dari baseline. Baca `docs/V2-PARITY.md`
+> untuk arsitektur aset, hasil pengukuran, dan batasan yang tersisa.
 
 ## Prasyarat
 
@@ -18,20 +22,23 @@ Python 3 + Pillow hanya dibutuhkan untuk script pengukuran mockup (`scripts/meas
 ```bash
 npm install          # pasang dependensi (lockfile: package-lock.json)
 npm run dev          # server dev, default http://localhost:4321
-npm run build        # hasil statis ke dist/ (17 halaman)
+npm run build        # hasil statis ke dist/ (19 halaman)
 npm run preview      # menyajikan dist/ di http://localhost:4321
 npm run check        # cek tautan internal di dist/ — jalankan setelah build
 npm run shots        # screenshot semua route ke docs/screenshots/ — butuh preview jalan
 ```
 
-Catatan hasil eksekusi (23 Oktober 2026):
+Catatan hasil eksekusi v2 (25 Oktober 2026):
 
-- `npm run build` → `17 page(s) built`, `Complete!`
-- `npm run check` → `pages: 17, internal refs checked: 1064` / `no broken internal links`
-- `npm run shots` → `all screenshots ok` (menimpa 22 PNG di `docs/screenshots/`)
+- `npm run build` → `19 page(s) built`, `Complete!`
+- `npm run check` → `pages: 19, internal refs checked: 1168` / `no broken internal links`
+- `parity:text` → 9/9 section identik dengan PNG
+- `parity` → dokumen 1786 px, seluruh batas section 0 px, overflow 375/768 = 0 px
+- Rincian diff piksel dan SSIM: `docs/V2-PARITY.md`
 - `npm run preview` menyajikan `http://localhost:4321`; kalau `127.0.0.1` menolak koneksi, pakai `localhost`.
 
-Tidak ada test suite otomatis. Verifikasi perubahan = `build` + `check` + `shots`.
+Tidak ada test suite unit. Verifikasi perubahan = `build` + `check` + `shots`;
+untuk homepage tambahkan `parity`, `parity:text`, dan `scripts/pixel-diff.py`.
 
 ## Struktur repo
 

@@ -1,0 +1,76 @@
+{
+  "mockup": "docs\\mockups\\mockup-homepage.png",
+  "build": "docs\\screenshots\\parity\\home-881.png",
+  "overall": {
+    "different_pixels": 485411,
+    "different_pct": 30.85,
+    "mean_abs_channel": 9.54,
+    "pixels_over_32": 147361,
+    "ssim": 0.81548
+  },
+  "sections": {
+    "header": {
+      "different_pixels": 20693,
+      "different_pct": 33.082,
+      "mean_abs_channel": 8.832,
+      "pixels_over_32": 5593,
+      "ssim": 0.76923
+    },
+    "hero": {
+      "different_pixels": 95154,
+      "different_pct": 27.981,
+      "mean_abs_channel": 8.028,
+      "pixels_over_32": 23411,
+      "ssim": 0.84417
+    },
+    "about": {
+      "different_pixels": 40913,
+      "different_pct": 22.764,
+      "mean_abs_channel": 7.853,
+      "pixels_over_32": 14371,
+      "ssim": 0.85157
+    },
+    "treatments": {
+      "different_pixels": 50854,
+      "different_pct": 19.241,
+      "mean_abs_channel": 7.382,
+      "pixels_over_32": 19078,
+      "ssim": 0.85323
+    },
+    "skincare": {
+      "different_pixels": 75106,
+      "different_pct": 36.123,
+      "mean_abs_channel": 16.845,
+      "pixels_over_32": 30915,
+      "ssim": 0.72833
+    },
+    "clinics": {
+      "different_pixels": 67256,
+      "different_pct": 35.673,
+      "mean_abs_channel": 8.315,
+      "pixels_over_32": 14646,
+      "ssim": 0.8531
+    },
+    "testimonials": {
+      "different_pixels": 46389,
+      "different_pct": 31.342,
+      "mean_abs_channel": 10.915,
+      "pixels_over_32": 20454,
+      "ssim": 0.77128
+    },
+    "cta": {
+      "different_pixels": 22131,
+      "different_pct": 39.874,
+      "mean_abs_channel": 10.711,
+      "pixels_over_32": 6566,
+      "ssim": 0.78249
+    },
+    "footer": {
+      "different_pixels": 66915,
+      "different_pct": 52.745,
+      "mean_abs_channel": 8.559,
+      "pixels_over_32": 12327,
+      "ssim": 0.78454
+    }
+  }
+}

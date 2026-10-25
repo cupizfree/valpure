@@ -1,5 +1,5 @@
 {
-  "base": "http://127.0.0.1:4321",
+  "base": "http://127.0.0.1:4420",
   "viewport": 881,
   "sections": [
     {
@@ -128,16 +128,16 @@
   },
   "images": {
     "count": 18,
-    "fromParity": 18,
+    "fromParity": 0,
     "broken": [],
     "zeroBox": [],
     "rows": [
       {
-        "src": "/img/parity/hero-portrait.jpg",
+        "src": "/img/mockup/hero-portrait.png",
         "alt": "Placeholder: perempuan dengan kemeja putih, menoleh ke kiri.",
         "natural": [
-          1600,
-          701
+          881,
+          457
         ],
         "box": [
           881,
@@ -146,24 +146,24 @@
         "complete": true
       },
       {
-        "src": "/img/parity/about-clinic-lobby.jpg",
-        "alt": "Placeholder: lobi klinik dengan meja resepsionis kayu dan kursi rotan.",
+        "src": "/img/mockup/about-clinic-lobby.png",
+        "alt": "Placeholder: lobi hotel terang dengan meja resepsionis kayu dan tanaman hijau.",
         "natural": [
-          1600,
-          833
+          397,
+          204
         ],
         "box": [
           397,
-          207
+          204
         ],
         "complete": true
       },
       {
-        "src": "/img/parity/treatment-facial.jpg",
+        "src": "/img/mockup/treatment-facial.png",
         "alt": "Placeholder: perawatan facial pada wajah berbaring.",
         "natural": [
-          1200,
-          818
+          154,
+          107
         ],
         "box": [
           154,
@@ -172,11 +172,11 @@
         "complete": true
       },
       {
-        "src": "/img/parity/treatment-slimming.jpg",
+        "src": "/img/mockup/treatment-slimming.png",
         "alt": "Placeholder: pijat punggung untuk body slimming.",
         "natural": [
-          1200,
-          818
+          154,
+          107
         ],
         "box": [
           154,
@@ -185,11 +185,11 @@
         "complete": true
       },
       {
-        "src": "/img/parity/treatment-laser.jpg",
+        "src": "/img/mockup/treatment-laser.png",
         "alt": "Placeholder: alat laser diarahkan ke kulit.",
         "natural": [
-          1200,
-          818
+          154,
+          107
         ],
         "box": [
           154,
@@ -198,11 +198,11 @@
         "complete": true
       },
       {
-        "src": "/img/parity/treatment-eyelash.jpg",
+        "src": "/img/mockup/treatment-eyelash.png",
         "alt": "Placeholder: close-up mata dengan pinset bulu mata.",
         "natural": [
-          1200,
-          818
+          154,
+          107
         ],
         "box": [
           154,
@@ -211,11 +211,11 @@
         "complete": true
       },
       {
-        "src": "/img/parity/treatment-pmu.jpg",
+        "src": "/img/mockup/treatment-pmu.png",
         "alt": "Placeholder: close-up bibir dengan alat permanent make up.",
         "natural": [
-          1200,
-          818
+          154,
+          107
         ],
         "box": [
           154,
@@ -224,11 +224,11 @@
         "complete": true
       },
       {
-        "src": "/img/parity/skincare-still-life.jpg",
+        "src": "/img/mockup/skincare-still-life.png",
         "alt": "Placeholder: empat botol skincare di atas alas batu dengan dedaunan.",
         "natural": [
-          1600,
-          429
+          881,
+          236
         ],
         "box": [
           881,
@@ -237,11 +237,11 @@
         "complete": true
       },
       {
-        "src": "/img/parity/clinic-purwokerto.jpg",
+        "src": "/img/mockup/clinic-purwokerto.png",
         "alt": "Placeholder: interior klinik, koridor dan cermin.",
         "natural": [
-          1600,
-          547
+          191,
+          64
         ],
         "box": [
           191,
@@ -250,11 +250,11 @@
         "complete": true
       },
       {
-        "src": "/img/parity/clinic-banyumas.jpg",
+        "src": "/img/mockup/clinic-banyumas.png",
         "alt": "Placeholder: interior klinik, dinding kayu dan bangku.",
         "natural": [
-          1600,
-          547
+          191,
+          64
         ],
         "box": [
           191,
@@ -263,11 +263,11 @@
         "complete": true
       },
       {
-        "src": "/img/parity/clinic-karawang.jpg",
+        "src": "/img/mockup/clinic-karawang.png",
         "alt": "Placeholder: interior klinik, batu hias dan tanaman.",
         "natural": [
-          1600,
-          547
+          191,
+          64
         ],
         "box": [
           191,
@@ -276,11 +276,11 @@
         "complete": true
       },
       {
-        "src": "/img/parity/clinic-solo.jpg",
+        "src": "/img/mockup/clinic-solo.png",
         "alt": "Placeholder: interior klinik, cermin besar dan kursi.",
         "natural": [
-          1600,
-          547
+          191,
+          64
         ],
         "box": [
           191,
@@ -289,11 +289,11 @@
         "complete": true
       },
       {
-        "src": "/img/parity/ba-salsa-before.jpg",
+        "src": "/img/mockup/ba-salsa-before.png",
         "alt": "Placeholder before: wajah perempuan, crop rapat.",
         "natural": [
-          1000,
-          784
+          89,
+          69
         ],
         "box": [
           89,
@@ -302,11 +302,11 @@
         "complete": true
       },
       {
-        "src": "/img/parity/ba-salsa-after.jpg",
+        "src": "/img/mockup/ba-salsa-after.png",
         "alt": "Placeholder after: frame yang sama, crop longgar.",
         "natural": [
-          1000,
-          784
+          89,
+          69
         ],
         "box": [
           89,
@@ -315,11 +315,11 @@
         "complete": true
       },
       {
-        "src": "/img/parity/ba-rina-before.jpg",
+        "src": "/img/mockup/ba-rina-before.png",
         "alt": "Placeholder before: wajah perempuan, crop rapat.",
         "natural": [
-          1000,
-          784
+          89,
+          69
         ],
         "box": [
           89,
@@ -328,11 +328,11 @@
         "complete": true
       },
       {
-        "src": "/img/parity/ba-rina-after.jpg",
+        "src": "/img/mockup/ba-rina-after.png",
         "alt": "Placeholder after: frame yang sama, crop longgar.",
         "natural": [
-          1000,
-          784
+          89,
+          69
         ],
         "box": [
           89,
@@ -341,11 +341,11 @@
         "complete": true
       },
       {
-        "src": "/img/parity/ba-dewi-before.jpg",
+        "src": "/img/mockup/ba-dewi-before.png",
         "alt": "Placeholder before: wajah perempuan, crop rapat.",
         "natural": [
-          1000,
-          784
+          89,
+          69
         ],
         "box": [
           89,
@@ -354,11 +354,11 @@
         "complete": true
       },
       {
-        "src": "/img/parity/ba-dewi-after.jpg",
+        "src": "/img/mockup/ba-dewi-after.png",
         "alt": "Placeholder after: frame yang sama, crop longgar.",
         "natural": [
-          1000,
-          784
+          89,
+          69
         ],
         "box": [
           89,

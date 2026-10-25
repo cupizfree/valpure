@@ -15,3 +15,7 @@ dist/
 .view_*
 .cmp*
 
+# Python bytecode dari pengukur/ekstraktor aset.
+__pycache__/
+*.pyc
+
