@@ -34,7 +34,7 @@ Catatan hasil eksekusi v2 (25 Oktober 2026):
 - `npm run check` → `pages: 19, internal refs checked: 1168` / `no broken internal links`
 - `parity:text` → 9/9 section identik dengan PNG
 - `parity` → dokumen 1786 px, seluruh batas section 0 px, overflow 375/768 = 0 px
-- Rincian diff piksel dan SSIM: `docs/V2-PARITY.md`
+- Rincian hybrid dan verifikasi: `docs/V2-HYBRID.md`
 - `npm run preview` menyajikan `http://localhost:4321`; kalau `127.0.0.1` menolak koneksi, pakai `localhost`.
 
 Tidak ada test suite unit. Verifikasi perubahan = `build` + `check` + `shots`;

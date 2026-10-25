@@ -100,6 +100,31 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   </div>
 </header>
 
+<script>
+  const mobileNav = document.querySelector('.hdr__mobile');
+  if (mobileNav) {
+    const summary = mobileNav.querySelector('summary');
+    const sync = () => {
+      summary.setAttribute('aria-expanded', String(mobileNav.open));
+      document.body.classList.toggle('menu-open', mobileNav.open);
+    };
+    const close = (restoreFocus) => {
+      if (!mobileNav.open) return;
+      mobileNav.open = false;
+      sync();
+      if (restoreFocus) summary.focus();
+    };
+    sync();
+    mobileNav.addEventListener('toggle', sync);
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') close(true);
+    });
+    document.addEventListener('click', (event) => {
+      if (mobileNav.open && !mobileNav.contains(event.target)) close(false);
+    });
+  }
+</script>
+
 <style>
   .hdr {
     position: sticky;
@@ -359,6 +384,8 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
   .hdr--overlay .hdr__arrow { width: calc(13 * var(--u)); height: calc(8 * var(--u)); }
 
+  :global(body.menu-open) { overflow: hidden; }
+
   @media (max-width: 1120px) {
     .hdr__nav,
     .hdr__right { display: none; }
@@ -384,12 +411,15 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     .hdr__bars i { display: block; width: 20px; height: 1.5px; background: var(--espresso); }
 
     .hdr__mobile nav {
-      position: absolute;
-      right: 0;
-      top: calc(100% + 0.6rem);
-      width: min(80vw, 320px);
-      max-height: 74vh;
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      top: calc(var(--header-h, 64px) + 8px);
+      width: auto;
+      max-height: calc(100dvh - var(--header-h, 64px) - 24px);
       overflow-y: auto;
+      overscroll-behavior: contain;
+      z-index: 60;
       background: var(--paper);
       border: 1px solid var(--line);
       border-radius: var(--radius);

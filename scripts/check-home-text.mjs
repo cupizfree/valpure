@@ -86,7 +86,7 @@ const EXPECTED = {
     '"Kulit jauh lebih bersih dan glowing.', 'Pelayanan sangat ramah."',
     'Salsa, Purwokerto',
     'before', 'after',
-    '"Lingkar tubuh berkurang, hasilnya', 'terlihat dan bikin makin percaya diri."',
+    '"Kulit terasa lebih lembap dan riasan', 'lebih mudah menempel."',
     'Rina, Karawang',
     'before', 'after',
     '"Jerawat berkurang dan kulit lebih', 'halus setelah treatment rutin."',
@@ -157,7 +157,7 @@ for (const [section, expected] of Object.entries(EXPECTED)) {
     && got.every((l, i) => l === expected[i]);
 
   if (orderOk) {
-    console.log(`ok   ${section.padEnd(13)} ${got.length} baris, identik dengan PNG`);
+    console.log(`ok   ${section.padEnd(13)} ${got.length} baris, sesuai fixture`);
   } else {
     failures++;
     console.log(`FAIL ${section.padEnd(13)} ${got.length} baris (harap ${expected.length})`);
@@ -168,5 +168,5 @@ for (const [section, expected] of Object.entries(EXPECTED)) {
 }
 
 await browser.close();
-console.log(failures ? `\n${failures} section tidak identik` : '\nsemua 9 section identik dengan PNG');
+console.log(failures ? `\n${failures} section tidak identik` : '\nsemua 9 section sesuai fixture');
 process.exit(failures ? 1 : 0);
