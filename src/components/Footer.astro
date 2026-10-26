@@ -29,10 +29,8 @@ const popular = [
     <div class="ftr__brand">
       <a class="ftr__logo" href="/" aria-label="VAL Beauty & Slimming - beranda">
         <img class="ftr__mark" src="/img/brand/mark-black-bold5.png" alt="" width="512" height="572" aria-hidden="true" />
-        <span class="ftr__word">VAL</span>
+        <span class="ftr__word">VAL Beauty &amp; Slimming</span>
       </a>
-      <p class="ftr__sub">Beauty &amp; Slimming</p>
-      <p class="ftr__tag" aria-hidden="true">Your Luxurious Beauty</p>
     </div>
 
     <nav class="ftr__col" aria-label="Navigasi footer">
@@ -115,7 +113,7 @@ const popular = [
   .ftr__top {
     display: grid;
     grid-template-columns:
-      calc(170 * var(--u)) calc(150 * var(--u)) calc(160 * var(--u)) minmax(0, 1fr);
+      calc(200 * var(--u)) calc(150 * var(--u)) calc(160 * var(--u)) minmax(0, 1fr);
     gap: calc(18 * var(--u));
     align-items: start;
   }
@@ -124,10 +122,11 @@ const popular = [
 
   .ftr__logo {
     display: inline-flex;
-    align-items: flex-end;
-    gap: calc(4 * var(--u));
+    align-items: center;
+    gap: calc(8 * var(--u));
     text-decoration: none;
     color: #2b1d12;
+    white-space: nowrap;
   }
 
   .ftr__mark {
@@ -138,9 +137,9 @@ const popular = [
 
   .ftr__word {
     font-family: var(--font-display);
-    font-size: calc(20 * var(--u));
-    line-height: calc(20 * var(--u));
-    letter-spacing: 0.08em;
+    font-size: clamp(0.8rem, 0.55rem + 0.45vw, 1rem);
+    line-height: 1.1;
+    letter-spacing: 0.02em;
     font-weight: 400;
   }
 
@@ -247,8 +246,8 @@ const popular = [
     }
 
     .ftr__brand { grid-column: 1 / -1; padding-top: 0; }
-    .ftr__mark { width: 34px; margin-bottom: 4px; }
-    .ftr__word { font-size: 20px; line-height: 1; }
+    .ftr__mark { width: 34px; margin-bottom: 0; }
+    .ftr__word { font-size: 16px; line-height: 1.1; }
     .ftr__sub { font-size: 7px; letter-spacing: 2px; margin-top: 6px; }
     .ftr__tag { font-size: 6px; letter-spacing: 1.2px; }
 

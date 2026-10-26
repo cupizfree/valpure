@@ -365,22 +365,6 @@ const features = [
 
   .hero__photo { position: absolute; inset: calc(-71 * var(--u)) 0 0; z-index: 0; }
 
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      90deg,
-      #f6f0e9 0%,
-      #f6f0e9 48%,
-      rgb(246 240 233 / 95%) 56%,
-      rgb(246 240 233 / 55%) 66%,
-      rgb(246 240 233 / 0%) 76%
-    );
-    pointer-events: none;
-    z-index: 1;
-  }
-
   .hero__copy { z-index: 2; }
   .hero__photo :global(figure) { height: 100%; margin: 0; background: none; }
   .hero__photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 70% 42%; }
@@ -1388,5 +1372,15 @@ const features = [
 
   @media (min-width: 861px) {
     .hero__script { display: none; }
+
+    .hero__copy {
+      background: rgb(246 240 233 / 94%);
+      box-shadow: 0 0 0 18px rgb(246 240 233 / 94%);
+    }
+
+    .hero__strip {
+      background: rgb(246 240 233 / 94%);
+      box-shadow: 0 0 0 12px rgb(246 240 233 / 94%);
+    }
   }
 </style>
