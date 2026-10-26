@@ -282,7 +282,7 @@ export const nav = [
   { href: '/layanan/', label: 'Treatments', children: services.map((s) => ({ href: `/layanan/${s.slug}/`, label: s.title })) },
   { href: '/produk/', label: 'Skincare' },
   { href: '/cabang/', label: 'Our Clinics', children: branches.map((b) => ({ href: `/cabang/#${b.slug}`, label: b.city })) },
-  { href: '/artikel/', label: 'Articles' },
+  { href: '/artikel/', label: 'Articles & Promo' },
   { href: '/kontak/', label: 'Contact' },
 ];
 

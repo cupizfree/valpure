@@ -13,7 +13,7 @@ const BASE = process.env.BASE_URL ?? 'http://127.0.0.1:4321';
 const EXPECTED = {
   header: [
     'VAL Beauty & Slimming',
-    'Home', 'About', 'Treatments', 'Skincare', 'Our Clinics', 'Articles', 'Contact',
+    'Home', 'About', 'Treatments', 'Skincare', 'Our Clinics', 'Articles & Promo', 'Contact',
     'ID', 'Book Appointment',
   ],
   hero: [

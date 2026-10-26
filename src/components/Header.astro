@@ -708,4 +708,56 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     .hdr--overlay .hdr__mark { width: 48px; }
   }
 
+  /* Halaman non-home: layout nav disamakan dengan homepage. */
+  @media (min-width: 1121px) {
+    .hdr:not(.hdr--overlay) .hdr__inner {
+      max-width: none;
+      padding: 0 32px 0 50px;
+      gap: 32px;
+      align-items: center;
+    }
+  }
+
+  @media (min-width: 861px) {
+    .hdr:not(.hdr--overlay) .hdr__nav ul { gap: calc(11 * var(--u)); }
+
+    .hdr:not(.hdr--overlay) .hdr__nav a {
+      font-size: max(9.4px, calc(9.4 * var(--u)));
+      font-weight: 400;
+      color: #464340;
+      padding-block: calc(4 * var(--u));
+    }
+
+    .hdr:not(.hdr--overlay) .hdr__right { gap: calc(16 * var(--u)); }
+    .hdr:not(.hdr--overlay) .hdr__icon { padding: 0; color: #464340; }
+    .hdr:not(.hdr--overlay) .hdr__icon svg { width: calc(10 * var(--u)); height: calc(10 * var(--u)); }
+    .hdr:not(.hdr--overlay) .hdr__icon:nth-child(2) svg { width: calc(8 * var(--u)); height: calc(9 * var(--u)); }
+
+    .hdr:not(.hdr--overlay) .hdr__lang {
+      font-size: max(8.5px, calc(8.5 * var(--u)));
+      letter-spacing: 0;
+      color: #464340;
+      gap: calc(6 * var(--u));
+    }
+
+    .hdr:not(.hdr--overlay) .hdr__globe { width: calc(10 * var(--u)); height: calc(11 * var(--u)); color: #6b4e33; }
+
+    .hdr:not(.hdr--overlay) .hdr__book {
+      width: calc(114 * var(--u));
+      height: calc(25 * var(--u));
+      padding: 0;
+      justify-content: center;
+      gap: calc(9 * var(--u));
+      font-size: max(8.8px, calc(8.8 * var(--u)));
+      font-weight: 500;
+      background: var(--p-espresso);
+      border-color: var(--p-espresso);
+      color: var(--p-on-espresso);
+    }
+
+    .hdr:not(.hdr--overlay) .hdr__book:hover { background: #65462a; border-color: #65462a; }
+    .hdr:not(.hdr--overlay) .hdr__arrow { width: calc(13 * var(--u)); height: calc(8 * var(--u)); }
+    .hdr:not(.hdr--overlay) .hdr__caret { width: calc(13 * var(--u)); height: calc(5 * var(--u)); }
+  }
+
 </style>

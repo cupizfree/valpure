@@ -1373,14 +1373,14 @@ const features = [
   @media (min-width: 861px) {
     .hero__script { display: none; }
 
-    .hero__copy {
-      background: rgb(246 240 233 / 94%);
-      box-shadow: 0 0 0 18px rgb(246 240 233 / 94%);
+    .hero__copy,
+    .hero__strip {
+      text-shadow:
+        0 0 1px #f6f0e9,
+        0 0 8px #f6f0e9,
+        0 0 18px rgb(246 240 233 / 95%);
     }
 
-    .hero__strip {
-      background: rgb(246 240 233 / 94%);
-      box-shadow: 0 0 0 12px rgb(246 240 233 / 94%);
-    }
+    .hero__copy .btn { text-shadow: none; }
   }
 </style>
