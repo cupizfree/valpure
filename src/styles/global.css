@@ -25,6 +25,11 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Overlay header is fixed; non-home pages need their content below it. */
+body.has-overlay-header:not(.is-home) main {
+  padding-top: var(--hdr-h, var(--header-h));
+}
+
 h1,
 h2,
 h3,

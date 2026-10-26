@@ -129,18 +129,7 @@
   "images": {
     "count": 20,
     "fromParity": 16,
-    "broken": [
-      "/img/parity/clinic-purwokerto.jpg",
-      "/img/parity/clinic-banyumas.jpg",
-      "/img/parity/clinic-karawang.jpg",
-      "/img/clinic-kroya.jpg",
-      "/img/parity/ba-salsa-before.jpg",
-      "/img/parity/ba-salsa-after.jpg",
-      "/img/parity/ba-rina-before.jpg",
-      "/img/parity/ba-rina-after.jpg",
-      "/img/parity/ba-dewi-before.jpg",
-      "/img/parity/ba-dewi-after.jpg"
-    ],
+    "broken": [],
     "zeroBox": [],
     "rows": [
       {
@@ -264,8 +253,8 @@
         "src": "/img/parity/clinic-purwokerto.jpg",
         "alt": "Placeholder: interior klinik, koridor dan cermin.",
         "natural": [
-          0,
-          0
+          1600,
+          547
         ],
         "box": [
           191,
@@ -277,8 +266,8 @@
         "src": "/img/parity/clinic-banyumas.jpg",
         "alt": "Placeholder: interior klinik, dinding kayu dan bangku.",
         "natural": [
-          0,
-          0
+          1600,
+          547
         ],
         "box": [
           191,
@@ -290,8 +279,8 @@
         "src": "/img/parity/clinic-karawang.jpg",
         "alt": "Placeholder: interior klinik, batu hias dan tanaman.",
         "natural": [
-          0,
-          0
+          1600,
+          547
         ],
         "box": [
           191,
@@ -303,8 +292,8 @@
         "src": "/img/clinic-kroya.jpg",
         "alt": "Placeholder: lounge klinik dengan sofa rotan dan meja kayu.",
         "natural": [
-          0,
-          0
+          1920,
+          1517
         ],
         "box": [
           191,
@@ -316,8 +305,8 @@
         "src": "/img/parity/ba-salsa-before.jpg",
         "alt": "Placeholder before: wajah perempuan, crop rapat.",
         "natural": [
-          0,
-          0
+          1000,
+          784
         ],
         "box": [
           89,
@@ -329,8 +318,8 @@
         "src": "/img/parity/ba-salsa-after.jpg",
         "alt": "Placeholder after: frame yang sama, crop longgar.",
         "natural": [
-          0,
-          0
+          1000,
+          784
         ],
         "box": [
           89,
@@ -342,8 +331,8 @@
         "src": "/img/parity/ba-rina-before.jpg",
         "alt": "Placeholder before: wajah perempuan, crop rapat.",
         "natural": [
-          0,
-          0
+          1000,
+          784
         ],
         "box": [
           89,
@@ -355,8 +344,8 @@
         "src": "/img/parity/ba-rina-after.jpg",
         "alt": "Placeholder after: frame yang sama, crop longgar.",
         "natural": [
-          0,
-          0
+          1000,
+          784
         ],
         "box": [
           89,
@@ -368,8 +357,8 @@
         "src": "/img/parity/ba-dewi-before.jpg",
         "alt": "Placeholder before: wajah perempuan, crop rapat.",
         "natural": [
-          0,
-          0
+          1000,
+          784
         ],
         "box": [
           89,
@@ -381,8 +370,8 @@
         "src": "/img/parity/ba-dewi-after.jpg",
         "alt": "Placeholder after: frame yang sama, crop longgar.",
         "natural": [
-          0,
-          0
+          1000,
+          784
         ],
         "box": [
           89,

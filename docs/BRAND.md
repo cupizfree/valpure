@@ -28,9 +28,8 @@ sebagai PNG transparan.
 
 ## Favicon
 
-Favicon memakai **monogram V serif** putih di kotak espresso, bukan mark line-art.
-Mark terlalu detail untuk 16–32 px; monogram V tetap terbaca di tab browser dan
-masih sesuai dengan wordmark serif VAL.
+Favicon memakai **mark VAL versi bold** hitam di kotak krem, bukan monogram V.
+Mark bold cukup terbaca di 16-32 px dan tetap konsisten dengan wordmark serif VAL.
 
 - `public/favicon-32.png` — dirender langsung pada 32 px
 - `public/favicon-180.png` — Apple touch icon
@@ -43,4 +42,4 @@ masih sesuai dengan wordmark serif VAL.
 - Jangan menaruh file sumber solid-background di `public/`; file itu hanya untuk
   arsip di `docs/brand-source/`.
 - Jangan meregangkan lockup. Kalau ruang sempit, pakai mark saja.
-- Jangan mengecilkan mark detail ke 16 px; pakai monogram V untuk favicon.
+- Jangan mengecilkan mark versi normal ke 16 px; pakai mark bold untuk favicon.

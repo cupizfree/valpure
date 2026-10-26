@@ -15,7 +15,8 @@ interface Props {
   overlayHeader?: boolean;
 }
 
-const { title, description, ogType = 'website', path = Astro.url.pathname, overlayHeader = false } = Astro.props;
+const { title, description, ogType = 'website', path = Astro.url.pathname, overlayHeader = true } = Astro.props;
+const isHome = path === '/' || path === '';
 const canonical = new URL(path, Astro.site ?? site.url).href;
 // tagline is verbatim "- Your Luxurious Beauty -"; strip its dashes so the <title> reads clean.
 const titleTagline = site.tagline.replace(/^-\s*|\s*-$/g, '');
@@ -76,7 +77,7 @@ const clinicSchema = {
 
     <script type="application/ld+json" set:html={JSON.stringify(clinicSchema)} />
   </head>
-  <body class={overlayHeader ? 'has-overlay-header' : undefined}>
+  <body class:list={[overlayHeader && 'has-overlay-header', isHome && 'is-home']}>
     <a class="skip" href="#main">Lewati ke konten utama</a>
     <Header overlay={overlayHeader} />
     <main id="main">
