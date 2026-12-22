@@ -1,0 +1,38 @@
+---
+export const prerender = false;
+import Admin from '../../../layouts/Admin.astro';
+import FormFields from '../../../components/valadmin/FormFields.astro';
+import { collectionByKey } from '../../../lib/cms/config';
+import { getStore } from '../../../lib/cms/store';
+
+const { collection = '', id = '' } = Astro.params;
+const def = collectionByKey(collection);
+if (!def) return Astro.redirect('/valadmin');
+
+const user = Astro.locals.user;
+const error = Astro.url.searchParams.get('error');
+const saved = Astro.url.searchParams.get('saved');
+
+const store = getStore(Astro);
+let item = null;
+let loadError = '';
+try {
+  item = await store.get(collection, id);
+} catch (err) {
+  loadError = err instanceof Error ? err.message : 'Gagal memuat data';
+}
+if (!item && !loadError) return Astro.redirect(`/valadmin/${collection}?error=${encodeURIComponent('Data tidak ditemukan')}`);
+---
+
+<Admin title={`Edit ${def.singular}`} active={def.key} user={user}>
+  {saved && <div class="notice notice--ok">Perubahan tersimpan.</div>}
+  {error && <div class="notice notice--err">{error}</div>}
+  {loadError && <div class="notice notice--err">Gagal memuat: {loadError}</div>}
+  {item && (
+    <div class="card">
+      <h2>{def.label}: {item.data[def.idField ?? def.listFields[0]] ?? item.id}</h2>
+      <p class="desc">{def.description}</p>
+      <FormFields def={def} data={item.data} originalId={item.id} cancelHref={`/valadmin/${def.key}`} />
+    </div>
+  )}
+</Admin>

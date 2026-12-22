@@ -1,11 +1,20 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import vercel from '@astrojs/vercel';
+import node from '@astrojs/node';
 
-// Static output: no server, no paid backend. One command dev, one command build.
+// Halaman publik tetap statis (prerender). Hanya /valadmin + /api/valadmin yang
+// dirender on-demand, jadi adapter hanya dipakai untuk rute tersebut.
+// - Di Vercel  : adapter Vercel (otomatis saat build di Vercel).
+// - Di lokal   : adapter Node standalone supaya `astro build && astro preview` jalan.
+const adapter = process.env.VERCEL ? vercel() : node({ mode: 'standalone' });
+
 export default defineConfig({
   site: 'https://valpure.id',
   output: 'static',
   trailingSlash: 'ignore',
-  integrations: [sitemap()],
+  // /valadmin tidak boleh masuk sitemap (halaman noindex).
+  integrations: [sitemap({ filter: (page) => !page.includes('/valadmin') })],
+  adapter,
   build: { inlineStylesheets: 'auto' },
 });

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "defaults": {
+    "style": "clinical-editorial",
+    "timeoutMin": 25,
+    "attempts": 3,
+    "model": "gpt-image-2.5"
+  },
+  "models": {
+    "gpt-image-2.5": "GPT Image 2.5"
+  },
+  "styles": {
+    "clinical-editorial": "Professional clinical photography for a premium Indonesian beauty and aesthetic clinic. Bright modern interior with warm white walls, light oak and travertine surfaces. Natural daylight from large windows, soft shadows, realistic skin texture and natural skin tones, authentic Indonesian subjects. Staff wear clean white uniforms. Shot on 50mm lens at f/2.8, editorial healthcare photography, sharp subject focus. Strictly no text, no logos, no watermarks, no branding, no before-after claims."
+  },
+  "jobs": [
+    {
+      "name": "hero-val",
+      "ratio": "vertical 4:5, about 1664x2080 px",
+      "install": "public/img/ai/hero-val.jpg",
+      "prompt": "Editorial beauty portrait of an adult Indonesian woman in her late twenties with luminous clear skin, natural minimal makeup, sleek dark hair pulled back, wearing a crisp white linen blouse. She stands in a bright modern beauty clinic, chin slightly lifted with a calm confident gaze just past the camera, one hand resting lightly near her collarbone. Subject positioned on the right two thirds of the frame; the left third is soft warm negative space with blurred clinic interior for typography. Warm daylight, premium and calm atmosphere."
+    },
+    {
+      "name": "clinic-purwokerto",
+      "ratio": "horizontal 4:3, about 1200x900 px",
+      "install": "public/img/ai/clinic-purwokerto.jpg",
+      "prompt": "Reception area of a modern Indonesian beauty clinic: light oak reception counter, warm travertine wall, a small vase with white orchids, soft pendant lighting, two beige lounge chairs, polished light stone floor. Bright daylight from a large window on the left, empty of people, clean and welcoming premium atmosphere."
+    },
+    {
+      "name": "clinic-banyumas",
+      "ratio": "horizontal 4:3, about 1200x900 px",
+      "install": "public/img/ai/clinic-banyumas.jpg",
+      "prompt": "Waiting lounge of a modern Indonesian beauty clinic: curved beige upholstered bench along a travertine wall, a light oak side table with a folded magazine, large window with soft linen curtain diffusing daylight, one tall potted plant, polished floor with subtle reflections. Empty of people, calm and premium."
+    },
+    {
+      "name": "clinic-karawang",
+      "ratio": "horizontal 4:3, about 1200x900 px",
+      "install": "public/img/ai/clinic-karawang.jpg",
+      "prompt": "Treatment room interior of a modern Indonesian beauty clinic: white treatment bed with crisp white linen, a slim steel trolley with folded towels and unbranded skincare bottles, warm beige wall with a round mirror, soft daylight from a side window, clean hygienic and calm premium atmosphere. Empty of people."
+    },
+    {
+      "name": "skincare-band",
+      "ratio": "ultra-wide panoramic 21:9, about 2100x900 px",
+      "install": "public/img/ai/skincare-band.jpg",
+      "prompt": "Ultra-wide panoramic still life of an unbranded premium skincare line: five frosted glass serum bottles, two matte cream jars and a slim dropper bottle with brushed silver caps, arranged in a long even row on a warm travertine ledge. Soft directional daylight from the left, gentle long shadows, warm off-white wall behind, a folded natural linen cloth at the far right. Generous negative space across the middle of the frame for text overlay. Realistic glass reflections, clean premium pharmacy aesthetic."
+    },
+    {
+      "name": "eyelash-brow",
+      "ratio": "horizontal 3:2, about 1600x1067 px",
+      "install": "public/img/ai/treatment-eyelash.jpg",
+      "prompt": "Close clinical detail of an eyelash extension treatment: an adult Indonesian woman lies on a white treatment bed with eyes closed, a soft white under-eye pad placed below her lashes. A practitioner in white gloves uses fine tweezers to place a single lash extension. A small tray with lash extensions and a magnifying lamp in soft focus. Bright soft daylight, precise and hygienic, focus on natural eye and lash detail."
+    }
+  ]
+}

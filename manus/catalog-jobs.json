@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "defaults": {
+    "style": "clinical-editorial",
+    "timeoutMin": 25,
+    "attempts": 3,
+    "model": "gpt-image-2.5"
+  },
+  "models": {
+    "gpt-image-2.5": "GPT Image 2.5",
+    "seedream-5.5": "Seedream 5.5"
+  },
+  "styles": {
+    "clinical-editorial": "Professional clinical photography for a premium Indonesian beauty and aesthetic clinic. Bright modern interior with warm white walls, light oak and travertine surfaces. Clean white treatment bed with crisp linen, hygienic and calm atmosphere. Natural daylight from a large side window, soft shadows, realistic skin texture and natural skin tones, authentic Indonesian subjects. Practitioners wear clean white uniforms and nitrile gloves. Shot on 50mm lens at f/2.8, shallow depth of field, editorial healthcare photography, sharp subject focus. Strictly no text, no logos, no watermarks, no branding on equipment, no before-after claims, no medical gore, nothing explicit or sexualised."
+  },
+  "jobs": [
+    {
+      "name": "fat-freezing",
+      "ratio": "horizontal 16:9, about 1600x900 px",
+      "install": "public/img/katalog/fat-freezing.jpg",
+      "prompt": "A relaxed adult woman lies on her back on a white treatment bed, midriff covered by a clean white sheet with only a small area of her abdomen exposed. A female practitioner in white uniform and nitrile gloves holds a smooth white cooling applicator with a soft blue light against the skin, secured with a soft strap. A temperature-control display panel stands out of focus in the background. Calm, comfortable, non-invasive atmosphere."
+    },
+    {
+      "name": "em-sculpt",
+      "ratio": "horizontal 16:9, about 1600x900 px",
+      "install": "public/img/katalog/em-sculpt.jpg",
+      "prompt": "A relaxed adult woman lies face down on a white treatment bed wearing a light cotton treatment gown covering her torso and hips. Four large flat round electrode pads are attached symmetrically over a clean white towel covering her lower back and glutes area, connected by soft grey cables to a modern white body-sculpting control unit on a steel trolley beside the bed. The practitioner's hands adjust one pad. Serene, clinical, fully covered and respectful."
+    },
+    {
+      "name": "zifu-body",
+      "ratio": "horizontal 16:9, about 1600x900 px",
+      "install": "public/img/katalog/zifu-body.jpg",
+      "prompt": "Close, bright clinical scene of a body contouring session: a female practitioner in white uniform and nitrile gloves glides a smooth white handheld ultrasound-style body sculpting applicator over clear gel on a client's abdomen while the client lies calmly on a white treatment bed with a clean towel over the lower body. Clean white and warm beige clinic room, daylight from a side window. Professional, hygienic, non-invasive."
+    },
+    {
+      "name": "mesolipo",
+      "ratio": "horizontal 16:9, about 1600x900 px",
+      "install": "public/img/katalog/mesolipo.jpg",
+      "prompt": "A female aesthetic doctor in a white coat and blue nitrile gloves carefully performs a small cosmetic injection into the lower abdomen of a relaxed adult woman lying on a white treatment bed with a clean towel covering the lower body. A small prepared tray with sterile syringes sits on a steel trolley beside them. Bright clinical room, focused professional expression, precise and safe atmosphere. Tasteful and medical, no gore."
+    },
+    {
+      "name": "face-contouring",
+      "ratio": "horizontal 16:9, about 1600x900 px",
+      "install": "public/img/katalog/face-contouring.jpg",
+      "prompt": "A calm adult Indonesian woman lies on a white treatment bed with her eyes closed, face turned slightly to the side. A female practitioner in white uniform and gloves places a smooth white handheld contouring applicator against her jawline, applying clear ultrasound gel. The client's hair is covered by a white headband. Soft daylight modeling the jaw and cheek contour. Professional and elegant."
+    },
+    {
+      "name": "botox",
+      "ratio": "horizontal 16:9, about 1600x900 px",
+      "install": "public/img/katalog/botox.jpg",
+      "prompt": "Close clinical detail of an aesthetic doctor in white coat and blue nitrile gloves administering a very fine cosmetic injection to the forehead of a relaxed adult woman lying on a white treatment bed, eyes closed. A white headband holds her hair back. Small sterile tray with prepared syringes and alcohol swabs on a tray nearby. Bright even clinical lighting, calm and precise, professional and tasteful."
+    },
+    {
+      "name": "bio-filler",
+      "ratio": "horizontal 16:9, about 1600x900 px",
+      "install": "public/img/katalog/bio-filler.jpg",
+      "prompt": "Close clinical detail of an aesthetic doctor in white coat and nitrile gloves carefully holding a fine cosmetic cannula near the cheekbone of a calm adult Indonesian woman lying on a white treatment bed with eyes closed. The woman's face is relaxed and natural, hair pulled back with a white headband. Sterile tray with a syringe visible on a steel trolley out of focus. Soft daylight, precise and reassuring, professional."
+    },
+    {
+      "name": "threadlift",
+      "ratio": "horizontal 16:9, about 1600x900 px",
+      "install": "public/img/katalog/threadlift.jpg",
+      "prompt": "A clinical consultation moment: an aesthetic doctor in a white coat uses a fine surgical marker to draw subtle guideline marks along the jawline and cheek of a seated adult Indonesian woman in her forties, planning a thread lifting procedure. She looks calm and trusting. Bright consultation room, mirror and clean tray in soft focus behind. Professional, careful, non-invasive looking."
+    },
+    {
+      "name": "nose-contouring",
+      "ratio": "horizontal 16:9, about 1600x900 px",
+      "install": "public/img/katalog/nose-contouring.jpg",
+      "prompt": "Close clinical detail of an aesthetic doctor in white coat and nitrile gloves gently assessing the bridge of an adult Indonesian woman's nose with gloved fingertips before a non-surgical nose contouring procedure. The woman lies on a white treatment bed with eyes closed and a white headband. Bright soft clinical lighting, sterile tray in soft focus. Respectful, precise, professional."
+    },
+    {
+      "name": "skin-booster",
+      "ratio": "horizontal 16:9, about 1600x900 px",
+      "install": "public/img/katalog/skin-booster.jpg",
+      "prompt": "Close clinical detail of a skin booster session: an aesthetic doctor in white coat and nitrile gloves uses a fine micro-injection device along the cheek of a relaxed adult Indonesian woman lying on a white treatment bed with a white headband. Small droplets of clear serum visible on the hydrated skin, subtle glow. Bright clinical room, sterile tray out of focus. Professional and precise."
+    },
+    {
+      "name": "regenpro",
+      "ratio": "horizontal 16:9, about 1600x900 px",
+      "install": "public/img/katalog/regenpro.jpg",
+      "prompt": "A calm adult Indonesian woman lies on a white treatment bed with her face and neck exposed, eyes closed. A female practitioner in white uniform and gloves applies a fine hydrating serum with a small applicator along her jawline and neck. Soft daylight on skin, a folded white towel under her shoulders. Clean, luminous, clinical and elegant."
+    },
+    {
+      "name": "lips",
+      "ratio": "horizontal 16:9, about 1600x900 px",
+      "install": "public/img/katalog/lips.jpg",
+      "prompt": "Close, tasteful clinical detail of an adult Indonesian woman receiving a lip care treatment. She lies on a white treatment bed with eyes closed and a white headband; a practitioner in white gloves applies a soft pink tinted treatment gel to her lips with a small applicator. Focus on natural lip texture and healthy sheen. Bright soft daylight, professional and elegant, no exaggeration."
+    },
+    {
+      "name": "pico-laser",
+      "ratio": "horizontal 16:9, about 1600x900 px",
+      "install": "public/img/katalog/pico-laser.jpg",
+      "prompt": "A relaxed adult Indonesian woman lies on a white treatment bed wearing protective black eye shields, her hair covered by a white headband. A practitioner in white uniform and nitrile gloves holds a white handheld picosecond laser handpiece near her cheek. A modern white laser console with a screen stands out of focus behind. Cool bright clinical lighting, precise and safe atmosphere."
+    },
+    {
+      "name": "pico-cure",
+      "ratio": "horizontal 16:9, about 1600x900 px",
+      "install": "public/img/katalog/pico-cure.jpg",
+      "prompt": "Close clinical detail of a targeted laser treatment on a small area: a practitioner in white uniform and nitrile gloves guides a fine white laser handpiece along the cheek of a relaxed adult Indonesian woman lying on a white treatment bed, eyes protected with black shields. Focused beam of light visible. Bright clean clinic, precise and clinical, no gore."
+    },
+    {
+      "name": "lha-peel",
+      "ratio": "horizontal 16:9, about 1600x900 px",
+      "install": "public/img/katalog/lha-peel.jpg",
+      "prompt": "A calm adult Indonesian woman lies on a white treatment bed with her face tilted up and eyes closed, hair held back by a white headband. A female practitioner in white gloves applies a clear exfoliating peel solution to her cheek with a soft fan brush. Skin looks fresh and slightly dewy. Clean white clinic, soft daylight, gentle and professional."
+    },
+    {
+      "name": "hydra-facial",
+      "ratio": "horizontal 16:9, about 1600x900 px",
+      "install": "public/img/katalog/hydra-facial.jpg",
+      "prompt": "A relaxed adult Indonesian woman lies on a white treatment bed with eyes closed and a white headband. A practitioner in white uniform and gloves glides a smooth white hydra facial wand with a soft suction tip across her cheek, leaving a trail of clear hydrating serum. Small mist droplets in the light. Bright, clean, spa-clinical atmosphere."
+    },
+    {
+      "name": "caviar-oxy-facial",
+      "ratio": "horizontal 16:9, about 1600x900 px",
+      "install": "public/img/katalog/caviar-oxy-facial.jpg",
+      "prompt": "A relaxed adult Indonesian woman lies on a white treatment bed with eyes closed and a white headband. A practitioner in white uniform and gloves holds a small airbrush-style oxygen facial handpiece near her face, releasing a fine visible mist of clear serum and oxygen over her skin. Bright, luminous, clean clinical spa atmosphere, soft daylight."
+    },
+    {
+      "name": "anti-aging-facial",
+      "ratio": "horizontal 16:9, about 1600x900 px",
+      "install": "public/img/katalog/anti-aging-facial.jpg",
+      "prompt": "A serene adult Indonesian woman in her forties lies on a white treatment bed with a hydrating mask partially applied to her face, eyes closed and relaxed forehead. A practitioner in white gloves smooths the mask with a small spatula. Clean white and beige clinic room, warm daylight, calm and rejuvenating atmosphere, realistic mature skin texture."
+    },
+    {
+      "name": "platinum-co2-exosome",
+      "ratio": "horizontal 16:9, about 1600x900 px",
+      "install": "public/img/katalog/platinum-co2-exosome.jpg",
+      "prompt": "A relaxed adult Indonesian woman lies on a white treatment bed with her face and neck exposed, eyes protected with black eye shields. A practitioner in white uniform and gloves uses a white CO2 fractional laser handpiece in a slow pass across her cheek and jaw, thin even grid of light visible. A modern white laser console out of focus behind. Bright clinical room, precise and professional, no gore."
+    },
+    {
+      "name": "hair-removal",
+      "ratio": "horizontal 16:9, about 1600x900 px",
+      "install": "public/img/katalog/hair-removal.jpg",
+      "prompt": "A relaxed adult Indonesian woman lies on a white treatment bed with one lower leg resting on a clean white towel, protective black eye shields on. A practitioner in white uniform and gloves glides a white IPL hair removal handpiece along her shin, applying clear cooling gel. Bright clean clinical room, hygienic and calm, tasteful and non-explicit."
+    },
+    {
+      "name": "full-body-peeling",
+      "ratio": "horizontal 16:9, about 1600x900 px",
+      "install": "public/img/katalog/full-body-peeling.jpg",
+      "prompt": "A relaxed adult Indonesian woman lies on her back on a white treatment bed covered by a clean white sheet from chest to ankles, only her shoulders and upper arms exposed. A practitioner in white gloves applies a smooth white exfoliating body peel cream to her forearm with even strokes. Small bowl of white cream and folded towels on a trolley. Clean, hygienic, professional, fully modest."
+    },
+    {
+      "name": "hair-treatment",
+      "ratio": "horizontal 16:9, about 1600x900 px",
+      "install": "public/img/katalog/hair-treatment.jpg",
+      "prompt": "A clinical scalp treatment in progress: an adult Indonesian woman sits reclined in a white treatment chair with her long dark hair parted into sections. A practitioner in white uniform and gloves uses a small applicator to place clear serum along the scalp line, a magnifying lamp above. Clean bright clinic room, professional and reassuring, focus on healthy hair texture."
+    },
+    {
+      "name": "waxing",
+      "ratio": "horizontal 16:9, about 1600x900 px",
+      "install": "public/img/katalog/waxing.jpg",
+      "prompt": "A calm clinical waxing scene in a bright clean treatment room: an adult Indonesian woman lies on a white treatment bed with one lower leg resting on a clean white towel. A practitioner in white uniform and gloves spreads warm wax with a wooden spatula on the shin, cotton strips and a small wax warmer on a steel trolley. Bright daylight, crisp white linen, hygienic and professional, tasteful and non-explicit."
+    },
+    {
+      "name": "em-intimate",
+      "ratio": "horizontal 16:9, about 1600x900 px",
+      "install": "public/img/katalog/em-intimate.jpg",
+      "prompt": "A discreet, fully clothed clinical scene: an adult Indonesian woman lies comfortably on her back on a white treatment bed wearing a complete dark cotton shirt and long trousers, a clean white sheet over her legs. A practitioner in white uniform and gloves positions a smooth white electrode pad on the outside of her lower garment over the hip area, connected by a soft cable to a white stimulation device on a trolley. Completely modest and non-explicit, calm and professional."
+    },
+    {
+      "name": "infus-premium",
+      "ratio": "horizontal 16:9, about 1600x900 px",
+      "install": "public/img/katalog/infus-premium.jpg",
+      "prompt": "A calm adult Indonesian woman rests in a comfortable reclining chair with a soft cream blanket over her lap, a clear IV bag with pale yellow vitamin fluid and drip chamber on a slim white stand beside her, fine line secured with medical tape on her forearm. A small side table with a glass of water and folded magazine. Bright airy wellness clinic with warm wood and soft daylight, serene and premium."
+    },
+    {
+      "name": "vip-program",
+      "ratio": "horizontal 16:9, about 1600x900 px",
+      "install": "public/img/katalog/vip-program.jpg",
+      "prompt": "An elegant, empty premium membership lounge inside a modern beauty clinic: a light oak console table with a blank matte bronze membership card, a small ceramic vase with one white orchid, two curved beige lounge chairs and a softly lit travertine wall. No people, no signage, no text on the card. Warm architectural daylight, quiet luxury, clean and inviting."
+    }
+  ]
+}

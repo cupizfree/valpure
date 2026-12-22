@@ -18,7 +18,8 @@ hasil treatment.
 | `public/img/ai/hero-korean.jpg` | homepage hero | 1664×2080 | `jQMT83ycMnjKop2hYrLHXy` |
 | `public/img/ai/about-clinic.jpg` | `/tentang/` | 1600×1200 | `EJXnjQZcvg9HXY5vnn7Z5w` |
 | `public/img/ai/treatment-facial.jpg` | `/layanan/`, `/layanan/kulit/` | 1600×1067 | `9xvUbNbocCCT3ExGAyH4uK` |
-| `public/img/ai/treatment-slimming.jpg` | `/layanan/slimming/`, `/layanan/contouring/` | 1600×1067 | `YzH79YFpDUTRaXzen9heij` |
+| `public/img/ai/treatment-slimming.jpg` | `/layanan/slimming/` | 1600×1067 | `Fncgs4x7bo6dFZS9coo8m3` |
+| `public/img/ai/treatment-contouring.jpg` | `/layanan/contouring/` | 1600×1067 | `5Bkc3VAgk8iENkLwtxMwAx` |
 | `public/img/ai/skincare-products.jpg` | `/produk/`, `/layanan/hair-beauty/` | 1600×1067 | `Cn4dtVyGg8uKaXZPvY8PsX` |
 | `public/img/ai/article-skincare.jpg` | `/artikel/` | 1600×1200 | `jVikCxJcwk9itYm9mnNvCY` |
 | `public/img/ai/consultation.jpg` | `/kontak/`, `/reservasi/`, artikel | 1600×1067 | `GZFHcFQKKyw9dRoFpTvgnv` |
@@ -42,10 +43,20 @@ Korea dewasa; adegan treatment memakai pakaian tertutup dan draping.
 
 ## Regenerasi
 
-Prompt asli tidak di-track; ringkasan arah prompt ada di atas. Untuk regenerasi,
-set `MANUS_API_KEY` di environment, buat task `POST /v2/task.create`, poll
-`GET /v2/task.detail`, lalu unduh attachment dari `GET /v2/task.listMessages`.
-Jangan menulis API key ke file.
+Prompt asli tidak di-track; ringkasan arah prompt ada di atas. Regenerasi kini
+dijalankan lewat skrip di repo, yang membaca key dari `.env` (banyak key
+didukung, `MANUS_API_KEYS=key1,key2,...`):
+
+```powershell
+npm run img:list                              # lihat job + status
+npm run img:gen -- --only hero-korean --force # buat ulang satu gambar
+npm run img:harvest -- --pending              # ambil task yang belum selesai
+```
+
+Prompt, rasio, gaya, dan jalur pasang ada di `manus/jobs.json`; detail flag dan
+aturan key di [manus/README.md](../manus/README.md). Alur API di balik layar
+tetap sama: `POST /v2/task.create`, poll `GET /v2/task.detail`, unduh attachment
+dari `GET /v2/task.listMessages`. Jangan menulis API key ke file.
 
 ## Batasan
 

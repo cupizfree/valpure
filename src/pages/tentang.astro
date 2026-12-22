@@ -1,107 +1,244 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageMedia from '../components/PageMedia.astro';
-import { site, team, branches, services } from '../data/site';
+import Photo from '../components/Photo.astro';
+import { site, team, branches } from '../data/site';
+
+// Foto cabang per slug.
+const branchPhoto: Record<string, string> = {
+  purwokerto: 'clinicPurwokerto2',
+  banyumas: 'clinicBanyumas2',
+  karawang: 'clinicKarawang2',
+};
+
+const nilai = [
+  {
+    judul: 'Perawatan Profesional',
+    isi: 'Tindakan dijalankan tenaga terlatih dengan standar layanan yang sama di setiap cabang.',
+  },
+  {
+    judul: 'Teknologi Modern',
+    isi: 'Alat dipilih menurut indikasi area, bukan satu mesin untuk semua orang.',
+  },
+  {
+    judul: 'Perhatian Personal',
+    isi: 'Rekomendasi disusun dari kondisi dan targetmu, bukan dari paket yang sedang dipromo.',
+  },
+  {
+    judul: 'Pengalaman Nyaman',
+    isi: 'Ruang tunggu dan ruang tindakan dijaga tenang, bersih, dan tidak terburu-buru.',
+  },
+];
+
+const komitmen = [
+  { judul: 'Konsultasi Mendalam', isi: 'Riwayat dan target dibahas sebelum tindakan.' },
+  { judul: 'Perawatan Sesuai Kebutuhan', isi: 'Rencana mengikuti kondisi, bukan katalog.' },
+  { judul: 'Kebersihan Terjaga', isi: 'Alat dan ruang disterilkan antar sesi.' },
+  { judul: 'Lingkungan yang Nyaman', isi: 'Suasana dibuat tenang sejak kamu masuk.' },
+];
 ---
 
 <Base
   title="Tentang"
-  description="Visi dan pendekatan VAL Beauty & Slimming - klinik kecantikan & slimming dengan 4 cabang di Purwokerto, Banyumas, Kroya, dan Karawang."
+  description="Visi dan pendekatan VAL Beauty & Slimming - klinik kecantikan & slimming dengan 3 cabang di Purwokerto, Banyumas, dan Karawang."
 >
-
-<section class="page-head">
-  <div class="wrap">
-    <p class="eyebrow">Tentang</p>
-    <h1>Klinik yang menolak janji tanpa angka.</h1>
-    <p class="lede">
-      Industri kecantikan menjual harapan. VAL Beauty & Slimming memilih jalur yang lebih lambat: mengukur dulu,
-      menyepakati target, lalu membuktikan hasilnya pada evaluasi berkala.
-    </p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <PageMedia
-      name="aiAboutClinic"
-      ratio="16 / 9"
-      class="page-media"
-      loading="eager"
-      caption="Ilustrasi AI: ruang perawatan VAL Beauty & Slimming, bukan foto cabang."
-    />
-    <div class="prose">
-    <h2>Kenapa kami ada</h2>
-    <p>
-      Banyak orang datang ke klinik setelah bertahun-tahun mencoba sendiri: diet yang berhenti di tengah,
-      olahraga yang tidak konsisten, produk yang tidak cocok. Yang mereka butuhkan bukan semangat baru,
-      melainkan rencana yang bisa dievaluasi - dan orang yang jujur ketika rencananya perlu diubah.
-    </p>
-    <p>
-      VAL Beauty & Slimming berjalan di empat kategori: <strong>slimming</strong> untuk menurunkan lemak tubuh,
-      <strong>contouring</strong> untuk membentuk area spesifik, <strong>kulit &amp; wajah</strong> untuk
-      masalah permukaan sampai peremajaan, dan <strong>hair &amp; beauty</strong> untuk perawatan rutin.
-      Semuanya dengan urutan yang sama: konsultasi, rencana, tindakan, evaluasi.
-    </p>
-
-    <h2>Prinsip yang tidak kami tawar</h2>
-    <ul class="principles">
-      <li>
-        <h3>Konsultasi sebelum tindakan</h3>
-        <p>Tidak ada sesi pertama yang langsung berupa tindakan. Riwayat medis dan target dibahas lebih dulu.</p>
-      </li>
-      <li>
-        <h3>Alat dipilih sesuai indikasi</h3>
-        <p>Bukan satu mesin untuk semua orang. Area lemak besar dan area kecil butuh modalitas berbeda.</p>
-      </li>
-      <li>
-        <h3>Batas yang disepakati</h3>
-        <p>Jumlah sesi dan area yang ditangani disepakati di depan, supaya tidak ada tagihan yang membengkak.</p>
-      </li>
-      <li>
-        <h3>Berhenti kalau tidak bekerja</h3>
-        <p>Kalau evaluasi menunjukkan hasil tidak sesuai, rencana dihentikan atau diubah. Kami tidak melanjutkan demi paket.</p>
-      </li>
-    </ul>
-
-    <h2>Siapa yang menangani</h2>
-    <p>
-      Praktik dipimpin oleh <strong>{team[0].name}</strong> sebagai {team[0].role.toLowerCase()}.
-      Nama ini yang tercantum di seluruh kanal resmi brand.
-    </p>
-    <p><a class="btn btn--ghost" href="/tim">Lihat tim</a></p>
-
-    <h2>Di mana kami</h2>
-    <p>
-      {branches.length} cabang: {branches.map((b) => b.city).join(', ')}.
-      Semua buka {site.hours.toLowerCase()}. Alamat lengkap dan nomor WhatsApp per cabang ada di halaman
-      <a href="/kontak">Cabang &amp; Kontak</a>.
-    </p>
-
-    <h2>Yang kami pilih untuk tidak tulis</h2>
-    <p>
-      Klaim "klinik nomor satu" dan "pertama di kota ini" beredar di industri ini tanpa data pendukung.
-      Kami tidak memakainya sebagai headline. Yang bisa diverifikasi: jumlah cabang, alamat, jam buka,
-      daftar alat, dan nomor BPOM produk. Sisanya biar hasil yang bicara.
-    </p>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Tentang Kami</p>
+      <h1>Lebih dari Sekadar<br />Klinik Kecantikan</h1>
+      <p class="lede">
+        VAL Beauty &amp; Slimming hadir sebagai klinik kecantikan dan slimming dengan perawatan kulit
+        dan estetika yang disesuaikan dengan kebutuhan setiap orang, bukan satu paket untuk semua.
+      </p>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section section--paper2">
-  <div class="wrap">
-    <p class="eyebrow">Kategori layanan</p>
-    <h2>Yang bisa kamu mulai</h2>
-    <ul class="cats">
-      {services.map((s) => (
-        <li>
-          <h3><a href={`/layanan/${s.slug}`}>{s.title}</a></h3>
-          <p>{s.summary}</p>
-        </li>
-      ))}
-    </ul>
-  </div>
-</section>
+  <section class="section section--tight">
+    <div class="wrap">
+      <PageMedia
+        name="aboutLobby"
+        ratio="21 / 9"
+        class="hero-media"
+        loading="eager"
+        caption="Foto placeholder: lobi dan meja resepsionis."
+      />
+    </div>
+  </section>
 
+  <section class="section">
+    <div class="wrap filo">
+      <div class="filo__copy">
+        <p class="eyebrow">Filosofi Kami</p>
+        <h2>Partner Kecantikan Terpercaya</h2>
+        <p>
+          Setiap orang datang dengan kebutuhan dan ceritanya sendiri. Ada yang ingin menurunkan lemak
+          tubuh, ada yang mengurus bekas jerawat, ada yang sekadar ingin tampil rapi untuk satu acara.
+          Kami tidak menyamakan semuanya menjadi satu paket.
+        </p>
+        <p>
+          Yang kami tawarkan adalah partner yang tulus dan profesional: mendengar dulu, mengukur,
+          menyepakati target, lalu mengevaluasinya. Kalau rencananya tidak bekerja, kami bilang.
+        </p>
+        <ul class="fakta">
+          <li>
+            <strong>{branches.length} cabang</strong>
+            <span>{branches.map((b) => b.city).join(', ')}</span>
+          </li>
+          <li>
+            <strong>Buka setiap hari</strong>
+            <span>{site.hours.replace(/^Setiap hari,\s*/i, '')}</span>
+          </li>
+        </ul>
+      </div>
+      <div class="filo__media">
+        <PageMedia
+          name="heroPortrait"
+          ratio="4 / 5"
+        />
+        <figure class="kutipan">
+          <img
+            src="/img/parity/clinic-purwokerto.jpg"
+            alt="Foto placeholder: ruang tunggu klinik dengan kursi dan tanaman."
+            width="800"
+            height="500"
+            loading="lazy"
+            decoding="async"
+            data-placeholder="true"
+          />
+          <figcaption>Karena kamu yang lebih percaya diri adalah versi terbaikmu.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper2">
+    <div class="wrap kisah">
+      <div class="kisah__copy">
+        <p class="eyebrow">Kisah Kami</p>
+        <h2>Cerita VAL</h2>
+        <p>
+          VAL Beauty &amp; Slimming berjalan di empat kategori: <strong>slimming</strong> untuk
+          menurunkan lemak tubuh, <strong>contouring</strong> untuk membentuk area spesifik,
+          <strong>kulit &amp; wajah</strong> untuk masalah permukaan sampai peremajaan, dan
+          <strong>hair &amp; beauty</strong> untuk perawatan rutin.
+        </p>
+        <p>
+          Semuanya memakai urutan yang sama: konsultasi, rencana, tindakan, evaluasi. Yang berbeda
+          hanya area dan alat yang dipakai. Kini jaringan kami tersebar di {branches.length} kota di
+          Jawa Tengah dan Jawa Barat.
+        </p>
+      </div>
+      <PageMedia
+        name="aiAboutClinic"
+        ratio="4 / 3"
+      />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Nilai-Nilai Kami</p>
+      <h2>Empat Nilai yang Selalu Kami Pegang</h2>
+      <ul class="grid grid--4 nilai">
+        {nilai.map((n, i) => (
+          <li class="nilai__item">
+            <span class="nilai__no">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{n.judul}</h3>
+            <p>{n.isi}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--paper2">
+    <div class="wrap komit">
+      <div class="komit__copy">
+        <p class="eyebrow">Komitmen Kami</p>
+        <h2>Standar yang Kami Jaga Setiap Hari</h2>
+        <p>
+          Pengalaman yang baik bukan dari satu tindakan yang mengesankan, tapi dari hal kecil yang
+          konsisten: konsultasi yang benar-benar mendengar, tindakan yang sesuai kebutuhan,
+          kebersihan yang tidak ditawar, dan suasana yang membuat orang tidak tegang.
+        </p>
+        <ul class="komit__list">
+          {komitmen.map((k) => (
+            <li>
+              <h3>{k.judul}</h3>
+              <p>{k.isi}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <PageMedia
+        name="aiConsultation"
+        ratio="4 / 5"
+      />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="lokasi__head">
+        <div>
+          <p class="eyebrow">Lokasi Kami</p>
+          <h2>Temukan VAL Terdekat</h2>
+        </div>
+        <a class="btn btn--ghost" href="/cabang">Lihat Semua Cabang <span class="btn__arrow">&rarr;</span></a>
+      </div>
+      <ul class="grid grid--4 lokasi">
+        {branches.map((b) => (
+          <li class="lokasi__item">
+            <PageMedia name={b.photo || branchPhoto[b.slug]} ratio="4 / 3" />
+            <div class="lokasi__body">
+              <h3>{b.city}</h3>
+              <p>{b.region}</p>
+              <a class="circle-btn" href={`/cabang/#${b.slug}`} aria-label={`Detail cabang ${b.city}`}>&rarr;</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--paper2">
+    <div class="wrap tim">
+      <div class="tim__copy">
+        <p class="eyebrow">Tim Kami</p>
+        <h2>Tim di Balik VAL</h2>
+        <p>
+          Praktik dipimpin oleh <strong>{team[0].name}</strong> sebagai {team[0].role.toLowerCase()}.
+          Nama ini yang tercantum di seluruh kanal resmi brand. Di sampingnya berjalan dokter, terapis,
+          dan staf operasional di tiap cabang.
+        </p>
+        <p><a class="link-arrow" href="/tim">Lihat tim <span aria-hidden="true">&rarr;</span></a></p>
+      </div>
+      {team[0]?.photo ? (
+        <figure class="tim__photo">
+          <Photo name={team[0].photo} alt={`Foto ${team[0].name}`} width={1000} height={1250} sizes="(max-width: 860px) 90vw, 420px" />
+          <figcaption>{team[0].name} · {team[0].role}</figcaption>
+        </figure>
+      ) : (
+        <PageMedia
+          name="treatmentFacial2"
+          ratio="3 / 2"
+          caption="Foto placeholder: tindakan perawatan di ruang klinik."
+        />
+      )}
+    </div>
+  </section>
+
+  <section class="section section--sand cta">
+    <div class="wrap cta__inner">
+      <div>
+        <h2>Mulai Perjalanan Kecantikanmu</h2>
+        <p class="lede">
+          Konsultasikan kebutuhanmu dengan tim VAL dan temukan perawatan yang tepat untukmu.
+        </p>
+      </div>
+      <a class="btn btn--on-dark" href="/reservasi">Buat Janji <span class="btn__arrow">&rarr;</span></a>
+    </div>
+  </section>
 </Base>
 
 <style>
@@ -111,43 +248,171 @@ import { site, team, branches, services } from '../data/site';
     padding-block: var(--s-7) var(--s-6);
   }
 
-  .page-head h1 { max-width: 22ch; }
+  .page-head h1 { max-width: 26ch; }
 
-  .page-media { margin-bottom: var(--s-6); }
-  .prose { max-width: var(--wrap-narrow); }
-  .prose h2 { margin-top: var(--s-6); }
-  .prose h2:first-child { margin-top: 0; }
-  .prose p { color: var(--ink-soft); }
-  .prose strong { color: var(--ink); }
+  .hero-media { margin: 0; }
 
-  .principles {
-    list-style: none;
-    padding: 0;
-    margin: var(--s-4) 0;
+  .filo {
     display: grid;
-    gap: var(--s-3);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    gap: var(--s-6);
+    align-items: start;
   }
 
-  .principles li {
-    border-left: 2px solid var(--tan);
-    padding-left: var(--s-4);
+  .filo h2 { max-width: 20ch; }
+  .filo p { color: var(--ink-soft); }
+  .filo strong { color: var(--ink); }
+
+  .filo__media { display: grid; gap: var(--s-4); }
+
+  .fakta {
+    list-style: none;
+    padding: var(--s-4) 0 0;
+    margin: var(--s-5) 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+    gap: var(--s-4);
+    border-top: 1px solid var(--line);
+  }
+
+  .fakta strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .fakta span { font-size: var(--step--1); color: var(--ink-muted); }
+
+  .kutipan { margin: 0; position: relative; }
+
+  .kutipan img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    background: var(--sand-2);
+  }
+
+  .kutipan figcaption {
+    position: absolute;
+    inset: auto 12px 12px 12px;
+    background: rgb(27 19 11 / 78%);
+    color: var(--paper);
+    font-size: var(--step--1);
+    line-height: 1.45;
+    padding: 0.7rem 0.85rem;
+  }
+
+  .kisah,
+  .komit,
+  .tim {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: var(--s-6);
+    align-items: center;
+  }
+
+  .tim__photo {
     margin: 0;
+    display: grid;
+    justify-items: center;
+    gap: 0.6rem;
   }
+  .tim__photo :global(figure) { background: transparent; width: 100%; max-width: 420px; }
+  .tim__photo :global(img) { width: 100%; height: auto; display: block; aspect-ratio: 4 / 5; object-fit: contain; object-position: 50% 100%; }
+  .tim__photo figcaption { font-size: var(--step--1); color: var(--ink-muted); text-align: center; }
 
-  .principles h3 { font-size: var(--step-1); margin-bottom: 0.2rem; }
-  .principles p { margin: 0; }
+  .kisah h2,
+  .komit h2,
+  .tim h2 { max-width: 22ch; }
+  .kisah p,
+  .komit p,
+  .tim p { color: var(--ink-soft); }
+  .kisah strong,
+  .tim strong { color: var(--ink); }
 
-  .cats {
+  .komit__list {
     list-style: none;
     padding: 0;
-    margin: var(--s-4) 0 0;
+    margin: var(--s-5) 0 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
     gap: var(--s-4);
   }
-  .cats li { border-top: 1px solid var(--line); padding-top: var(--s-3); }
-  .cats h3 { font-size: var(--step-1); margin-bottom: 0.2rem; }
-  .cats h3 a { text-decoration: none; }
-  .cats h3 a:hover { text-decoration: underline; text-decoration-color: var(--tan); }
-  .cats p { margin: 0; color: var(--ink-soft); font-size: var(--step--1); }
+
+  .komit__list li {
+    border-left: 2px solid var(--tan);
+    padding-left: var(--s-3);
+  }
+
+  .komit__list h3 { font-size: var(--step-0); margin: 0 0 0.2rem; }
+  .komit__list p { margin: 0; font-size: var(--step--1); }
+
+  .nilai { list-style: none; padding: 0; margin: var(--s-5) 0 0; }
+
+  .nilai__item {
+    border-top: 1px solid var(--line);
+    padding-top: var(--s-3);
+  }
+
+  .nilai__no {
+    display: block;
+    font-size: var(--step--1);
+    letter-spacing: 0.12em;
+    color: var(--tan-ink);
+    margin-bottom: 0.35rem;
+  }
+
+  .nilai__item h3 { font-size: var(--step-1); margin: 0 0 0.3rem; }
+  .nilai__item p { margin: 0; color: var(--ink-soft); font-size: var(--step--1); }
+
+  .lokasi__head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--s-4);
+    flex-wrap: wrap;
+  }
+
+  .lokasi { list-style: none; padding: 0; margin: var(--s-5) 0 0; }
+
+  .lokasi__item {
+    border: 1px solid var(--line);
+    background: var(--paper);
+    overflow: hidden;
+    display: grid;
+    align-content: start;
+  }
+
+  .lokasi__item :global(.media) { margin: 0; }
+
+  .lokasi__body {
+    padding: var(--s-3) var(--s-4) var(--s-4);
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .lokasi__body h3 { font-size: var(--step-0); margin: 0; }
+  .lokasi__body p { margin: 0 0 var(--s-2); font-size: var(--step--1); color: var(--ink-muted); }
+  .lokasi__body .circle-btn { justify-self: start; text-decoration: none; }
+
+  .cta__inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--s-5);
+  }
+
+  .cta__inner h2 { color: var(--ink); }
+  .cta__inner .lede { color: var(--ink-soft); }
+
+  @media (max-width: 900px) {
+    .filo,
+    .kisah,
+    .komit,
+    .tim,
+    .cta__inner { grid-template-columns: 1fr; }
+  }
 </style>

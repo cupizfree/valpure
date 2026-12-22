@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "defaults": {
+    "style": "clinic-interior",
+    "timeoutMin": 25,
+    "attempts": 3,
+    "model": "gpt-image-2.5"
+  },
+  "models": {
+    "gpt-image-2.5": "GPT Image 2.5"
+  },
+  "styles": {
+    "clinic-interior": "Professional interior photography of a modern Indonesian beauty and aesthetic clinic. Warm white walls, light oak joinery and travertine surfaces, soft concealed cove lighting mixed with natural daylight from large windows, polished light stone floors with subtle reflections. Clean, hygienic, calm and premium. Wide angle 24mm lens at f/4, architectural composition, realistic materials and lighting. Empty of people. Strictly no text, no signage, no logos, no watermarks."
+  },
+  "jobs": [
+    {
+      "name": "clinic-purwokerto",
+      "ratio": "horizontal 4:3, about 1600x1200 px",
+      "install": "public/img/ai/clinic-purwokerto.jpg",
+      "prompt": "Reception and waiting area of a flagship beauty clinic in a mid-size Indonesian city. A long light oak reception counter with a honed travertine front panel, three beige bouclé lounge chairs facing a low travertine coffee table with a single glass vase of white orchids, a tall brass floor lamp, a large window with sheer linen curtains diffusing warm daylight onto the polished stone floor. Generous vertical circulation space and a corridor hinting at treatment rooms behind."
+    },
+    {
+      "name": "clinic-banyumas",
+      "ratio": "horizontal 4:3, about 1600x1200 px",
+      "install": "public/img/ai/clinic-banyumas.jpg",
+      "prompt": "A compact, warm neighbourhood beauty clinic lounge. A curved upholstered bench in warm sand fabric follows a fluted dark stone feature wall, a small light oak side table holds a folded magazine and a ceramic cup, a potted olive tree in a matte terracotta planter in the corner, a slim vertical slat screen softening daylight from a narrow window. Intimate scale, calm and welcoming, clean and professional."
+    },
+    {
+      "name": "clinic-karawang",
+      "ratio": "horizontal 4:3, about 1600x1200 px",
+      "install": "public/img/ai/clinic-karawang.jpg",
+      "prompt": "A bright modern treatment room inside a beauty clinic. A white treatment bed with crisp white linen and a folded beige throw at the foot, a slim brushed-steel trolley with neatly stacked white towels and three unbranded skincare bottles, a large round backlit mirror on a warm beige wall, a slim floor lamp with a linen shade, and a side window with soft daylight. Clinical, spotless, calm and premium."
+    }
+  ]
+}

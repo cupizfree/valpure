@@ -1,0 +1,12 @@
+{
+  "harvestedAt": "2026-12-20T14:26:14.490Z",
+  "jobs": [
+    {
+      "name": "v3-consultation",
+      "id": "HSpFQzzSudPwP7wFUcdp3q",
+      "status": "stopped",
+      "ok": false,
+      "error": "no attachment"
+    }
+  ]
+}

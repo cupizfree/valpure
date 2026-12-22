@@ -1,0 +1,55 @@
+{
+  "generatedAt": "2026-12-21T13:50:50.098Z",
+  "apiBase": "https://api.manus.im",
+  "keysUsed": 11,
+  "jobs": [
+    {
+      "name": "clinic-banyumas",
+      "id": "cRrBxe268FEnDMf5HA4LcE",
+      "status": "stopped",
+      "ok": true,
+      "attempts": 1,
+      "keyIndex": 2,
+      "model": "GPT Image 2.5",
+      "style": "clinic-interior",
+      "bytes": 5988900,
+      "png": "D:\\Project\\Valpure-v2\\assets\\gen\\branch\\clinic-banyumas.png",
+      "install": "D:\\Project\\Valpure-v2\\public\\img\\ai\\clinic-banyumas.jpg",
+      "finishedAt": "2026-12-21T13:50:50.098Z",
+      "ms": 80786,
+      "error": null
+    },
+    {
+      "name": "clinic-karawang",
+      "id": "2ESzctHbo8LiembXnfydXG",
+      "status": "stopped",
+      "ok": true,
+      "attempts": 1,
+      "keyIndex": 3,
+      "model": "GPT Image 2.5",
+      "style": "clinic-interior",
+      "bytes": 4855490,
+      "png": "D:\\Project\\Valpure-v2\\assets\\gen\\branch\\clinic-karawang.png",
+      "install": "D:\\Project\\Valpure-v2\\public\\img\\ai\\clinic-karawang.jpg",
+      "finishedAt": "2026-12-21T13:50:50.080Z",
+      "ms": 80767,
+      "error": null
+    },
+    {
+      "name": "clinic-purwokerto",
+      "id": "Z3fGBRnJMd9WKYcVrJYe9Y",
+      "status": "stopped",
+      "ok": true,
+      "attempts": 1,
+      "keyIndex": 1,
+      "model": "GPT Image 2.5",
+      "style": "clinic-interior",
+      "bytes": 5505864,
+      "png": "D:\\Project\\Valpure-v2\\assets\\gen\\branch\\clinic-purwokerto.png",
+      "install": "D:\\Project\\Valpure-v2\\public\\img\\ai\\clinic-purwokerto.jpg",
+      "finishedAt": "2026-12-21T13:50:49.204Z",
+      "ms": 79969,
+      "error": null
+    }
+  ]
+}

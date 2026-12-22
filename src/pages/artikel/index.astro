@@ -13,7 +13,7 @@ import { articles } from '../../data/articles';
       <p class="eyebrow">Articles</p>
       <h1 class="page-h1">Catatan VAL</h1>
       <p class="lede">
-        Tiga tulisan yang isinya bisa dilacak ke sumber publik brand. Kalau belum ada bahan yang
+        {articles.length} tulisan yang isinya bisa dilacak ke sumber publik brand. Kalau belum ada bahan yang
         terverifikasi, belum ada artikelnya.
       </p>
 
@@ -21,13 +21,12 @@ import { articles } from '../../data/articles';
         name="aiArticleSkincare"
         ratio="21 / 9"
         class="page-media"
-        caption="Ilustrasi AI: rutinitas skincare, bukan foto produk."
       />
 
       <ul class="alist">
         {articles.map((a) => (
           <li class="card acard">
-            <p class="acard__kicker">{a.slug === 'lima-cabang' ? 'Cabang' : a.slug === 'cek-produk-sebelum-beli' ? 'Produk' : 'Treatment'}</p>
+            <p class="acard__kicker">{a.slug.startsWith('promo-') ? 'Promo' : a.slug === 'lima-cabang' ? 'Cabang' : a.slug === 'cek-produk-sebelum-beli' ? 'Produk' : 'Treatment'}</p>
             <h2><a href={`/artikel/${a.slug}/`}>{a.title}</a></h2>
             <p>{a.dek}</p>
             <a class="link-arrow" href={`/artikel/${a.slug}/`}>Baca <span aria-hidden="true">→</span></a>

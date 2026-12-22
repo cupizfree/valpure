@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageMedia from '../../components/PageMedia.astro';
-import { services, branches, waLink } from '../../data/site';
+import { services, branches, waLink, catalogSlugFor } from '../../data/site';
 
 export function getStaticPaths() {
   return services.map((s) => ({ params: { slug: s.slug }, props: { service: s } }));
@@ -11,11 +11,11 @@ const { service } = Astro.props;
 const others = services.filter((s) => s.slug !== service.slug);
 const mediaBySlug: Record<string, string> = {
   slimming: 'aiTreatmentSlimming',
-  contouring: 'aiTreatmentSlimming',
+  contouring: 'aiTreatmentContouring',
   kulit: 'aiTreatmentFacial',
   'hair-beauty': 'aiSkincareProducts',
 };
-const media = mediaBySlug[service.slug] ?? 'aiAboutClinic';
+const media = service.photo || mediaBySlug[service.slug] || 'aiAboutClinic';
 const branchList = branches.map((b) => b.city).join(', ');
 ---
 
@@ -50,13 +50,13 @@ const branchList = branches.map((b) => b.city).join(', ');
           name={media}
           ratio="16 / 9"
           class="detail-media"
-          caption={`Ilustrasi AI untuk kategori ${service.title}, bukan hasil treatment.`}
         />
         <h2>Treatment di kategori ini</h2>
         <ul class="treat">
-          {service.treatments.map((t) => (
-            <li>{t}</li>
-          ))}
+          {service.treatments.map((t) => {
+            const catalogSlug = catalogSlugFor(t);
+            return <li>{catalogSlug ? <a href={`/katalog/${catalogSlug}/`}>{t}</a> : t}</li>;
+          })}
         </ul>
 
         <h2>Yang termasuk</h2>
@@ -80,11 +80,6 @@ const branchList = branches.map((b) => b.city).join(', ');
           <li>Beberapa kondisi (kehamilan, gangguan pembekuan darah, infeksi aktif pada area) memerlukan penundaan atau penyesuaian rencana.</li>
           <li>Hasil berbeda pada tiap individu. Rencana disesuaikan setelah asesmen, bukan sebelum.</li>
         </ul>
-
-        <p class="note">
-          Harga tidak dicantumkan di sini: price list resmi tidak dipublikasikan dan promo berubah tanpa
-          pemberitahuan. Minta daftar harga terbaru lewat WhatsApp cabang.
-        </p>
       </div>
 
       <aside class="detail__aside" aria-label="Ringkasan dan tindakan">
@@ -137,6 +132,9 @@ const branchList = branches.map((b) => b.city).join(', ');
   .detail__main h2 { margin-top: var(--s-6); }
   .detail__main h2:first-child { margin-top: 0; }
   .detail__main p { color: var(--ink-soft); }
+
+  .treat a { color: var(--espresso); text-decoration: underline; text-decoration-color: var(--tan-soft); text-underline-offset: 3px; }
+  .treat a:hover { text-decoration-color: var(--espresso); }
 
   .treat {
     list-style: none;

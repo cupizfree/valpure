@@ -1,0 +1,924 @@
+{
+  "version": 1,
+  "site": {
+    "name": "VAL Beauty & Slimming",
+    "legalName": "VAL BEAUTY & SLIMMING",
+    "tagline": "- Your Luxurious Beauty -",
+    "url": "https://valpure.id",
+    "positioning": "Klinik kecantikan & slimming - alat lengkap, harga terjangkau.",
+    "description": "VAL Beauty & Slimming - klinik kecantikan & slimming dengan 3 cabang: Purwokerto, Banyumas, dan Karawang. Buka setiap hari 09.00-19.00 WIB.",
+    "hours": "Setiap hari, 09.00-19.00 WIB",
+    "socials": [
+      {
+        "label": "Instagram",
+        "handle": "@valbeautyslimming",
+        "href": "https://instagram.com/valbeautyslimming"
+      },
+      {
+        "label": "Before-After",
+        "handle": "@beforeafterval",
+        "href": "https://instagram.com/beforeafterval"
+      },
+      {
+        "label": "TikTok",
+        "handle": "@valbeautyslimming",
+        "href": "https://tiktok.com/@valbeautyslimming"
+      },
+      {
+        "label": "Threads",
+        "handle": "@valbeautyslimming",
+        "href": "https://www.threads.com/@valbeautyslimming"
+      },
+      {
+        "label": "Shopee",
+        "handle": "VALPURE SKINCARE",
+        "href": "https://shopee.co.id/valpure"
+      }
+    ]
+  },
+  "branches": [
+    {
+      "slug": "purwokerto",
+      "city": "Purwokerto",
+      "region": "Jawa Tengah",
+      "role": "Klinik pusat",
+      "address": "Jl. D.I. Panjaitan no. 167, Purwokerto Selatan, Jawa Tengah 53141",
+      "landmark": "depan Dealer Yamaha",
+      "wa": "62895403250140",
+      "waDisplay": "0895-4032-50140",
+      "photo": "clinicPurwokerto"
+    },
+    {
+      "slug": "banyumas",
+      "city": "Banyumas",
+      "region": "Jawa Tengah",
+      "role": "Cabang",
+      "address": "Ruko Trisula, Jl. Jend. Gatot Subroto, Sudagaran, Banyumas, Jawa Tengah 53192",
+      "landmark": "sebelah BRI Banyumas",
+      "wa": "6285647018139",
+      "waDisplay": "0856-4701-8139",
+      "photo": "clinicBanyumas"
+    },
+    {
+      "slug": "karawang",
+      "city": "Karawang",
+      "region": "Jawa Barat",
+      "role": "Cabang",
+      "address": "Ruko Kartika Residence, A1B no. 12A & 14, Klari, Karawang, Jawa Barat 41311",
+      "landmark": "depan Food Park Kartika Residence",
+      "wa": "6285746149200",
+      "waDisplay": "0857-46-149-200",
+      "photo": "clinicKarawang"
+    }
+  ],
+  "services": [
+    {
+      "slug": "slimming",
+      "title": "Slimming",
+      "kicker": "Pilar 01",
+      "summary": "Program penurunan lemak tubuh dengan alat yang dipilih sesuai area, bukan satu mesin untuk semua orang.",
+      "intro": "Slimming di VAL Beauty & Slimming memakai beberapa modalitas berbeda. Yang menentukan pilihan bukan tren, tapi area lemak, ketebalan jaringan, dan target yang kamu bawa saat konsultasi.",
+      "treatments": [
+        "Fat Freezing (cryolipolysis)",
+        "EMSculpt+ body sculpting",
+        "Mesolipo Spanyol + Skin Tightening",
+        "Meso Metabolic Burner",
+        "Skin Booster"
+      ],
+      "points": [
+        "Konsultasi awal memetakan area dan menetapkan target yang bisa dievaluasi.",
+        "Alat dipilih per area - fat freezing untuk area lemak besar, mesolipo untuk area kecil.",
+        "Evaluasi berkala dengan ukur dan foto, bukan perasaan setelah sesi."
+      ],
+      "note": "Untuk area lemak membandel yang besar, fat freezing umumnya lebih awet dibanding mesolipo yang butuh volume lebih banyak.",
+      "photo": "aiTreatmentSlimming"
+    },
+    {
+      "slug": "contouring",
+      "title": "Contouring",
+      "kicker": "Pilar 02",
+      "summary": "Pembentukan garis wajah dan tubuh pada area spesifik: rahang, pipi, hidung, dagu, sampai kontur tubuh.",
+      "intro": "Contouring menangani area yang tidak berubah hanya dengan diet - garis rahang, pipi chubby, smile line, sampai proporsi tubuh. Rencana dibuat per area, dengan batas yang jelas sejak konsultasi pertama.",
+      "treatments": [
+        "Threadlift",
+        "Botox Korea (dahi / rahang / full face)",
+        "Bio-Filler Collagen Stimulator",
+        "Lips Booster (LIPS+)",
+        "Brow Booster"
+      ],
+      "points": [
+        "Konsultasi area: mana yang diubah, mana yang dibiarkan, dan kenapa.",
+        "Jumlah sesi dan area disepakati di depan, supaya tidak ada tagihan yang membengkak.",
+        "Evaluasi dengan foto pada sudut dan pencahayaan yang sama."
+      ],
+      "note": "Tindakan injeksi hanya dilakukan setelah asesmen riwayat medis dan kontraindikasi.",
+      "photo": "aiTreatmentContouring"
+    },
+    {
+      "slug": "kulit",
+      "title": "Kulit & Wajah",
+      "kicker": "Pilar 03",
+      "summary": "Perawatan kulit berbasis alat dan booster: pigmentasi, jerawat, kusam, sampai peremajaan.",
+      "intro": "Lini kulit menangani masalah permukaan dan lapisan lebih dalam - flek, jerawat, bekas jerawat, kusam, dan tanda penuaan. Pendekatannya bertahap, disesuaikan kondisi kulit saat asesmen.",
+      "treatments": [
+        "PICO+ laser",
+        "ZIFU+",
+        "IPL",
+        "Laser Stretchmark",
+        "Hapus Tato",
+        "HIFU",
+        "DNA Skin Booster Korea",
+        "Regenpro Skin Booster 3-in-1 (Italia)",
+        "LHALA Peel",
+        "Caviar Oxygen Facial",
+        "Hydra Facial",
+        "Paket acne 12-in-1"
+      ],
+      "points": [
+        "Asesmen kondisi kulit sebelum menentukan modalitas dan intensitas.",
+        "Booster dan laser dijadwalkan berjarak, bukan ditumpuk dalam satu hari.",
+        "Perawatan rumah (sunscreen, barrier repair) jadi bagian rencana, bukan tambahan."
+      ],
+      "note": "Kulit yang sedang aktif meradang atau terinfeksi ditunda sampai kondisinya stabil.",
+      "photo": "aiTreatmentFacial"
+    },
+    {
+      "slug": "hair-beauty",
+      "title": "Hair & Beauty",
+      "kicker": "Pilar 04",
+      "summary": "Rambut, kuku, dan perawatan tubuh: smoothing, keratin, hair coloring, nail art, waxing, eyelash, brow.",
+      "intro": "VAL Beauty & Slimming bukan hanya klinik medis - layanan salon dan beauty ikut berjalan di cabang yang sama. Ini yang membuat kunjungan bisa digabung: satu jadwal untuk treatment dan perawatan rutin.",
+      "treatments": [
+        "Smoothing",
+        "Keratin",
+        "Hair Coloring",
+        "Hair Spa / Creambath",
+        "Nail Art & Manicure / Pedicure",
+        "Eyelash Extension",
+        "Brow Lamination",
+        "Waxing + IPL Hair Removal",
+        "Callus Spa",
+        "Spa"
+      ],
+      "points": [
+        "Layanan beauty bisa digabung dengan jadwal treatment di hari yang sama.",
+        "Produk yang dipakai dikonsultasikan dulu untuk kulit sensitif.",
+        "Harga per layanan dikonfirmasi via WhatsApp cabang karena promo berubah."
+      ],
+      "note": null,
+      "photo": "aiSkincareProducts"
+    }
+  ],
+  "products": [
+    {
+      "name": "VALPURE Calm Down Skin Barrier Repair",
+      "size": "10 g",
+      "category": "Pelembap / skin barrier",
+      "price": "Rp53.000",
+      "note": "Terdaftar BPOM: NA18260112165. Varian tube & pot 10/15/30 g.",
+      "_id": "produk-1"
+    },
+    {
+      "name": "VALPURE (2-in-1) Revitalize Anti-Aging Toner & Cleanser",
+      "size": "100 ml",
+      "category": "Toner + pembersih",
+      "price": "Rp53.000",
+      "note": null,
+      "_id": "produk-2"
+    },
+    {
+      "name": "VALPURE Glowing Facial Wash",
+      "size": "100 ml",
+      "category": "Pembersih wajah",
+      "price": "Rp53.000",
+      "note": null,
+      "_id": "produk-3"
+    },
+    {
+      "name": "VALPURE Detox • Bebas Jerawat Beruntusan",
+      "size": "10 g",
+      "category": "Perawatan jerawat",
+      "price": "Rp174.000",
+      "note": null,
+      "_id": "produk-4"
+    },
+    {
+      "name": "VALPURE Cyswhite Advance Anti Oxydant",
+      "size": "10 g",
+      "category": "Antioksidan / pencerah",
+      "price": "Rp243.000",
+      "note": null,
+      "_id": "produk-5"
+    },
+    {
+      "name": "VALPURE Ultra Light Sunscreen SPF 50+ PA+4 with Blue Light Filter",
+      "size": "10 g",
+      "category": "Tabir surya",
+      "price": "Rp53.000",
+      "note": null,
+      "_id": "produk-6"
+    },
+    {
+      "name": "VALPURE Paket Whitening Booster (4-in-1)",
+      "size": "Paket",
+      "category": "Bundling",
+      "price": null,
+      "note": null,
+      "_id": "produk-7"
+    },
+    {
+      "name": "HALAL Strengthen Gel",
+      "size": null,
+      "category": "Gel",
+      "price": null,
+      "note": null,
+      "_id": "produk-8"
+    }
+  ],
+  "team": [
+    {
+      "name": "dr. Vincensia Valentine",
+      "role": "Founder & Dokter Penanggung Jawab",
+      "note": "Tampil sebagai wajah brand di seluruh kanal resmi (@valbeautyslimming).",
+      "source": "Bio resmi Instagram, TikTok, dan Threads VAL Beauty & Slimming.",
+      "photo": "doctorPortrait",
+      "_id": "tim-1"
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "Pernah manicure pedicure di Val Beauty, sangat fast respon pengerjaan manicure dan pedicure memuaskan dan detail.",
+      "author": "SC Wulandarii",
+      "source": "idfirms, 16 Juni 2023 - cabang Purwokerto",
+      "topic": "Beauty",
+      "_id": "testi-1"
+    },
+    {
+      "quote": "Besttt banget deh sama pelayanan di VAL sangat baik, tempatnya super clean jdi tambah betah. Hasil eylashnya yg nyaman ga bikin risih bulutnya lembutt.",
+      "author": "Riski",
+      "source": "idfirms, 19 Juli 2023 - cabang Banyumas",
+      "topic": "Beauty",
+      "_id": "testi-2"
+    },
+    {
+      "quote": "Langsinggg bersama Vall. Target turun 5kg bulan ini.",
+      "author": "@novi_sasmita9",
+      "source": "Instagram, 2 Juli 2026",
+      "topic": "Slimming",
+      "_id": "testi-3"
+    }
+  ],
+  "articles": [
+    {
+      "slug": "treatment-yang-tersedia",
+      "title": "Treatment apa saja yang benar-benar ada di VAL Beauty & Slimming",
+      "dek": "Daftar ini diambil dari caption resmi brand, bukan dari daftar harga yang beredar.",
+      "paragraphs": [
+        "VAL Beauty & Slimming memposisikan diri sebagai klinik kecantikan dan slimming, bukan klinik estetika medis murni. Cakupannya lebar: dari alat slimming dan laser sampai salon rambut, nail art, waxing, dan eyelash.",
+        "Karena cakupannya lebar, yang menentukan pilihan bukan tren, tapi kondisi area dan target yang dibawa saat konsultasi. Alat dipilih per area - fat freezing untuk area lemak besar, mesolipo untuk area kecil."
+      ],
+      "bullets": [
+        {
+          "title": "Slimming",
+          "text": "Fat Freezing (cryolipolysis), EMSculpt+, Mesolipo Spanyol, Meso Metabolic Burner, Skin Booster."
+        },
+        {
+          "title": "Contouring",
+          "text": "Threadlift, botox Korea, bio-filler collagen stimulator, lips booster, brow booster."
+        },
+        {
+          "title": "Kulit & wajah",
+          "text": "PICO+ laser, ZIFU+, IPL, laser stretchmark, hapus tato, HIFU, DNA skin booster, LHALA Peel, Caviar Oxygen Facial, Hydra Facial."
+        },
+        {
+          "title": "Hair & beauty",
+          "text": "Smoothing, keratin, hair coloring, nail art, eyelash extension, brow lamination, waxing, spa, callus spa."
+        }
+      ],
+      "closing": "Harga tidak dicantumkan di sini. Semua harga yang beredar adalah promo yang dipublikasikan pada tanggal tertentu, bukan price list resmi - konfirmasi ke cabang lewat WhatsApp.",
+      "sources": [
+        {
+          "label": "Caption Instagram @valbeautyslimming (2024-03-11)",
+          "href": "https://instagram.com/valbeautyslimming"
+        },
+        {
+          "label": "Highlight menu Instagram brand",
+          "href": "https://instagram.com/valbeautyslimming"
+        }
+      ],
+      "photo": "aiTreatmentFacial"
+    },
+    {
+      "slug": "cek-produk-sebelum-beli",
+      "title": "Cara mengecek produk VALPURE sebelum membeli",
+      "dek": "Satu nomor BPOM, satu produsen, satu toko resmi - semuanya bisa diverifikasi sendiri.",
+      "paragraphs": [
+        "Produk VALPURE SKINCARE dijual lewat toko Shopee resmi. Yang bisa diverifikasi publik bukan klaim di iklan, tapi nomor registrasi dan nama produsennya.",
+        "Dari registry BPOM, produk Calm Down Skin Barrier Repair terdaftar dengan nomor NA18260112165, status berlaku, diproduksi PT Soojin Nareswari Kosmetika, tersedia dalam varian tube 10 g / 15 g dan pot 10 g / 15 g / 30 g.",
+        "Katalog toko mencantumkan delapan item, termasuk facial wash, toner & cleanser 2-in-1, produk jerawat, antioksidan, sunscreen SPF 50+, paket whitening, dan HALAL Strengthen Gel."
+      ],
+      "bullets": [
+        {
+          "title": "Cek nomor BPOM",
+          "text": "Cocokkan NA18260112165 dengan kemasan fisik, bukan dengan screenshot."
+        },
+        {
+          "title": "Cek produsen",
+          "text": "PT Soojin Nareswari Kosmetika tercantum sebagai produsen pada data registri."
+        },
+        {
+          "title": "Cek toko",
+          "text": "Hanya toko Shopee VALPURE SKINCARE yang tercatat sebagai kanal resmi produk."
+        }
+      ],
+      "closing": "Klaim \"dermatologically tested\" dan \"halal terjamin\" untuk seluruh lini belum punya bukti yang bisa dicek, jadi tidak ditampilkan di situs ini.",
+      "sources": [
+        {
+          "label": "Registry BPOM via maklonhub - NA18260112165",
+          "href": "https://maklonhub.com/product/calm-down-skin-barrier-repair-na18260112165"
+        },
+        {
+          "label": "Toko Shopee VALPURE SKINCARE",
+          "href": "https://shopee.co.id/valpure"
+        }
+      ],
+      "photo": "aiSkincareProducts"
+    },
+    {
+      "slug": "lima-cabang",
+      "title": "Tiga cabang, satu jam buka",
+      "dek": "Alamat, patokan, dan nomor WhatsApp per cabang - apa adanya dari sumber publik brand.",
+      "paragraphs": [
+        "Semua cabang VAL Beauty & Slimming buka setiap hari 09.00–19.00 WIB. Yang berbeda per cabang adalah alamat dan nomor WhatsApp yang dipakai untuk menjadwalkan treatment."
+      ],
+      "bullets": [
+        {
+          "title": "Purwokerto",
+          "text": "Jl. D.I. Panjaitan no. 167, Purwokerto Selatan - klinik pusat, depan Dealer Yamaha."
+        },
+        {
+          "title": "Banyumas",
+          "text": "Ruko Trisula, Jl. Jend. Gatot Subroto, Sudagaran - sebelah BRI Banyumas."
+        },
+        {
+          "title": "Karawang",
+          "text": "Ruko Kartika Residence A1B no. 12A & 14, Klari - depan Food Park Kartika Residence."
+        }
+      ],
+      "closing": "Alamat lengkap dan tombol chat per cabang ada di halaman Cabang.",
+      "sources": [
+        {
+          "label": "Bio Linktree & caption cabang @valbeautyslimming",
+          "href": "https://instagram.com/valbeautyslimming"
+        }
+      ],
+      "photo": "aiAboutClinic"
+    },
+    {
+      "slug": "promo-botox-bio-filler",
+      "title": "Promo Botox & Bio-Filler: harga per paket dan per cc",
+      "dek": "Botulinum dan hyaluronic acid dengan harga coret dan harga net yang tercantum di poster resmi: mulai Botox Premium 50 IU Rp1.050.000 sampai Botox Eropa 100 IU Rp7.000.000.",
+      "photo": "/img/promo/promo1.jpg",
+      "paragraphs": [
+        "Poster promo VAL Beauty & Slimming menampilkan dua kategori injeksi sekaligus: botulinum toxin (Botox) dalam paket IU, dan hyaluronic acid (Bio-Filler) dengan satuan cc. Keduanya punya harga coret dan harga net, jadi yang dibayar adalah angka net.",
+        "Botox dibagi tiga tingkatan: Premium, Elite, dan Eropa. Semakin tinggi tingkatan, semakin besar jarak antara harga coret dan harga net, tetapi juga semakin mahal harga net-nya. Bio-Filler dibagi Premium, Top Tier, dan Eropa, dengan satuan per cc."
+      ],
+      "bullets": [
+        {
+          "title": "Botox Premium - 50 IU",
+          "text": "Rp 2.000.000 menjadi Rp 1.050.000 (net)"
+        },
+        {
+          "title": "Botox Premium - 100 IU",
+          "text": "Rp 3.000.000 menjadi Rp 2.000.000 (net)"
+        },
+        {
+          "title": "Botox Elite - 50 IU",
+          "text": "Rp 3.000.000 menjadi Rp 1.500.000 (net)"
+        },
+        {
+          "title": "Botox Elite - 100 IU",
+          "text": "Rp 6.000.000 menjadi Rp 2.850.000 (net)"
+        },
+        {
+          "title": "Botox Eropa - 50 IU",
+          "text": "Rp 6.000.000 menjadi Rp 3.000.000 (net)"
+        },
+        {
+          "title": "Botox Eropa - 100 IU",
+          "text": "Rp 15.000.000 menjadi Rp 7.000.000 (net)"
+        },
+        {
+          "title": "Bio-Filler Premium",
+          "text": "Rp 2.000.000/cc menjadi Rp 1.200.000/cc"
+        },
+        {
+          "title": "Bio-Filler Top Tier",
+          "text": "Rp 3.000.000/cc menjadi Rp 2.000.000/cc"
+        },
+        {
+          "title": "Bio-Filler Eropa",
+          "text": "Rp 5.500.000/cc menjadi Rp 4.500.000/cc, awet hingga 2-2,5 tahun"
+        }
+      ],
+      "closing": "Harga di atas disalin dari poster promo yang beredar. Promo berbatas waktu dan slot, jadi konfirmasi ketersediaan dulu lewat WhatsApp cabang sebelum datang.",
+      "sources": [
+        {
+          "label": "Poster promo VAL Beauty & Slimming (gambar)",
+          "href": "/img/promo/promo1.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "promo-super-sale-treatment",
+      "title": "Super Sale: paket treatment mulai Rp300.000",
+      "dek": "Enam paket treatment dengan harga coret, termasuk Inject Vitamin C Rp300.000 dan LHALA Peel + Detox Rp500.000, plus bonus skin tightening untuk paket tertentu.",
+      "photo": "/img/promo/promo2.jpg",
+      "paragraphs": [
+        "Poster Super Sale menyusun beberapa treatment tunggal dan paket kombinasi dalam satu daftar. Polanya sama dengan promo injeksi: ada harga coret, ada harga net, dan yang berlaku adalah angka net.",
+        "Beberapa paket mendapat bonus skin tightening senilai Rp 450.000, dan bonus itu melekat pada paket tertentu, bukan otomatis untuk semua item."
+      ],
+      "bullets": [
+        {
+          "title": "Inject Vitamin C",
+          "text": "Rp 500.000 menjadi Rp 300.000 (net). Tanpa pengelupasan, hanya 15 menit"
+        },
+        {
+          "title": "LHALA Peel + Detox (Full Face & Leher)",
+          "text": "Rp 800.000 menjadi Rp 500.000 (net)"
+        },
+        {
+          "title": "Hydra Facial (12 in 1) + Derma Exosome",
+          "text": "Rp 1.250.000 menjadi Rp 800.000 (net)"
+        },
+        {
+          "title": "Botox Korea - 50 IU",
+          "text": "Termasuk bonus skin tightening"
+        },
+        {
+          "title": "Mesolipo 5cc + 5cc",
+          "text": "Termasuk bonus skin tightening senilai Rp 450.000"
+        },
+        {
+          "title": "Appetite Blocker",
+          "text": "Bonus skin tightening. Poster menyebut nafsu makan berkurang dan timbangan turun 1 kg per treatment"
+        }
+      ],
+      "closing": "Promo berlaku sampai slot habis dan tidak bisa dipesan otomatis lewat situs. Hubungi WhatsApp cabang untuk memastikan slot dan harga akhir sebelum datang.",
+      "sources": [
+        {
+          "label": "Poster promo VAL Beauty & Slimming (gambar)",
+          "href": "/img/promo/promo2.jpg"
+        }
+      ]
+    }
+  ],
+  "catalog": [
+    {
+      "slug": "fat-freezing",
+      "nama": "Fat Freezing",
+      "kategori": "Slimming",
+      "ringkasan": "Membekukan sel lemak di area yang ditargetkan dengan suhu dingin terkontrol (-10°C), tanpa operasi dan tanpa jarum suntik.",
+      "manfaat": [
+        "Aman & bebas nyeri, tanpa prosedur bedah",
+        "Sekitar 25% sel lemak hancur permanen",
+        "Susut 1–7 cm pada area yang ditargetkan",
+        "Tanpa olahraga & diet ketat, tanpa downtime",
+        "Garansi 100% uang kembali jika tidak susut"
+      ],
+      "detail": [
+        "Sesi tiduran 30 menit",
+        "Area: perut buncit, paha, lengan, punggung, double chin, dan area lemak merata",
+        "Termasuk konsultasi gizi 1 bulan"
+      ],
+      "foto": "/img/katalog/fat-freezing.jpg"
+    },
+    {
+      "slug": "em-sculpt",
+      "nama": "EM-Sculpt+",
+      "kategori": "Slimming",
+      "ringkasan": "Stimulasi otot dan pembakaran lemak sambil tiduran — setara 20.000 kali sit-up atau squat.",
+      "manfaat": [
+        "Membentuk otot & membakar lemak",
+        "Cocok untuk yang kurus tapi kadar lemak tinggi (skinny fat)",
+        "Tubuh lebih ideal & kencang (toned)",
+        "Garansi 100% jika tidak susut",
+        "Tanpa downtime"
+      ],
+      "detail": [
+        "Tiduran 30 menit",
+        "Setara 20.000x sit-up / squat",
+        "Klaim katalog: lemak turun hingga 30%"
+      ],
+      "foto": "/img/katalog/em-sculpt.jpg"
+    },
+    {
+      "slug": "zifu-body",
+      "nama": "ZIFU+ (Body)",
+      "kategori": "Slimming",
+      "ringkasan": "Menghancurkan lemak di area yang ditargetkan untuk bentuk tubuh yang lebih tirus dan proporsional.",
+      "manfaat": [
+        "Menghancurkan lemak di area yang ditargetkan",
+        "Membantu wajah tampak tirus & V-shape",
+        "Pain level 2/10, proses ±20 menit, tanpa downtime",
+        "Cukup 1x treatment (klaim katalog)"
+      ],
+      "detail": [
+        "Lokasi: pipi, double chin, dada, bra fat, perut, punggung, pinggang, lengan, paha, selulit"
+      ],
+      "foto": "/img/katalog/zifu-body.jpg"
+    },
+    {
+      "slug": "mesolipo",
+      "nama": "Mesolipo",
+      "kategori": "Slimming",
+      "ringkasan": "Injeksi lipolitik untuk area lemak kecil dan kontur tubuh, tersedia dalam tiga varian.",
+      "manfaat": [
+        "Membantu membakar lemak lokal di area yang sulit dengan olahraga",
+        "Tiga pilihan sesuai kebutuhan: Premium, Fat Burn, dan Max"
+      ],
+      "detail": [
+        "Mesolipo Premium — pilihan hemat untuk kontur wajah",
+        "Mesolipo Fat Burn — pendekatan cepat membakar lemak",
+        "Mesolipo Max — untuk hasil V-shape yang lebih awet",
+        "Dosis per cc, dikonsultasikan dengan dokter"
+      ],
+      "foto": "/img/katalog/mesolipo.jpg"
+    },
+    {
+      "slug": "face-contouring",
+      "nama": "Face Contouring",
+      "kategori": "Contouring & Injeksi",
+      "ringkasan": "Kontur wajah dan garis rahang dengan teknologi terbaru — bukan HIFU atau MPT lama.",
+      "manfaat": [
+        "Membentuk upper face (dahi + mata)",
+        "Membentuk lower face (smile line + pipi)",
+        "Mengurangi double chin",
+        "No downtime, cukup 1–2x per tahun"
+      ],
+      "detail": [
+        "Area: upper face, lower face, double chin",
+        "Menggunakan teknologi ZIFU+"
+      ],
+      "foto": "/img/katalog/face-contouring.jpg"
+    },
+    {
+      "slug": "botox",
+      "nama": "Botox",
+      "kategori": "Contouring & Injeksi",
+      "ringkasan": "Injeksi botulinum untuk membantu meminimalkan garis halus dinamis dan membentuk kontur wajah.",
+      "manfaat": [
+        "Tersedia Botox Korea, Lanzox, Eropa, dan USA",
+        "Proses ±20 menit, pain level 2/10, tanpa downtime",
+        "Bisa dikombinasikan dengan Laser Glowing atau ZIFU+"
+      ],
+      "detail": [
+        "Upper face (dahi, hidung, sudut mata): 50 IU",
+        "Lower face (rahang): 50 IU",
+        "Ketiak kanan & kiri: 50–100 IU",
+        "Full face: 100 IU"
+      ],
+      "foto": "/img/katalog/botox.jpg"
+    },
+    {
+      "slug": "bio-filler",
+      "nama": "Bio-Filler (Hyaluronic Acid)",
+      "kategori": "Contouring & Injeksi",
+      "ringkasan": "Filler alami berbahan Hyaluronic Acid untuk wajah lebih berisi, halus, dan awet muda tanpa downtime.",
+      "manfaat": [
+        "Menambah volume & mengisi area cekung",
+        "Mengandung HA yang diserap tubuh seiring waktu",
+        "Pain level 2/10, proses ±20 menit, tanpa downtime",
+        "Tersedia varian Premium dan Top Tier"
+      ],
+      "detail": [
+        "Lokasi: dahi, pelipis, bibir, dagu"
+      ],
+      "foto": "/img/katalog/bio-filler.jpg"
+    },
+    {
+      "slug": "threadlift",
+      "nama": "Threadlift",
+      "kategori": "Contouring & Injeksi",
+      "ringkasan": "Mengangkat dan mengencangkan wajah dengan benang untuk hasil lebih muda tanpa operasi.",
+      "manfaat": [
+        "Wajah lebih simetris, garis rahang tegas & V-shape",
+        "Mengencangkan kulit yang kendur",
+        "Menyamarkan garis senyum akibat pipi turun",
+        "Tampilan lebih muda, segar & kencang tanpa operasi"
+      ],
+      "detail": [
+        "Untuk pria & wanita",
+        "Satu paket all in termasuk: konsultasi dokter, produk & benang berkualitas, tindakan, dan perawatan pasca-tindakan",
+        "Tersedia dua pilihan hasil: on budget dan lebih awet"
+      ],
+      "foto": "/img/katalog/threadlift.jpg"
+    },
+    {
+      "slug": "nose-contouring",
+      "nama": "Nose Contouring",
+      "kategori": "Contouring & Injeksi",
+      "ringkasan": "Memancungkan dan meruncingkan batang hidung tanpa operasi dengan benang khusus.",
+      "manfaat": [
+        "Memancungkan batang hidung tanpa operasi",
+        "Meruncingkan & membuat hidung lebih terdefinisi",
+        "Mengecilkan area dengan menanam benang khusus",
+        "Pain level 2/10, tanpa downtime"
+      ],
+      "detail": [
+        "Satu paket all in per benang"
+      ],
+      "foto": "/img/katalog/nose-contouring.jpg"
+    },
+    {
+      "slug": "skin-booster",
+      "nama": "Skin Booster",
+      "kategori": "Contouring & Injeksi",
+      "ringkasan": "Rangkaian skin booster untuk hidrasi, elastisitas, dan kualitas kulit — full face, full dosis.",
+      "manfaat": [
+        "VAL Painless Injector: glowing tanpa bentol, mesin canggih, aman & nyaman",
+        "Juvelook (Royal PDLLA) — dikombinasikan dengan Laser Toning",
+        "ASCE+ (ASCE Royal Exosome) — dikombinasikan dengan Laser Revive",
+        "Rejuran Healer (Royal PN Salmon) — dikombinasikan dengan Laser Glowing",
+        "Profhilo (Royal HA) — dikombinasikan dengan Laser Radiance / 12PL Giga Glow",
+        "Tersedia untuk kondisi acne prone dan melasma (flek)"
+      ],
+      "detail": [
+        "Pilihan: Juvelook, ASCE+, Rejuran Healer, Profhilo",
+        "Full face = full dosis, bukan per cc",
+        "Termasuk free add-on laser sesuai pilihan booster"
+      ],
+      "foto": "/img/katalog/skin-booster.jpg"
+    },
+    {
+      "slug": "regenpro",
+      "nama": "REGENPRO",
+      "kategori": "Contouring & Injeksi",
+      "ringkasan": "Skin booster 3 lokasi (full face, neck, eye) — pelopor skin booster 3 lokasi.",
+      "manfaat": [
+        "Full Face Skin Booster, Neck Booster, dan Eye Booster",
+        "Membantu merawat area mata yang tampak lelah (mata panda) agar segar & awet muda",
+        "Satu paket termasuk Hydra Facial (15-in-1), Detox & LHA Peel, VAL Painless Injector, dan Infus Brightening Giga Glow"
+      ],
+      "detail": [
+        "Pilihan: Full Face, Neck, Eye, atau kombinasi"
+      ],
+      "foto": "/img/katalog/regenpro.jpg"
+    },
+    {
+      "slug": "lips",
+      "nama": "LIPS+ (Perawatan Bibir)",
+      "kategori": "Contouring & Injeksi",
+      "ringkasan": "Perawatan bibir untuk mengatasi bibir kusam dan gelap serta memperbaiki teksturnya.",
+      "manfaat": [
+        "Membantu bibir kusam & gelap akibat rokok atau kafein",
+        "Memperbaiki tekstur bibir dengan merangsang produksi kolagen",
+        "Bibir lebih lembut, tidak kering, dan sehat",
+        "Pain level 1/10, proses ±20 menit, tanpa downtime"
+      ],
+      "detail": [
+        "Area: bibir"
+      ],
+      "foto": "/img/katalog/lips.jpg"
+    },
+    {
+      "slug": "pico-laser",
+      "nama": "PICO+ Laser (Full Face)",
+      "kategori": "Kulit & Wajah",
+      "ringkasan": "Laser pikodetik untuk kulit lebih cerah merata, pori mengecil, dan tekstur membaik.",
+      "manfaat": [
+        "Auto glowing & stimulasi kolagen",
+        "Mengecilkan pori-pori & meregenerasi sel kulit",
+        "Menyamarkan flek dan warna kulit tidak merata",
+        "Pain level 1/10, proses ±20 menit, tanpa downtime"
+      ],
+      "detail": [
+        "Cocok untuk pasien yang tidak menginginkan tindakan injeksi"
+      ],
+      "foto": "/img/katalog/pico-laser.jpg"
+    },
+    {
+      "slug": "pico-cure",
+      "nama": "PICO+ Cure",
+      "kategori": "Kulit & Wajah",
+      "ringkasan": "PICO+ untuk area spesifik: flek, bibir, kuku, tato, dan tahi lalat.",
+      "manfaat": [
+        "Flek (hiperpigmentasi) & warna kulit tidak merata",
+        "Bibir hitam / pucat",
+        "Jamur kuku (10 jari)",
+        "Hapus tato (per cm) & tahi lalat"
+      ],
+      "detail": [
+        "Area disesuaikan saat konsultasi"
+      ],
+      "foto": "/img/katalog/pico-cure.jpg"
+    },
+    {
+      "slug": "lha-peel",
+      "nama": "LHA Peel",
+      "kategori": "Kulit & Wajah",
+      "ringkasan": "Eksfoliasi lembut untuk membantu regenerasi kulit agar lebih cerah dan halus.",
+      "manfaat": [
+        "Mencerahkan & menghidrasi kulit",
+        "Membantu mengangkat sel kulit mati",
+        "Bagian dari paket REGENPRO"
+      ],
+      "detail": [
+        "Dapat digabung dengan Hydra Facial"
+      ],
+      "foto": "/img/katalog/lha-peel.jpg"
+    },
+    {
+      "slug": "hydra-facial",
+      "nama": "Hydra Facial",
+      "kategori": "Kulit & Wajah",
+      "ringkasan": "Perawatan wajah untuk membersihkan, menghidrasi, dan memaksimalkan penyerapan serum.",
+      "manfaat": [
+        "Membersihkan pori & mengangkat sel kulit mati",
+        "Menghidrasi dan menutrisi kulit",
+        "Tersedia varian 15-in-1 dan paket dengan booster"
+      ],
+      "detail": [
+        "Tersedia sebagai bagian dari paket REGENPRO"
+      ],
+      "foto": "/img/katalog/hydra-facial.jpg"
+    },
+    {
+      "slug": "caviar-oxy-facial",
+      "nama": "Caviar Oxy Facial",
+      "kategori": "Kulit & Wajah",
+      "ringkasan": "Perawatan wajah dengan oksigen untuk memaksimalkan serum dan detoksifikasi kulit.",
+      "manfaat": [
+        "Detoksifikasi kulit dari racun",
+        "Oksigen memaksimalkan penyerapan serum",
+        "Kulit tampak lebih bersih & segar"
+      ],
+      "detail": [],
+      "foto": "/img/katalog/caviar-oxy-facial.jpg"
+    },
+    {
+      "slug": "anti-aging-facial",
+      "nama": "Facial Anti Aging",
+      "kategori": "Kulit & Wajah",
+      "ringkasan": "Perawatan wajah untuk meremajakan kulit, tersedia dalam paket 2x treatment.",
+      "manfaat": [
+        "Instan cerah tanpa jarum suntik",
+        "Mencerahkan & menghidrasi kulit",
+        "Membantu merawat tanda penuaan secara bertahap"
+      ],
+      "detail": [
+        "Tersedia dalam paket 2x treatment"
+      ],
+      "foto": "/img/katalog/anti-aging-facial.jpg"
+    },
+    {
+      "slug": "platinum-co2-exosome",
+      "nama": "Platinum CO2 + Exosome",
+      "kategori": "Kulit & Wajah",
+      "ringkasan": "Treatment wajah + leher untuk memperbaiki skin barrier dan menghidrasi kulit.",
+      "manfaat": [
+        "Memperbaiki skin barrier",
+        "Menghidrasi kulit agar kenyal & sehat",
+        "Pain level 2/10"
+      ],
+      "detail": [
+        "Area: wajah + leher",
+        "Tersedia dalam paket 2x treatment"
+      ],
+      "foto": "/img/katalog/platinum-co2-exosome.jpg"
+    },
+    {
+      "slug": "hair-removal",
+      "nama": "Hair Removal (IPL+ / ZPL+)",
+      "kategori": "Kulit & Wajah",
+      "ringkasan": "Laser IPL+ dan ZPL+ untuk menghambat pertumbuhan bulu, lengkap dengan mode acne dan rejuve.",
+      "manfaat": [
+        "Menghambat pertumbuhan bulu",
+        "Menghentikan pertumbuhan bulu permanen setelah 6–8x IPL+ atau 3x ZPL+",
+        "Mencerahkan area yang ditargetkan",
+        "Mengurangi tekstur chicken skin"
+      ],
+      "detail": [
+        "Mode: HR (hair removal), Acne, dan Rejuve",
+        "Program: 6–8x IPL+ atau 3x ZPL+ untuk hasil permanen"
+      ],
+      "foto": "/img/katalog/hair-removal.jpg"
+    },
+    {
+      "slug": "full-body-peeling",
+      "nama": "Full Body Peeling",
+      "kategori": "Kulit & Wajah",
+      "ringkasan": "Peeling seluruh tubuh untuk membantu mengangkat sel kulit mati dan mencerahkan kulit.",
+      "manfaat": [
+        "Membantu kulit tampak lebih cerah & halus",
+        "Mengangkat sel kulit mati di seluruh tubuh"
+      ],
+      "detail": [],
+      "foto": "/img/katalog/full-body-peeling.jpg"
+    },
+    {
+      "slug": "hair-treatment",
+      "nama": "Hair Treatment (Rambut Rontok)",
+      "kategori": "Hair & Beauty",
+      "ringkasan": "Solusi rambut rontok akibat stres & hormonal (pitak, stres, pasca melahirkan) — kembali lebat & kuat.",
+      "manfaat": [
+        "Merangsang pertumbuhan folikel rambut baru",
+        "Mengurangi rambut rontok & memperkuat akar rambut",
+        "Melancarkan sirkulasi darah sehingga kulit kepala tidak mudah iritasi",
+        "Meningkatkan ketebalan & kualitas rambut agar tidak mudah patah",
+        "Proses ±20 menit, pain level 2/10, tanpa downtime"
+      ],
+      "detail": [
+        "Aman untuk semua jenis kulit kepala",
+        "Konsultasi dokter sebelum tindakan"
+      ],
+      "foto": "/img/katalog/hair-treatment.jpg"
+    },
+    {
+      "slug": "waxing",
+      "nama": "Waxing",
+      "kategori": "Hair & Beauty",
+      "ringkasan": "Perawatan pencabutan bulu untuk kulit lebih halus dan bersih.",
+      "manfaat": [
+        "Membersihkan bulu di area yang diinginkan",
+        "Kulit terasa lebih halus"
+      ],
+      "detail": [
+        "Area & jadwal dikonfirmasi lewat WhatsApp cabang"
+      ],
+      "foto": "/img/katalog/waxing.jpg"
+    },
+    {
+      "slug": "em-intimate",
+      "nama": "EM-Intimate+ (Kegel)",
+      "kategori": "Body & Intimate",
+      "ringkasan": "Terapi kegel dengan stimulasi otot panggul — setara 12.000 kali senam kegel.",
+      "manfaat": [
+        "Solusi inkontinensia urine",
+        "Terapi post angkat prostat / melahirkan",
+        "Menguatkan otot panggul & mengencangkan organ intim",
+        "Memperpanjang durasi hubungan; rumah tangga harmonis",
+        "Aman, cepat, nyaman, tanpa downtime, privasi terjaga"
+      ],
+      "detail": [
+        "Hanya 30 menit, tanpa rasa nyeri",
+        "Setara 12.000x senam kegel"
+      ],
+      "foto": "/img/katalog/em-intimate.jpg"
+    },
+    {
+      "slug": "infus-premium",
+      "nama": "Infus Premium",
+      "kategori": "Infus & Program",
+      "ringkasan": "Infus vitamin, imunitas, dan brightening untuk kulit sehat bercahaya serta daya tahan tubuh.",
+      "manfaat": [
+        "Infus Vitamin — imunitas kuat",
+        "Infus Imunitas — solusi flu & tahan banting",
+        "Infus Glowing — kulit sehat, cerah & bercahaya",
+        "Infus Brightening — membantu menghambat produksi melanin, meratakan warna kulit & mengurangi bintik hitam",
+        "Infus Brightening Pro — kulit cerah & imun kuat"
+      ],
+      "detail": [
+        "Melawan radikal bebas & menjaga elastisitas kulit",
+        "Pilihan: Vitamin, Imunitas, Glowing, Brightening, Brightening Pro"
+      ],
+      "foto": "/img/katalog/infus-premium.jpg"
+    },
+    {
+      "slug": "vip-program",
+      "nama": "VIP Membership Program",
+      "kategori": "Infus & Program",
+      "ringkasan": "Program keanggotaan dengan bonus saldo yang bisa dipakai untuk treatment mesin maupun injeksi.",
+      "manfaat": [
+        "Bonus saldo bertingkat sesuai paket saldo yang diambil",
+        "Saldo boleh dipakai untuk injeksi maupun mesin treatment apa pun",
+        "Boleh sharing meskipun beda KK",
+        "Bebas dipindahtangankan & bebas pilih treatment",
+        "Cashback, special price, harga distributor, dan benefit Top Spender"
+      ],
+      "detail": [
+        "Jenis treatment yang bisa diambil: PICO, ZIFU+, ZPL+, EM-Sculpt+, Mesolipo, REGENPRO, Botox, Bio-Filler, EM-Intimate+, EM-Face+, LIPS+, Facial & Peeling, Infus Brightening, Hair, Waxing",
+        "Ajak pasien baru dapat treatment (berlaku kelipatan)"
+      ],
+      "foto": "/img/katalog/vip-program.jpg"
+    }
+  ],
+  "promos": [
+    {
+      "slug": "promo-1",
+      "judul": "Promo Botox & Bio-Filler",
+      "gambar": "/img/promo/promo1.jpg",
+      "alt": "Poster promo VAL Beauty & Slimming",
+      "tautan": "/artikel/promo-botox-bio-filler/",
+      "status": "Aktif"
+    },
+    {
+      "slug": "promo-2",
+      "judul": "Super Sale Treatment",
+      "gambar": "/img/promo/promo2.jpg",
+      "alt": "Poster penawaran VAL Beauty & Slimming",
+      "tautan": "/artikel/promo-super-sale-treatment/",
+      "status": "Aktif"
+    }
+  ]
+}

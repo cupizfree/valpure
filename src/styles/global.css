@@ -233,6 +233,11 @@ li { margin-bottom: var(--s-1); }
   border-radius: var(--radius-pill);
 }
 
+/* Atribut `hidden` kalah dari aturan display pada kelas komponen (mis. .kartu
+   yang memakai display:flex), sehingga filter kartu tidak tampak berefek.
+   Paksa `hidden` menang supaya JS cukup setel properti hidden. */
+[hidden] { display: none !important; }
+
 .visually-hidden {
   position: absolute;
   width: 1px;

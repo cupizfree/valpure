@@ -1,0 +1,309 @@
+---
+import type { CollectionDef } from '../../lib/cms/config';
+import { photos } from '../../data/images';
+
+interface Props {
+  def: CollectionDef;
+  data?: Record<string, any>;
+  originalId?: string;
+  action?: string;
+  cancelHref?: string;
+}
+
+const { def, data = {}, originalId = '', action = '/api/valadmin/save', cancelHref = `/valadmin/${def.key}` } = Astro.props;
+
+const manifest = Object.fromEntries(Object.entries(photos).map(([k, v]) => [k, v.src]));
+
+const valueOf = (field: any): string => {
+  const raw = data[field.name];
+  if (field.type === 'lines') return Array.isArray(raw) ? raw.join('\n') : String(raw ?? '');
+  if (field.type === 'rows') return '';
+  return String(raw ?? '');
+};
+
+const rowsValue = (field: any): string => {
+  const raw = data[field.name];
+  return JSON.stringify(Array.isArray(raw) ? raw : []);
+};
+---
+
+<form class="admform" method="post" action={action} data-admform data-manifest={JSON.stringify(manifest)}>
+  <input type="hidden" name="collection" value={def.key} />
+  <input type="hidden" name="originalId" value={originalId} />
+
+  {def.fields.map((field) => {
+    const id = `f_${field.name}`;
+    const value = valueOf(field);
+    return (
+      <div class="fld">
+        <label for={id}>
+          {field.label}
+          {field.required && <span class="req" aria-hidden="true"> *</span>}
+        </label>
+
+        {field.type === 'text' && (
+          <input id={id} type="text" name={field.name} value={value} required={field.required} placeholder={field.placeholder} />
+        )}
+
+        {field.type === 'textarea' && (
+          <textarea id={id} name={field.name} rows={field.name === 'description' || field.name === 'intro' ? 3 : 4} required={field.required} placeholder={field.placeholder}>{value}</textarea>
+        )}
+
+        {field.type === 'lines' && (
+          <textarea id={id} name={field.name} rows={Math.min(10, Math.max(3, value.split('\n').length))} placeholder={field.placeholder}>{value}</textarea>
+        )}
+
+        {field.type === 'select' && (
+          <select id={id} name={field.name} required={field.required}>
+            {(field.options ?? []).map((opt) => (
+              <option value={opt} selected={opt === value}>{opt}</option>
+            ))}
+          </select>
+        )}
+
+        {field.type === 'image' && (
+          <div class="imgfld" data-image-field>
+            <div class="imgfld__row">
+              <input
+                id={id}
+                type="text"
+                name={field.name}
+                value={value}
+                list="manifest-keys"
+                placeholder="/uploads/... atau pilih key manifest"
+                autocomplete="off"
+                data-img-input
+              />
+              <label class="adm__btn adm__btn--ghost adm__btn--sm">
+                Upload
+                <input type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" hidden data-img-file />
+              </label>
+            </div>
+            <img class="imgfld__prev" alt="" data-img-preview hidden={!value} />
+            <p class="help" data-img-status></p>
+          </div>
+        )}
+
+        {field.type === 'rows' && (
+          <div class="rows" data-rows data-name={field.name} data-subfields={JSON.stringify(field.subfields ?? [])} data-value={rowsValue(field)}>
+            <div class="rows__list" data-rows-list></div>
+            <button type="button" class="adm__btn adm__btn--ghost adm__btn--sm" data-rows-add>+ Tambah baris</button>
+            <input type="hidden" name={field.name} value="" />
+          </div>
+        )}
+
+        {field.type !== 'image' && field.type !== 'rows' && field.help && <p class="help">{field.help}</p>}
+      </div>
+    );
+  })}
+
+  <datalist id="manifest-keys">
+    {Object.keys(manifest).map((key) => <option value={key} />)}
+  </datalist>
+
+  <div class="admform__actions">
+    <button class="adm__btn" type="submit">Simpan</button>
+    <a class="adm__btn adm__btn--ghost" href={cancelHref}>Batal</a>
+  </div>
+</form>
+
+<style>
+  .admform { display: flex; flex-direction: column; gap: 18px; }
+  .fld { display: flex; flex-direction: column; gap: 6px; }
+  .fld > label { font-size: 13px; font-weight: 600; color: var(--a-ink); }
+  .req { color: var(--a-err); }
+  .fld input[type='text'],
+  .fld select,
+  .fld textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 14px;
+    color: var(--a-ink);
+    background: #fff;
+    border: 1px solid var(--a-line);
+    border-radius: 8px;
+    padding: 9px 11px;
+  }
+  .fld textarea { resize: vertical; min-height: 80px; line-height: 1.55; }
+  .fld input[type='text']:focus,
+  .fld select:focus,
+  .fld textarea:focus { outline: 2px solid #cdb79f; outline-offset: 1px; border-color: var(--a-accent); }
+  .help { margin: 0; font-size: 12px; color: var(--a-soft); }
+  .sr-only-input { display: none; }
+  .admform__actions { display: flex; gap: 10px; padding-top: 6px; border-top: 1px solid var(--a-line); padding-top: 18px; }
+
+  .imgfld { display: flex; flex-direction: column; gap: 8px; }
+  .imgfld__row { display: flex; gap: 8px; align-items: center; }
+  .imgfld__row input[type='text'] { flex: 1; min-width: 0; }
+  .imgfld__prev { max-width: 220px; max-height: 180px; border-radius: 8px; border: 1px solid var(--a-line); object-fit: cover; background: var(--a-bg); }
+
+  .rows { display: flex; flex-direction: column; gap: 8px; }
+  .rows__list { display: flex; flex-direction: column; gap: 8px; }
+  .rows__item {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 8px;
+    align-items: start;
+    padding: 10px;
+    background: #faf6f1;
+    border: 1px solid var(--a-line);
+    border-radius: 8px;
+  }
+  .rows__item[data-cols='1'] { grid-template-columns: 1fr auto; }
+  .rows__item input,
+  .rows__item textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 13.5px;
+    border: 1px solid var(--a-line);
+    border-radius: 6px;
+    padding: 7px 9px;
+    background: #fff;
+  }
+  .rows__item textarea { min-height: 56px; resize: vertical; }
+  .rows__del { background: transparent; border: 1px solid #e6c4be; color: var(--a-err); border-radius: 6px; padding: 6px 9px; cursor: pointer; font-size: 12.5px; }
+  .rows__del:hover { background: var(--a-err-bg); }
+  @media (max-width: 640px) {
+    .rows__item { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  const forms = document.querySelectorAll<HTMLFormElement>('[data-admform]');
+  forms.forEach((form) => {
+    let manifest: Record<string, string> = {};
+    try {
+      manifest = JSON.parse(form.dataset.manifest || '{}');
+    } catch {
+      manifest = {};
+    }
+    const resolve = (value: string): string => {
+      const v = (value || '').trim();
+      if (!v) return '';
+      if (v.startsWith('/') || v.startsWith('http://') || v.startsWith('https://')) return v;
+      return manifest[v] || '';
+    };
+
+    /* ---------- repeatable rows ---------- */
+    form.querySelectorAll<HTMLElement>('[data-rows]').forEach((wrap) => {
+      const name = wrap.dataset.name || '';
+      const subfields = JSON.parse(wrap.dataset.subfields || '[]') as { name: string; label: string; type?: string }[];
+      let values: Record<string, string>[] = [];
+      try {
+        values = JSON.parse(wrap.dataset.value || '[]');
+      } catch {
+        values = [];
+      }
+      const list = wrap.querySelector<HTMLElement>('[data-rows-list]')!;
+      const hidden = wrap.querySelector<HTMLInputElement>(`input[type="hidden"][name="${name}"]`)!;
+      const sync = () => {
+        hidden.value = JSON.stringify(values);
+      };
+      const render = () => {
+        list.innerHTML = '';
+        values.forEach((row, idx) => {
+          const item = document.createElement('div');
+          item.className = 'rows__item';
+          if (subfields.length === 1) item.dataset.cols = '1';
+          subfields.forEach((sf) => {
+            const el = document.createElement(sf.type === 'textarea' ? 'textarea' : 'input');
+            if (el instanceof HTMLInputElement) el.type = 'text';
+            (el as HTMLInputElement | HTMLTextAreaElement).placeholder = sf.label;
+            (el as HTMLInputElement | HTMLTextAreaElement).value = row[sf.name] ?? '';
+            el.addEventListener('input', () => {
+              values[idx][sf.name] = (el as HTMLInputElement).value;
+              sync();
+            });
+            item.appendChild(el);
+          });
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'rows__del';
+          del.textContent = 'Hapus';
+          del.addEventListener('click', () => {
+            values.splice(idx, 1);
+            sync();
+            render();
+          });
+          item.appendChild(del);
+          list.appendChild(item);
+        });
+        sync();
+      };
+      const addBtn = wrap.querySelector<HTMLButtonElement>('[data-rows-add]')!;
+      addBtn.addEventListener('click', () => {
+        const empty: Record<string, string> = {};
+        subfields.forEach((sf) => (empty[sf.name] = ''));
+        values.push(empty);
+        sync();
+        render();
+      });
+      render();
+    });
+
+    /* ---------- image fields ---------- */
+    form.querySelectorAll<HTMLElement>('[data-image-field]').forEach((wrap) => {
+      const input = wrap.querySelector<HTMLInputElement>('[data-img-input]')!;
+      const preview = wrap.querySelector<HTMLImageElement>('[data-img-preview]')!;
+      const fileInput = wrap.querySelector<HTMLInputElement>('[data-img-file]')!;
+      const status = wrap.querySelector<HTMLElement>('[data-img-status]')!;
+
+      const refresh = () => {
+        const src = resolve(input.value);
+        if (src) {
+          preview.src = src;
+          preview.hidden = false;
+        } else {
+          preview.hidden = true;
+        }
+      };
+      input.addEventListener('input', refresh);
+      refresh();
+
+      fileInput.addEventListener('change', async () => {
+        const file = fileInput.files?.[0];
+        if (!file) return;
+        status.textContent = 'Mengunggah…';
+        try {
+          const prepared = await compressImage(file);
+          const body = new FormData();
+          body.append('file', prepared, prepared.name);
+          const res = await fetch('/api/valadmin/upload', { method: 'POST', body });
+          const json = await res.json();
+          if (!res.ok || !json.ok) throw new Error(json.error || 'Upload gagal');
+          input.value = json.url;
+          refresh();
+          status.textContent = `Terunggah: ${json.url}`;
+        } catch (err) {
+          status.textContent = err instanceof Error ? err.message : 'Upload gagal';
+        } finally {
+          fileInput.value = '';
+        }
+      });
+    });
+  });
+
+  async function compressImage(file: File): Promise<File> {
+    if (!file.type.startsWith('image/') || file.type === 'image/gif' || file.type === 'image/svg+xml') return file;
+    if (file.size <= 350 * 1024) return file;
+    try {
+      const bitmap = await createImageBitmap(file);
+      const maxSide = 1600;
+      const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
+      const w = Math.round(bitmap.width * scale);
+      const h = Math.round(bitmap.height * scale);
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return file;
+      ctx.drawImage(bitmap, 0, 0, w, h);
+      const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/webp', 0.82));
+      if (!blob || blob.size >= file.size) return file;
+      const base = file.name.replace(/\.[^.]+$/, '');
+      return new File([blob], `${base}.webp`, { type: 'image/webp' });
+    } catch {
+      return file;
+    }
+  }
+</script>

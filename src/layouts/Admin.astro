@@ -1,0 +1,164 @@
+---
+import { collections } from '../lib/cms/config';
+import { cmsBackend } from '../lib/cms/env';
+
+interface Props {
+  title: string;
+  active?: string;
+  user?: { email: string; mode: string } | null;
+}
+
+const { title, active = '', user = null } = Astro.props;
+const backend = cmsBackend();
+const backendLabel = backend === 'supabase' ? 'Supabase' : backend === 'local' ? 'Lokal (file)' : 'Belum dikonfigurasi';
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title} · Admin VAL</title>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  </head>
+  <body>
+    <div class="adm">
+      <aside class="adm__side">
+        <a class="adm__brand" href="/valadmin">
+          <img src="/img/brand/mark-black-bold5.png" alt="" width="512" height="572" />
+          <span>VAL <em>Admin</em></span>
+        </a>
+        <nav class="adm__nav" aria-label="Navigasi admin">
+          <a href="/valadmin" class:list={[active === 'dashboard' && 'is-active']}>Dashboard</a>
+          <p class="adm__navlabel">Konten</p>
+          {collections.map((c) => (
+            <a href={`/valadmin/${c.key}`} class:list={[active === c.key && 'is-active']}>{c.label}</a>
+          ))}
+          <p class="adm__navlabel">Berkas</p>
+          <a href="/valadmin/media" class:list={[active === 'media' && 'is-active']}>Media & Gambar</a>
+        </nav>
+        <div class="adm__sidefoot">
+          <a href="/" target="_blank" rel="noopener">Lihat situs ↗</a>
+        </div>
+      </aside>
+
+      <div class="adm__main">
+        <header class="adm__top">
+          <h1>{title}</h1>
+          <div class="adm__topright">
+            <span class="adm__badge" title="Backend CMS">{backendLabel}</span>
+            {user && <span class="adm__user">{user.email}</span>}
+            {user && (
+              <form method="post" action="/api/valadmin/logout">
+                <button class="adm__btn adm__btn--ghost" type="submit">Keluar</button>
+              </form>
+            )}
+          </div>
+        </header>
+        <div class="adm__content">
+          <slot />
+        </div>
+      </div>
+    </div>
+
+    <style is:global>
+      :root {
+        --a-bg: #f5f0ea;
+        --a-card: #ffffff;
+        --a-ink: #2a1d12;
+        --a-soft: #6b5b4d;
+        --a-line: #e4d9cd;
+        --a-accent: #7b5732;
+        --a-accent-ink: #f6ede0;
+        --a-ok: #2f6b3a;
+        --a-ok-bg: #e7f3e8;
+        --a-err: #8c2f24;
+        --a-err-bg: #fbeae7;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        background: var(--a-bg);
+        color: var(--a-ink);
+        font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        font-size: 15px;
+        line-height: 1.5;
+      }
+      a { color: var(--a-accent); }
+      .adm { display: grid; grid-template-columns: 232px 1fr; min-height: 100vh; }
+      .adm__side {
+        background: #2a1d12;
+        color: #f1e7da;
+        padding: 20px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+      }
+      .adm__brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-family: Georgia, 'Times New Roman', serif; font-size: 19px; letter-spacing: 0.06em; padding: 4px 8px; }
+      .adm__brand img { width: 24px; height: auto; filter: invert(1) brightness(1.6); }
+      .adm__brand em { font-style: normal; font-family: system-ui, sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; margin-left: 2px; }
+      .adm__nav { display: flex; flex-direction: column; gap: 2px; }
+      .adm__nav a { color: #e7dccf; text-decoration: none; padding: 8px 10px; border-radius: 8px; font-size: 14px; }
+      .adm__nav a:hover { background: rgba(255, 255, 255, 0.07); }
+      .adm__nav a.is-active { background: rgba(255, 255, 255, 0.13); color: #fff; font-weight: 500; }
+      .adm__navlabel { margin: 14px 10px 4px; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.55; }
+      .adm__sidefoot { margin-top: auto; padding: 8px 10px; font-size: 13px; }
+      .adm__sidefoot a { color: #d8c7b3; }
+      .adm__main { min-width: 0; display: flex; flex-direction: column; }
+      .adm__top {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        padding: 16px 28px; background: var(--a-card); border-bottom: 1px solid var(--a-line);
+        position: sticky; top: 0; z-index: 5;
+      }
+      .adm__top h1 { margin: 0; font-size: 19px; font-weight: 600; }
+      .adm__topright { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--a-soft); flex-wrap: wrap; }
+      .adm__badge { background: #f0e7dc; color: var(--a-accent); padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; }
+      .adm__user { font-size: 12.5px; }
+      .adm__content { padding: 26px 28px 48px; max-width: 1120px; width: 100%; }
+      .adm__btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        background: var(--a-accent); color: var(--a-accent-ink); border: 1px solid var(--a-accent);
+        padding: 8px 16px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; text-decoration: none;
+        font-family: inherit; line-height: 1.3;
+      }
+      .adm__btn:hover { background: #68482a; }
+      .adm__btn--ghost { background: transparent; color: var(--a-soft); border-color: var(--a-line); }
+      .adm__btn--ghost:hover { background: var(--a-bg); color: var(--a-ink); }
+      .adm__btn--danger { background: transparent; color: var(--a-err); border-color: #e6c4be; }
+      .adm__btn--danger:hover { background: var(--a-err-bg); }
+      .adm__btn--sm { padding: 5px 10px; font-size: 12.5px; border-radius: 6px; }
+      .card { background: var(--a-card); border: 1px solid var(--a-line); border-radius: 12px; padding: 20px 22px; }
+      .card + .card { margin-top: 18px; }
+      .card h2 { margin: 0 0 4px; font-size: 16px; }
+      .card p.desc { margin: 0 0 16px; color: var(--a-soft); font-size: 13.5px; max-width: 68ch; }
+      .notice { padding: 10px 14px; border-radius: 8px; font-size: 13.5px; margin-bottom: 16px; }
+      .notice--ok { background: var(--a-ok-bg); color: var(--a-ok); }
+      .notice--err { background: var(--a-err-bg); color: var(--a-err); }
+      .notice--info { background: #f1eadf; color: var(--a-soft); }
+      .adm__row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .adm__muted { color: var(--a-soft); font-size: 13px; }
+      .adm__tablewrap { overflow-x: auto; }
+      table.adm__table { width: 100%; border-collapse: collapse; font-size: 14px; }
+      .adm__table th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--a-soft); font-weight: 500; padding: 8px 10px; border-bottom: 1px solid var(--a-line); }
+      .adm__table td { padding: 10px; border-bottom: 1px solid #f0e8df; vertical-align: top; }
+      .adm__table tr:last-child td { border-bottom: 0; }
+      .adm__table td.actions { white-space: nowrap; text-align: right; }
+      .adm__table td.actions form { display: inline; }
+      @media (max-width: 860px) {
+        .adm { grid-template-columns: 1fr; }
+        .adm__side { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; padding: 10px 12px; gap: 8px; }
+        .adm__nav { flex-direction: row; flex-wrap: wrap; align-items: center; }
+        .adm__navlabel { display: none; }
+        .adm__sidefoot { margin: 0 0 0 auto; }
+        .adm__content { padding: 18px 16px 40px; }
+        .adm__top { padding: 14px 16px; }
+      }
+    </style>
+  </body>
+</html>

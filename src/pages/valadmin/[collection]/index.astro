@@ -1,0 +1,101 @@
+---
+export const prerender = false;
+import Admin from '../../../layouts/Admin.astro';
+import FormFields from '../../../components/valadmin/FormFields.astro';
+import { collectionByKey } from '../../../lib/cms/config';
+import { getStore } from '../../../lib/cms/store';
+
+const { collection = '' } = Astro.params;
+const def = collectionByKey(collection);
+if (!def) return Astro.redirect('/valadmin');
+
+const user = Astro.locals.user;
+const params = Astro.url.searchParams;
+const saved = params.get('saved');
+const deleted = params.get('deleted');
+const error = params.get('error');
+
+const store = getStore(Astro);
+let items: { id: string; sort: number; data: Record<string, any> }[] = [];
+let loadError = '';
+try {
+  items = await store.list(collection);
+} catch (err) {
+  loadError = err instanceof Error ? err.message : 'Gagal memuat data';
+}
+
+const singletonItem = def.singleton ? items[0] ?? { id: 'main', sort: 0, data: {} } : null;
+
+const summarize = (value: unknown): string => {
+  if (value === null || value === undefined) return '—';
+  if (Array.isArray(value)) return value.length ? `${value.length} baris` : '—';
+  if (typeof value === 'object') return '—';
+  const text = String(value);
+  return text.length > 72 ? `${text.slice(0, 72)}…` : text || '—';
+};
+---
+
+<Admin title={def.label} active={def.key} user={user}>
+  {saved && <div class="notice notice--ok">Perubahan tersimpan{saved !== '1' ? `: ${saved}` : ''}.</div>}
+  {deleted && <div class="notice notice--ok">Item dihapus.</div>}
+  {error && <div class="notice notice--err">{error}</div>}
+  {loadError && <div class="notice notice--err">Gagal memuat: {loadError}</div>}
+
+  {def.singleton && singletonItem && (
+    <div class="card">
+      <h2>{def.label}</h2>
+      <p class="desc">{def.description}</p>
+      <FormFields def={def} data={singletonItem.data} originalId="main" cancelHref="/valadmin" />
+    </div>
+  )}
+
+  {!def.singleton && (
+    <div class="card">
+      <div class="adm__row" style="justify-content: space-between; margin-bottom: 8px;">
+        <div>
+          <h2 style="margin:0">{def.label}</h2>
+          <p class="desc" style="margin: 2px 0 0">{def.description}</p>
+        </div>
+        <a class="adm__btn" href={`/valadmin/${def.key}/new`}>+ Tambah {def.singular.toLowerCase()}</a>
+      </div>
+
+      {items.length === 0 ? (
+        <p class="adm__muted">Belum ada data. Klik “+ Tambah {def.singular.toLowerCase()}”.</p>
+      ) : (
+        <div class="adm__tablewrap">
+          <table class="adm__table">
+            <thead>
+              <tr>
+                {def.listFields.map((f) => <th>{def.fields.find((x) => x.name === f)?.label ?? f}</th>)}
+                <th style="text-align:right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              {items.map((item) => (
+                <tr>
+                  {def.listFields.map((f) => <td>{summarize(item.data[f])}</td>)}
+                  <td class="actions">
+                    <a class="adm__btn adm__btn--ghost adm__btn--sm" href={`/valadmin/${def.key}/${encodeURIComponent(item.id)}`}>Edit</a>
+                    <form method="post" action="/api/valadmin/delete" data-confirm={`Hapus "${item.id}"? Tindakan ini tidak bisa dibatalkan.`}>
+                      <input type="hidden" name="collection" value={def.key} />
+                      <input type="hidden" name="id" value={item.id} />
+                      <button class="adm__btn adm__btn--danger adm__btn--sm" type="submit">Hapus</button>
+                    </form>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  )}
+</Admin>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-confirm]').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+      if (!window.confirm(form.dataset.confirm || 'Yakin?')) event.preventDefault();
+    });
+  });
+</script>

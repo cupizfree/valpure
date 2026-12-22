@@ -1,8 +1,12 @@
 // Crawls built HTML in dist/ and fails on any internal href/src that has no file.
 import { readdir, readFile, stat } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { join, extname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const DIST = new URL('../dist/', import.meta.url).pathname.replace(/^\//, '');
+// Adapter Node/Vercel menaruh HTML statis di dist/client; build lama di dist/ langsung.
+const OUT = fileURLToPath(new URL('../dist/', import.meta.url));
+const DIST = existsSync(join(OUT, 'client')) ? join(OUT, 'client') : OUT;
 
 async function walk(dir) {
   const out = [];

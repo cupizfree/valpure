@@ -1,10 +1,9 @@
 // Image manifest - the only place image paths live.
 // Swap a file in public/img/ and update `src` here; no layout file changes.
-// Contains licensed placeholder photography AND AI-generated illustrations.
-// AI images are labelled in the manifest and in visible captions. They are not
-// brand photography, real staff, real patients, or before/after evidence.
+// Contains licensed placeholder photography AND generated illustrations.
+// These are not brand photography, real staff, real patients, or before/after evidence.
 // Licensed-photo provenance lives in docs/placeholder-assets.md.
-// AI-image provenance and prompts live in docs/AI-IMAGES.md.
+// Generated-image provenance and prompts live in docs/AI-IMAGES.md.
 
 export type Photo = {
   src: string;
@@ -88,116 +87,117 @@ export const photos: Record<string, Photo> = {
     credit: 'Foto placeholder: Elizabeth Xiong / Wikimedia Commons, CC BY 4.0',
     placeholder: true,
   },
-  clinicKroya: {
-    src: '/img/clinic-kroya.jpg',
-    alt: 'Placeholder: lounge klinik dengan sofa rotan dan meja kayu.',
-    credit: 'Foto placeholder: Basile Morin / Wikimedia Commons, CC BY-SA 4.0',
-    placeholder: true,
-  },
-
   // CUP-11 parity assets - sudah dipotong ke rasio slot mockup 881 px
   // (lihat docs/mockups/parity-map.md §12). Jangan di-crop ulang di CSS.
   heroPortrait: {
     src: '/img/ai/hero-korean.jpg',
-    alt: 'Ilustrasi AI: perempuan Korea dengan kemeja putih, tangan di dagu, latar krem.',
-    credit: 'Ilustrasi AI dibuat dengan Manus, bukan foto brand',
+    alt: 'Perempuan Korea dengan kemeja putih, tangan di dagu, latar krem.',
+    credit: '',
     placeholder: true,
   },
   aiAboutClinic: {
     src: '/img/ai/about-clinic.jpg',
-    alt: 'Ilustrasi AI: interior klinik kecantikan dengan meja kayu, batu terang, dan anggrek.',
-    credit: 'Ilustrasi AI dibuat dengan Manus, bukan foto brand',
+    alt: 'Interior klinik kecantikan dengan meja kayu, batu terang, dan anggrek.',
+    credit: '',
     placeholder: true,
   },
   aiTreatmentFacial: {
     src: '/img/ai/treatment-facial.jpg',
-    alt: 'Ilustrasi AI: klien berbaring dengan masker wajah di ruang perawatan.',
-    credit: 'Ilustrasi AI dibuat dengan Manus, bukan foto brand',
+    alt: 'Klien berbaring dengan masker wajah di ruang perawatan.',
+    credit: '',
     placeholder: true,
   },
   aiTreatmentSlimming: {
     src: '/img/ai/treatment-slimming.jpg',
-    alt: 'Ilustrasi AI: ruang body contouring dengan bed dan alat perawatan.',
-    credit: 'Ilustrasi AI dibuat dengan Manus, bukan foto brand',
+    alt: 'Ruang body contouring dengan bed dan alat perawatan.',
+    credit: '',
+    placeholder: true,
+  },
+  aiTreatmentContouring: {
+    src: '/img/ai/treatment-contouring.jpg',
+    alt: 'Perawatan contouring wajah dengan caliper di kursi treatment, klien berpakaian tertutup.',
+    credit: '',
     placeholder: true,
   },
   aiSkincareProducts: {
     src: '/img/ai/skincare-products.jpg',
-    alt: 'Ilustrasi AI: botol dan jar skincare tanpa merek di atas batu travertine.',
-    credit: 'Ilustrasi AI dibuat dengan Manus, bukan foto brand',
+    alt: 'Botol dan jar skincare tanpa merek di atas batu travertine.',
+    credit: '',
     placeholder: true,
   },
   aiArticleSkincare: {
     src: '/img/ai/article-skincare.jpg',
-    alt: 'Ilustrasi AI: flat lay produk skincare dan handuk di atas batu beige.',
-    credit: 'Ilustrasi AI dibuat dengan Manus, bukan foto brand',
+    alt: 'Flat lay produk skincare dan handuk di atas batu beige.',
+    credit: '',
     placeholder: true,
   },
   aiConsultation: {
     src: '/img/ai/consultation.jpg',
-    alt: 'Ilustrasi AI: dua perempuan dalam sesi konsultasi di klinik.',
-    credit: 'Ilustrasi AI dibuat dengan Manus, bukan foto brand',
+    alt: 'Dua perempuan dalam sesi konsultasi di klinik.',
+    credit: '',
     placeholder: true,
   },
 
+  // Gambar hasil generatif (GPT Image 2.5 via Manus, Des 2026). Bukan fotografi brand,
+  // bukan pasien asli. Prompt & task id di manus/home-jobs.json + assets/gen/home/manifest.json.
   aboutLobby: {
-    src: '/img/parity/about-clinic-lobby.jpg',
-    alt: 'Placeholder: lobi hotel terang dengan meja resepsionis kayu dan tanaman hijau.',
-    credit: 'Foto placeholder: Basile Morin / Wikimedia Commons, CC BY-SA 4.0',
+    src: '/img/ai/about-clinic.jpg',
+    alt: 'Interior resepsionis klinik kecantikan dengan meja kayu oak, dinding travertine, dan anggrek putih.',
+    credit: '',
     placeholder: true,
   },
   skincareStill: {
-    src: '/img/parity/skincare-still-life.jpg',
-    alt: 'Placeholder: empat botol skincare di atas alas batu dengan dedaunan.',
-    credit: 'Foto placeholder: Polina Kovaleva / Pexels',
+    src: '/img/ai/skincare-band.jpg',
+    alt: 'Deretan botol dan jar skincare tanpa merek di atas batu travertine, cahaya pagi lembut.',
+    credit: '',
     placeholder: true,
   },
   treatmentFacial2: {
-    src: '/img/parity/treatment-facial.jpg',
-    alt: 'Placeholder: perawatan facial pada wajah berbaring.',
-    credit: 'Foto placeholder: Gustavo Fring / Pexels',
+    src: '/img/katalog/hydra-facial.jpg',
+    alt: 'Perawatan hydra facial pada klien berbaring di bed treatment.',
+    credit: '',
     placeholder: true,
   },
   treatmentSlimming2: {
-    src: '/img/parity/treatment-slimming.jpg',
-    alt: 'Placeholder: pijat punggung untuk body slimming.',
-    credit: 'Foto placeholder: KoolShooters / Pexels',
+    src: '/img/katalog/em-sculpt.jpg',
+    alt: 'Sesi body sculpting dengan elektroda ditempel pada area punggung pasien.',
+    credit: '',
     placeholder: true,
   },
   treatmentLaser2: {
-    src: '/img/parity/treatment-laser.jpg',
-    alt: 'Placeholder: alat laser diarahkan ke kulit.',
-    credit: 'Foto placeholder: Kerim Eveyik / Pexels',
+    src: '/img/katalog/pico-laser.jpg',
+    alt: 'Perawatan laser pikodetik pada wajah dengan pelindung mata.',
+    credit: '',
     placeholder: true,
   },
   treatmentEyelash2: {
-    src: '/img/parity/treatment-eyelash.jpg',
-    alt: 'Placeholder: close-up mata dengan pinset bulu mata.',
-    credit: 'Foto placeholder: N. Voitkevich / Pexels',
+    src: '/img/ai/treatment-eyelash.jpg',
+    alt: 'Pemasangan ekstensi bulu mata dengan pinset dan lampu pembesar.',
+    credit: '',
     placeholder: true,
   },
   treatmentPmu2: {
-    src: '/img/parity/treatment-pmu.jpg',
-    alt: 'Placeholder: close-up bibir dengan alat permanent make up.',
-    credit: 'Foto placeholder: Shiny Diamond / Pexels',
+    src: '/img/katalog/botox.jpg',
+    alt: 'Injeksi kosmetik halus di area dahi oleh dokter estetika.',
+    credit: '',
     placeholder: true,
   },
   clinicPurwokerto2: {
-    src: '/img/parity/clinic-purwokerto.jpg',
-    alt: 'Placeholder: interior klinik, koridor dan cermin.',
-    credit: 'Foto placeholder: Elizabeth Xiong / Wikimedia Commons, CC BY 4.0',
+    src: '/img/ai/clinic-purwokerto.jpg',
+    alt: 'Area resepsionis klinik dengan meja oak, dinding travertine, dan kursi lounge.',
+    credit: '',
     placeholder: true,
   },
   clinicBanyumas2: {
-    src: '/img/parity/clinic-banyumas.jpg',
-    alt: 'Placeholder: interior klinik, dinding kayu dan bangku.',
-    credit: 'Foto placeholder: Elizabeth Xiong / Wikimedia Commons, CC BY 4.0',
+    src: '/img/ai/clinic-banyumas.jpg',
+    alt: 'Ruang tunggu klinik dengan bangku melengkung, meja samping, dan jendela cahaya lembut.',
+    credit: '',
     placeholder: true,
   },
   clinicKarawang2: {
-    src: '/img/parity/clinic-karawang.jpg',
-    alt: 'Placeholder: interior klinik, batu hias dan tanaman.',
-    credit: 'Foto placeholder: Elizabeth Xiong / Wikimedia Commons, CC BY 4.0',
+    src: '/img/ai/clinic-karawang.jpg',
+    alt: 'Ruang treatment dengan bed putih, trolley stainless, dan cermin bulat.',
+    credit: '',
     placeholder: true,
   },
   clinicSolo2: {
@@ -242,6 +242,25 @@ export const photos: Record<string, Photo> = {
     credit: 'Foto placeholder: Ron Lach / Pexels',
     placeholder: true,
   },
+  // Foto dokter - sumber: docs/mockups/Dokter.png (diberikan brand, Des 2026).
+  // WebP dengan alpha dipertahankan supaya latar transparan menyatu dengan warna halaman.
+  doctorPortrait: {
+    src: '/img/team/dokter.webp',
+    alt: 'Dr. Vincensia Valentine, founder & dokter penanggung jawab VAL Beauty & Slimming.',
+    credit: 'Foto: dokumentasi VAL Beauty & Slimming',
+    placeholder: false,
+  },
 };
 
 export const photo = (key: keyof typeof photos): Photo => photos[key];
+
+// Admin CMS boleh menyimpan key manifest (mis. "clinicKarawang") atau URL langsung
+// (mis. "/uploads/foto.jpg" atau URL Supabase Storage). Helper ini menyatukan keduanya.
+export const resolvePhoto = (keyOrUrl: string | undefined, fallbackKey: string, alt = ''): Photo => {
+  const value = (keyOrUrl || '').trim();
+  if (value && (value.startsWith('/') || value.startsWith('http://') || value.startsWith('https://'))) {
+    return { src: value, alt, credit: '', placeholder: false };
+  }
+  const fromManifest = value ? photos[value] : undefined;
+  return fromManifest ?? photos[fallbackKey] ?? { src: value || '/img/hero.jpg', alt, credit: '', placeholder: false };
+};

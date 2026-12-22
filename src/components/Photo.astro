@@ -1,10 +1,12 @@
 ---
 // One <img> for every photo slot. Layout never references a path directly,
 // so swapping a placeholder for brand photography is a one-file change (images.ts).
-import { photo, type Photo } from '../data/images';
+// `name` boleh berupa key manifest atau URL langsung (dari CMS).
+import { resolvePhoto, type Photo } from '../data/images';
 
 interface Props {
   name: string;
+  alt?: string;
   class?: string;
   sizes?: string;
   loading?: 'lazy' | 'eager';
@@ -15,6 +17,7 @@ interface Props {
 
 const {
   name,
+  alt,
   class: className = '',
   sizes = '(max-width: 900px) 100vw, 50vw',
   loading = 'lazy',
@@ -23,13 +26,14 @@ const {
   showCredit = false,
 } = Astro.props;
 
-const p: Photo = photo(name);
+const p: Photo = resolvePhoto(name, 'hero', alt ?? '');
+const altText = alt ?? p.alt;
 ---
 
 <figure class={`ph ${className}`}>
   <img
     src={p.src}
-    alt={p.alt}
+    alt={altText}
     width={width}
     height={height}
     sizes={sizes}
@@ -38,7 +42,7 @@ const p: Photo = photo(name);
     decoding="async"
     data-placeholder={p.placeholder ? 'true' : undefined}
   />
-  {showCredit && <figcaption class="ph__credit">{p.credit}</figcaption>}
+  {showCredit && p.credit && <figcaption class="ph__credit">{p.credit}</figcaption>}
 </figure>
 
 <style>

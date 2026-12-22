@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "defaults": {
+    "style": "quiet-luxury",
+    "timeoutMin": 20,
+    "attempts": 3,
+    "model": ""
+  },
+  "models": {
+    "_catatan": "Manus memilih model gambar dari teks prompt, bukan parameter API. Isi `model` untuk memaksa model tertentu; kosongkan agar agen memilih sendiri.",
+    "gpt-image-2.5": "GPT Image 2.5",
+    "seedream-5.5": "Seedream 5.5"
+  },
+  "styles": {
+    "quiet-luxury": "Ultra-premium editorial lifestyle photograph for a luxury beauty clinic. Warm cream, beige and travertine palette with soft morning daylight and gentle shadows. Quiet-luxury art direction, medium-format camera look, shallow depth of field, fine natural grain. Composed, calm, expensive. No text, no logos, no watermarks, no neon, no high-contrast studio black.",
+    "noir-chrome": "Ultra-premium high-fashion editorial photograph. Obsidian-black studio with deep charcoal gradient. Cold clinical key light plus a soft silver rim light. Chrome, polished steel and black glass surfaces. Palette strictly graphite, porcelain white, silver chrome; skin tones cool and neutral. Sharp architectural geometry, hard shadows, subtle film grain, medium-format camera look. No text, no logos, no watermarks, no plants, no leaves, no beige, no cream, no warm sunlight, no organic blob shapes.",
+    "maison-val": "Ultra-luxury editorial architectural photography for an Awwwards flagship medical beauty house. Warm obsidian-velvet shadows, honed warm travertine stone, brushed champagne-bronze and satin silver accents, directional soft gallery key light with crisp architectural rim lighting, medium-format Leica aesthetic, subtle fine film grain. Strictly NO text, NO typography, NO logos, NO watermarks, NO clinical stock clutter, NO green leaves, NO neon."
+  },
+  "jobs": [
+    {
+      "name": "hero-korean",
+      "ratio": "vertical 4:5, about 1664x2080 px",
+      "style": "quiet-luxury",
+      "install": "public/img/ai/hero-korean.jpg",
+      "prompt": "Editorial beauty portrait of an adult East Asian woman in her late twenties wearing a crisp white shirt, chin resting lightly on one hand, serene confident gaze just past the camera, natural luminous skin, minimal makeup. Subject on the right two thirds of the frame; the left third is calm warm negative space reserved for typography."
+    },
+    {
+      "name": "about-clinic",
+      "ratio": "horizontal 4:3, about 1600x1200 px",
+      "style": "quiet-luxury",
+      "install": "public/img/ai/about-clinic.jpg",
+      "prompt": "Interior of a serene luxury beauty clinic reception: light oak table, honed travertine wall, one white orchid, soft linen curtains diffusing morning light, calm empty room. No people, no signage."
+    },
+    {
+      "name": "treatment-facial",
+      "ratio": "horizontal 3:2, about 1600x1067 px",
+      "style": "quiet-luxury",
+      "model": "gpt-image-2.5",
+      "install": "public/img/ai/treatment-facial.jpg",
+      "prompt": "Professional clinical photograph of a skincare facial treatment in a bright modern Indonesian beauty clinic. A relaxed adult woman lies on a white-padded treatment bed, eyes closed, with a clear hydrating gel mask partially applied to her face. A practitioner in a clean white uniform and nitrile gloves stands beside her, gently applying the mask with a small spatula. Crisp white treatment bed linen, soft neutral beige and cream clinic interior, subtle green plant blurred in the background. Bright natural daylight from a large side window, clean and hygienic, calm and professional atmosphere. Shot on 50mm lens, f/2.8, shallow depth of field, realistic skin texture, natural colors, editorial healthcare photography. No text, no logos, no watermarks, no before-after claims."
+    },
+    {
+      "name": "treatment-slimming",
+      "ratio": "horizontal 3:2, about 1600x1067 px",
+      "style": "quiet-luxury",
+      "model": "gpt-image-2.5",
+      "install": "public/img/ai/treatment-slimming.jpg",
+      "prompt": "Professional clinical photograph of a body slimming treatment session in a modern Indonesian beauty clinic. A relaxed adult woman lies on her back on a white-padded treatment bed, fully covered from chest to feet by a clean white linen treatment drape and a folded beige cotton blanket; she wears a long-sleeved white treatment suit underneath, and no bare torso, bare legs or undergarment is visible anywhere in the frame. A female practitioner in a clean white uniform and nitrile gloves stands at her side, resting a silver handheld body-sculpting applicator on the outside of the client's thigh over the drape's edge, with only a small treatment window of draped skin showing. Bright natural daylight from a large side window, clean white and warm beige clinic interior, hygienic and calm professional atmosphere. Shot on 50mm lens, f/2.8, realistic fabric texture, natural colors, editorial healthcare photography. Modest, fully clothed, lounge-hospitality tone. No text, no logos, no watermarks, no before-after claims, no visible brand names on equipment, no bare skin except the face and hands."
+    },
+    {
+      "name": "treatment-contouring",
+      "ratio": "horizontal 3:2, about 1600x1067 px",
+      "style": "quiet-luxury",
+      "model": "gpt-image-2.5",
+      "install": "public/img/ai/treatment-contouring.jpg",
+      "prompt": "Professional clinical photograph of a facial contouring treatment in a modern Indonesian beauty clinic, framed as an upper-body portrait rather than a full-body image. A relaxed adult woman sits slightly reclined in a cream upholstered treatment chair, dressed in a high-neck long-sleeved ivory linen top with a soft towel across her shoulders, hair tied back in a low bun, eyes closed. A female practitioner in a clean white uniform and nitrile gloves stands beside the chair and applies a fine measuring caliper and a slim silver contouring handpiece along the client's jawline and cheekbone, the skin clean and unbranded. A small stainless trolley with folded white towels sits at the edge of frame. Bright natural daylight from a large side window, warm travertine wall in the soft-focus background, calm premium clinic atmosphere. Shot on 85mm lens, f/2.8, shallow depth of field, realistic skin texture, editorial healthcare photography. Fully clothed, modest framing from the waist up. No text, no logos, no watermarks, no before-after claims, no visible brand names on equipment."
+    },
+    {
+      "name": "skincare-products",
+      "ratio": "horizontal 3:2, about 1600x1067 px",
+      "style": "quiet-luxury",
+      "model": "gpt-image-2.5",
+      "install": "public/img/ai/skincare-products.jpg",
+      "prompt": "Clean commercial still life photograph of an unbranded skincare serum line: three amber and frosted glass dropper bottles and one matte cream jar with brushed silver caps, arranged in a simple triangle on a light travertine stone shelf. Soft directional daylight from the left casting gentle long shadows, off-white wall background, a folded natural linen cloth at the lower right corner. Minimal, hygienic, premium pharmacy aesthetic. Realistic glass reflections, subtle surface texture, sharp product focus. Absolutely no text, no labels, no logos, no watermark."
+    },
+    {
+      "name": "article-skincare",
+      "ratio": "horizontal 4:3, about 1600x1200 px",
+      "style": "quiet-luxury",
+      "model": "gpt-image-2.5",
+      "install": "public/img/ai/article-skincare.jpg",
+      "prompt": "Overhead flat lay photograph on a warm beige stone surface: three unbranded skincare bottles (frosted glass serum, amber dropper, white cream jar), a neatly folded white cotton towel, a small ceramic dish, and three fresh eucalyptus sprigs arranged with generous negative space. Soft diffused daylight, gentle shadows, calm editorial beauty magazine styling. Realistic textures, natural color. No hands, no text, no labels, no logos, no watermark."
+    },
+    {
+      "name": "consultation",
+      "ratio": "horizontal 3:2, about 1600x1067 px",
+      "style": "quiet-luxury",
+      "model": "gpt-image-2.5",
+      "install": "public/img/ai/consultation.jpg",
+      "prompt": "Professional photograph of a calm skincare consultation in a bright modern Indonesian beauty clinic. A female practitioner in a white uniform sits behind a light oak desk, explaining something while pointing at a printed treatment plan; a female client in her thirties sits across from her, listening attentively. A small mirror, a bottle of hand sanitizer and a tablet on the desk. Both faces visible in three-quarter view, natural warm expressions. Bright natural daylight from a large window on the left, cream and beige interior, quiet luxury clinic atmosphere. Shot on 35mm lens, f/2.8, realistic skin texture, editorial healthcare photography. No text, no logos, no watermarks."
+    },
+    {
+      "name": "about-clinic",
+      "ratio": "horizontal 4:3, about 1600x1200 px",
+      "style": "quiet-luxury",
+      "model": "gpt-image-2.5",
+      "install": "public/img/ai/about-clinic.jpg",
+      "prompt": "Interior photograph of a serene modern Indonesian beauty clinic reception. Light oak reception desk, warm travertine feature wall, a white orchid in a ceramic pot, soft linen curtains diffusing morning daylight, one curved upholstered bench in warm beige, polished light stone floor with subtle reflections. Empty of people, no signage, no text. Wide angle 24mm lens, f/4, clean architectural composition, calm and expensive atmosphere, realistic materials and lighting."
+    },
+    {
+      "name": "v3-hero",
+      "ratio": "vertical 4:5, about 1600x2000 px",
+      "style": "maison-val",
+      "prompt": "Haute-fashion editorial beauty portrait of an Indonesian woman in her late twenties with luminous glass-porcelain skin, sleek architectural pulled-back hair, subtle warm champagne-pearl eye sheen, structured matte-black sculptural neckline, calm composed expression. Subject framed in the right 60% of frame; left 40% is clean deep warm obsidian negative space for editorial typography."
+    },
+    {
+      "name": "v3-sanctuary",
+      "ratio": "horizontal 16:9, about 2048x1152 px",
+      "style": "maison-val",
+      "prompt": "Interior of a serene haute-luxury aesthetic clinic sanctuary: fluted dark basalt stone and honed warm travertine walls, monolithic brushed champagne-bronze reception desk, soft concealed warm architectural cove lighting, one sculptural stone bench, mirror-calm honed dark floor, empty of people."
+    },
+    {
+      "name": "v3-skincare",
+      "ratio": "horizontal 3:2, about 2048x1365 px",
+      "style": "maison-val",
+      "prompt": "Architectural luxury skincare still life: unlabeled smoked black-glass dropper bottle, minimal heavy glass cream jar, and tall frosted tonic vessel with brushed champagne-gold metallic caps arranged in a crisp sculptural cluster on a honed warm travertine marble plinth against deep obsidian background, warm directional light beam and reflection. Zero text or labels."
+    },
+    {
+      "name": "v3-consultation",
+      "ratio": "horizontal 4:3, about 1600x1200 px",
+      "style": "maison-val",
+      "prompt": "Calm luxury aesthetic consultation table detail: honed warm travertine stone surface, precision satin-steel facial measurement caliper, minimalist matte-black linen folio, crystal glass vessel, soft gallery daylight casting sharp architectural shadows."
+    },
+    {
+      "name": "noir-hero",
+      "ratio": "vertical 4:5, about 1664x2080 px",
+      "style": "noir-chrome",
+      "prompt": "Editorial beauty portrait of an Indonesian woman in her late twenties, sleek sculpted wet-look hair pulled back, luminous porcelain skin, metallic silver-chrome eyeshadow accent on the lids, structured matte-black couture top with sharp shoulders, chin slightly lifted, calm confident gaze just past the camera. Subject occupies the right two thirds of the frame; the left third is empty dark negative space reserved for typography."
+    },
+    {
+      "name": "noir-interior",
+      "ratio": "horizontal 3:2, about 2048x1365 px",
+      "style": "noir-chrome",
+      "prompt": "Interior of an ultra-luxury beauty clinic reception at night: black fluted stone wall, monolithic polished-chrome reception desk, dark polished concrete floor with mirror reflections, recessed cold-white linear light strips in the ceiling, one sculptural steel chair. Empty of people."
+    },
+    {
+      "name": "noir-skincare",
+      "ratio": "horizontal 3:2, about 2048x1365 px",
+      "style": "noir-chrome",
+      "prompt": "Still life of minimalist unlabeled skincare bottles and jars in black glass with polished chrome caps, arranged in a tight architectural cluster on a black stone slab, one cold light beam from the left, mirror reflection below. No labels, no text."
+    }
+  ]
+}

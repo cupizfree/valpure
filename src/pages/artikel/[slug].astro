@@ -13,7 +13,11 @@ const mediaBySlug: Record<string, string> = {
   'lima-cabang': 'aiAboutClinic',
   'cek-produk-sebelum-beli': 'aiSkincareProducts',
 };
-const media = mediaBySlug[article.slug] ?? 'aiTreatmentFacial';
+const media = article.photo || mediaBySlug[article.slug] || 'aiTreatmentFacial';
+// Artikel promo memakai poster asli (portrait 4:5), bukan ilustrasi AI.
+const isPromo = article.slug.startsWith('promo-');
+const mediaRatio = isPromo ? '4 / 5' : '16 / 9';
+const mediaCaption = isPromo ? 'Poster promo resmi VAL Beauty & Slimming.' : undefined;
 ---
 
 <Base title={article.title} description={article.dek} ogType="article">
@@ -25,9 +29,9 @@ const media = mediaBySlug[article.slug] ?? 'aiTreatmentFacial';
 
       <PageMedia
         name={media}
-        ratio="16 / 9"
+        ratio={mediaRatio}
         class="page-media"
-        caption="Ilustrasi AI, bukan dokumentasi cabang atau produk."
+        caption={mediaCaption}
       />
 
       <div class="body">

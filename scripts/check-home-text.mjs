@@ -73,7 +73,6 @@ const EXPECTED = {
     'Purwokerto', 'Jl. Di Panjaitan No. 167,', 'Purwokerto, Jawa Tengah',
     'Banyumas', 'Banyumas, Jawa Tengah',
     'Karawang', 'Karawang, Jawa Barat',
-    'Kroya', 'Kroya, Jawa Tengah',
   ],
   testimonials: [
     'REAL STORIES, REAL BEAUTY',

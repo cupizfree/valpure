@@ -1,0 +1,22 @@
+---
+export const prerender = false;
+import Admin from '../../../layouts/Admin.astro';
+import FormFields from '../../../components/valadmin/FormFields.astro';
+import { collectionByKey } from '../../../lib/cms/config';
+
+const { collection = '' } = Astro.params;
+const def = collectionByKey(collection);
+if (!def || def.singleton) return Astro.redirect(`/valadmin/${def && def.singleton ? collection : ''}`);
+
+const user = Astro.locals.user;
+const error = Astro.url.searchParams.get('error');
+---
+
+<Admin title={`Tambah ${def.singular}`} active={def.key} user={user}>
+  {error && <div class="notice notice--err">{error}</div>}
+  <div class="card">
+    <h2>{def.label}</h2>
+    <p class="desc">{def.description}</p>
+    <FormFields def={def} data={{}} originalId="" cancelHref={`/valadmin/${def.key}`} />
+  </div>
+</Admin>

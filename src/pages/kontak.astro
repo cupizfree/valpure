@@ -6,15 +6,15 @@ import { branches, site, waLink } from '../data/site';
 
 <Base
   title="Cabang & Kontak"
-  description="Empat cabang VAL Beauty & Slimming: Purwokerto, Banyumas, Kroya, dan Karawang. Alamat lengkap, nomor WhatsApp per cabang, buka setiap hari 09.00-19.00 WIB."
+  description="Tiga cabang VAL Beauty & Slimming: Purwokerto, Banyumas, dan Karawang. Alamat lengkap, nomor WhatsApp per cabang, buka setiap hari 09.00-19.00 WIB."
 >
 
 <section class="page-head">
   <div class="wrap">
     <p class="eyebrow">Cabang &amp; Kontak</p>
-    <h1>Empat kota, satu standar.</h1>
+    <h1>Tiga kota, satu standar.</h1>
     <p class="lede">
-      Purwokerto sebagai klinik pusat, dengan cabang di Banyumas, Kroya, dan Karawang.
+      Purwokerto sebagai klinik pusat, dengan cabang di Banyumas dan Karawang.
       Setiap cabang punya nomor WhatsApp sendiri - pesan masuk ke orang yang ada di lokasi itu.
     </p>
     <p class="hours"><strong>Jam operasional:</strong> {site.hours}</p>
@@ -27,7 +27,6 @@ import { branches, site, waLink } from '../data/site';
       name="aiConsultation"
       ratio="21 / 9"
       class="page-media"
-      caption="Ilustrasi AI: sesi konsultasi, bukan foto cabang."
     />
     <div class="branches">
       {branches.map((b) => (
@@ -38,7 +37,7 @@ import { branches, site, waLink } from '../data/site';
             <div>
               <dt>Alamat</dt>
               <dd>
-                {b.address ?? <span class="noaddr">Alamat jalan tidak dipublikasikan. Hubungi WhatsApp untuk petunjuk lokasi.</span>}
+                {b.address ?? b.landmark ?? '—'}
                 {b.landmark && <span class="landmark">({b.landmark})</span>}
               </dd>
             </div>
@@ -112,7 +111,6 @@ import { branches, site, waLink } from '../data/site';
   .branch dd { margin: 0; font-size: var(--step-0); color: var(--ink-soft); line-height: 1.5; }
   .branch dd a { color: var(--espresso); display: inline-block; line-height: 1.4; letter-spacing: 0.01em; text-underline-offset: 3px; }
   .landmark { display: block; font-size: var(--step--1); color: var(--ink-muted); }
-  .noaddr { color: var(--ink-muted); font-size: var(--step--1); }
 
   .branch__actions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 

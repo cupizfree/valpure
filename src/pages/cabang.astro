@@ -6,7 +6,6 @@ import { site, branches, waLink } from '../data/site';
 const photoBySlug: Record<string, string> = {
   purwokerto: 'clinicPurwokerto',
   banyumas: 'clinicBanyumas',
-  kroya: 'clinicKroya',
   karawang: 'clinicKarawang',
 };
 
@@ -29,7 +28,7 @@ const photoBySlug: Record<string, string> = {
         {branches.map((b) => (
           <li class="brow" id={b.slug}>
             <div class="brow__media">
-              <Photo name={photoBySlug[b.slug]} width={1200} height={900} sizes="(max-width: 900px) 100vw, 40vw" />
+              <Photo name={b.photo || photoBySlug[b.slug]} width={1200} height={900} sizes="(max-width: 900px) 100vw, 40vw" />
             </div>
             <div class="brow__body">
               <p class="eyebrow">{b.role} · {b.region}</p>

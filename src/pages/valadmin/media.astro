@@ -1,0 +1,143 @@
+---
+export const prerender = false;
+import Admin from '../../layouts/Admin.astro';
+import { getStore } from '../../lib/cms/store';
+import { photos } from '../../data/images';
+
+const user = Astro.locals.user;
+const store = getStore(Astro);
+let uploads: { url: string; name: string }[] = [];
+let loadError = '';
+try {
+  uploads = await store.media();
+} catch (err) {
+  loadError = err instanceof Error ? err.message : 'Gagal memuat media';
+}
+
+const manifestItems = Object.entries(photos).map(([key, p]) => ({ key, src: p.src, alt: p.alt }));
+---
+
+<Admin title="Media & Gambar" active="media" user={user}>
+  {loadError && <div class="notice notice--err">Gagal memuat media: {loadError}</div>}
+
+  <div class="card">
+    <h2>Upload gambar baru</h2>
+    <p class="desc">
+      Gambar besar otomatis dikompres ke WebP (maks 1600 px) di browser sebelum diunggah. Setelah terunggah,
+      URL-nya bisa dipakai di field gambar (mis. foto cabang, foto dokter, foto artikel).
+    </p>
+    <form id="upload-form" class="adm__row">
+      <input type="file" id="upload-file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" required />
+      <button class="adm__btn" type="submit">Upload</button>
+      <span class="adm__muted" id="upload-status"></span>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Hasil upload</h2>
+    <p class="desc">{uploads.length} gambar tersimpan.</p>
+    {uploads.length === 0 ? (
+      <p class="adm__muted">Belum ada gambar yang diunggah lewat admin.</p>
+    ) : (
+      <div class="mgrid">
+        {uploads.map((item) => (
+          <figure class="mcard">
+            <img src={item.url} alt="" loading="lazy" />
+            <figcaption>
+              <code class="mcard__url" title={item.url}>{item.url}</code>
+              <button type="button" class="adm__btn adm__btn--ghost adm__btn--sm" data-copy={item.url}>Salin URL</button>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    )}
+  </div>
+
+  <div class="card">
+    <h2>Gambar bawaan (manifest)</h2>
+    <p class="desc">
+      Gambar yang sudah ada di situs. Untuk memakainya di field gambar, salin <strong>key</strong>-nya
+      (mis. <code>doctorPortrait</code> atau <code>clinicKarawang</code>).
+    </p>
+    <div class="mgrid">
+      {manifestItems.map((item) => (
+        <figure class="mcard">
+          <img src={item.src} alt={item.alt} loading="lazy" />
+          <figcaption>
+            <code class="mcard__url" title={item.alt}>{item.key}</code>
+            <button type="button" class="adm__btn adm__btn--ghost adm__btn--sm" data-copy={item.key}>Salin key</button>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</Admin>
+
+<style>
+  .mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+  .mcard { margin: 0; border: 1px solid var(--a-line); border-radius: 10px; overflow: hidden; background: #fdfbf9; display: flex; flex-direction: column; }
+  .mcard img { width: 100%; height: 130px; object-fit: cover; display: block; background: var(--a-bg); }
+  .mcard figcaption { padding: 9px 10px; display: flex; flex-direction: column; gap: 7px; }
+  .mcard__url { font-size: 11.5px; color: var(--a-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+</style>
+
+<script>
+  const form = document.getElementById('upload-form') as HTMLFormElement | null;
+  const fileInput = document.getElementById('upload-file') as HTMLInputElement | null;
+  const status = document.getElementById('upload-status');
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const file = fileInput?.files?.[0];
+    if (!file || !status) return;
+    status.textContent = 'Mengunggah…';
+    try {
+      const prepared = await compress(file);
+      const body = new FormData();
+      body.append('file', prepared, prepared.name);
+      const res = await fetch('/api/valadmin/upload', { method: 'POST', body });
+      const json = await res.json();
+      if (!res.ok || !json.ok) throw new Error(json.error || 'Upload gagal');
+      status.textContent = `Berhasil: ${json.url}`;
+      window.location.reload();
+    } catch (err) {
+      status.textContent = err instanceof Error ? err.message : 'Upload gagal';
+    }
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copy || '';
+      try {
+        await navigator.clipboard.writeText(text);
+        const old = btn.textContent;
+        btn.textContent = 'Tersalin';
+        setTimeout(() => (btn.textContent = old), 1200);
+      } catch {
+        window.prompt('Salin manual:', text);
+      }
+    });
+  });
+
+  async function compress(file: File): Promise<File> {
+    if (!file.type.startsWith('image/') || file.type === 'image/gif' || file.type === 'image/svg+xml') return file;
+    if (file.size <= 350 * 1024) return file;
+    try {
+      const bitmap = await createImageBitmap(file);
+      const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+      const w = Math.round(bitmap.width * scale);
+      const h = Math.round(bitmap.height * scale);
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return file;
+      ctx.drawImage(bitmap, 0, 0, w, h);
+      const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/webp', 0.82));
+      if (!blob || blob.size >= file.size) return file;
+      return new File([blob], `${file.name.replace(/\.[^.]+$/, '')}.webp`, { type: 'image/webp' });
+    } catch {
+      return file;
+    }
+  }
+</script>

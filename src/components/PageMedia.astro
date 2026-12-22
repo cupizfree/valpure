@@ -1,5 +1,5 @@
 ---
-import { photo } from '../data/images';
+import { resolvePhoto } from '../data/images';
 
 interface Props {
   name: string;
@@ -23,7 +23,7 @@ const {
   sizes = '(max-width: 900px) 100vw, 80vw',
 } = Astro.props;
 
-const p = photo(name);
+const p = resolvePhoto(name, 'hero');
 ---
 
 <figure class={`media ${className}`} style={`--media-ratio:${ratio}`}>

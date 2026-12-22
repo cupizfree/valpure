@@ -1,0 +1,161 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageMedia from '../../components/PageMedia.astro';
+import { catalog, branches } from '../../data/site';
+import { resolvePhoto } from '../../data/images';
+
+export function getStaticPaths() {
+  return catalog.map((c) => ({ params: { slug: c.slug }, props: { item: c } }));
+}
+
+const { item } = Astro.props;
+const related = catalog.filter((c) => c.kategori === item.kategori && c.slug !== item.slug).slice(0, 6);
+const photoInfo = resolvePhoto(item.foto, 'aiTreatmentFacial');
+const caption = photoInfo.credit || undefined;
+const branchList = branches.map((b) => b.city).join(', ');
+const waMessage = `Halo VAL Beauty & Slimming, saya ingin bertanya harga dan jadwal ${item.nama}.`;
+const waHref = branches[0] ? `https://wa.me/${branches[0].wa}?text=${encodeURIComponent(waMessage)}` : '/kontak';
+---
+
+<Base
+  title={`${item.nama} - Katalog Treatment`}
+  description={`${item.nama} di VAL Beauty & Slimming (${item.kategori}): ${item.ringkasan}`}
+  ogType="article"
+  path={`/katalog/${item.slug}`}
+>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <div class="wrap">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/katalog">Katalog</a></li>
+        <li aria-current="page">{item.nama}</li>
+      </ol>
+    </div>
+  </nav>
+
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">{item.kategori}</p>
+      <h1>{item.nama}</h1>
+      <p class="lede">{item.ringkasan}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap detail">
+      <div class="detail__main">
+        <PageMedia name={item.foto || 'aiTreatmentFacial'} ratio="16 / 9" class="detail-media" caption={caption} />
+
+        {item.manfaat.length > 0 && (
+          <>
+            <h2>Manfaat &amp; poin penting</h2>
+            <ul class="benefits">
+              {item.manfaat.map((m) => <li>{m}</li>)}
+            </ul>
+          </>
+        )}
+
+        {item.detail.length > 0 && (
+          <>
+            <h2>Detail</h2>
+            <ul class="details">
+              {item.detail.map((d) => <li>{d}</li>)}
+            </ul>
+          </>
+        )}
+
+        <h2>Yang perlu diketahui sebelum datang</h2>
+        <ul class="caveats">
+          <li>Konsultasi pertama berisi asesmen, bukan tindakan. Sediakan waktu lebih.</li>
+          <li>Bawa informasi riwayat medis, obat yang sedang dikonsumsi, dan hasil lab terakhir bila ada.</li>
+          <li>Beberapa kondisi (kehamilan, gangguan pembekuan darah, infeksi aktif pada area) memerlukan penundaan atau penyesuaian rencana.</li>
+          <li>Hasil berbeda pada tiap individu. Rencana disesuaikan setelah asesmen, bukan sebelum.</li>
+        </ul>
+      </div>
+
+      <aside class="detail__aside" aria-label="Tindakan dan treatment terkait">
+        <div class="card">
+          <p class="eyebrow">Tanya harga &amp; jadwal</p>
+          <p class="small">Konfirmasi ketersediaan {item.nama} di cabang terdekat: {branchList}.</p>
+          <a class="btn" href={waHref} target="_blank" rel="noopener noreferrer">Tanya via WhatsApp</a>
+          <a class="link" href="/reservasi">Buat reservasi konsultasi</a>
+        </div>
+
+        {related.length > 0 && (
+          <div class="card card--quiet">
+            <p class="eyebrow">Treatment lain · {item.kategori}</p>
+            <ul class="otherlist">
+              {related.map((r) => (
+                <li><a href={`/katalog/${r.slug}`}>{r.nama}<span aria-hidden="true"> →</span></a></li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <div class="card card--quiet">
+          <p class="eyebrow">Katalog lengkap</p>
+          <p class="small">Lihat semua treatment VAL, dikelompokkan per kategori.</p>
+          <a class="link" href="/katalog">Kembali ke katalog</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--sand cta">
+    <div class="wrap cta">
+      <div>
+        <h2>Mulai dari konsultasi.</h2>
+        <p class="lede">Pilih cabang dan waktu, tim kami mengonfirmasi jadwalnya.</p>
+      </div>
+      <a class="btn" href="/reservasi">Buat reservasi</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .crumbs { padding-block: var(--s-3); font-size: var(--step--1); color: var(--ink-muted); }
+  .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; }
+  .crumbs li + li::before { content: '/'; margin-right: 0.4rem; color: var(--tan-soft); }
+  .crumbs a { color: var(--ink-muted); }
+
+  .page-head { background: var(--paper-2); border-bottom: 1px solid var(--line); padding-block: var(--s-6) var(--s-5); }
+  .page-head h1 { margin: 0.4rem 0 0.8rem; }
+  .page-head .lede { margin: 0; max-width: 64ch; }
+
+  .detail { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--s-6); align-items: start; }
+  .detail__main h2 { font-size: var(--step-2); margin: var(--s-5) 0 var(--s-2); }
+  .detail__main h2:first-of-type { margin-top: var(--s-4); }
+  .detail-media { margin-bottom: var(--s-2); }
+
+  .benefits { list-style: none; padding: 0; margin: var(--s-3) 0; display: grid; gap: var(--s-2); }
+  .benefits li { position: relative; padding-left: 1.3rem; color: var(--ink-soft); line-height: 1.6; }
+  .benefits li::before { content: '✓'; position: absolute; left: 0; top: 0; color: var(--tan-ink); font-size: 0.85em; }
+
+  .details { list-style: none; padding: 0; margin: var(--s-3) 0; display: grid; gap: var(--s-2); }
+  .details li { border-left: 2px solid var(--tan-soft); padding-left: var(--s-3); color: var(--ink-soft); line-height: 1.6; }
+
+  .caveats { color: var(--ink-soft); padding-left: 1.2rem; display: grid; gap: 0.45rem; }
+  .caveats li { line-height: 1.6; }
+
+  .detail__aside { display: grid; gap: var(--s-3); position: sticky; top: calc(var(--hdr-h, 84px) + 1rem); }
+  .card { border: 1px solid var(--line); background: var(--paper); padding: var(--s-4); display: grid; gap: var(--s-2); align-content: start; }
+  .card--quiet { background: var(--paper-2); }
+  .card .btn { justify-self: start; }
+  .small { font-size: var(--step--1); color: var(--ink-soft); margin: 0; }
+  .link { font-size: var(--step--1); color: var(--espresso); }
+  .otherlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; font-size: var(--step--1); }
+  .otherlist a { color: var(--ink-soft); }
+  .otherlist a:hover { color: var(--espresso); }
+
+  .cta { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--s-5); }
+  .cta h2 { margin: 0 0 0.3rem; }
+  .cta .lede { margin: 0; }
+
+  @media (max-width: 900px) {
+    .detail { grid-template-columns: 1fr; }
+    .detail__aside { position: static; }
+  }
+  @media (max-width: 620px) {
+    .cta { grid-template-columns: 1fr; }
+  }
+</style>

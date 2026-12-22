@@ -1,0 +1,291 @@
+---
+// Pop-up promo beranda. Sumber data: koleksi "promos" di content/cms.json.
+// Hanya dirender bila ada minimal satu promo berstatus Aktif.
+import { promos } from '../data/site';
+
+const list = promos;
+// Kunci penyimpanan di localStorage memuat daftar slug, sehingga begitu admin
+// menambah promo baru, pop-up muncul lagi meski pengunjung pernah menutupnya.
+const storageKey = `vp-promo-dismissed:${list.map((p) => p.slug).join('|')}`;
+---
+
+{
+  list.length > 0 && (
+    <div
+      class="promo"
+      data-promo
+      data-storage-key={storageKey}
+      hidden
+    >
+      <div class="promo__scrim" data-promo-close tabindex="-1" aria-hidden="true" />
+      <div
+        class="promo__dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="promo-title"
+      >
+        <h2 id="promo-title" class="visually-hidden">{list[0].judul}</h2>
+
+        <button type="button" class="promo__close" data-promo-close aria-label="Tutup promo">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+
+        <div class="promo__stage">
+          {list.map((p, i) => (
+            <figure class="promo__slide" data-promo-slide data-index={i} hidden={i !== 0}>
+              <a href={p.tautan || '/kontak/'} class="promo__link" tabindex={i === 0 ? 0 : -1}>
+                <img
+                  src={p.gambar}
+                  alt={p.alt || p.judul}
+                  width="1536"
+                  height="1920"
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+              </a>
+            </figure>
+          ))}
+        </div>
+
+        {list.length > 1 && (
+          <div class="promo__nav">
+            <button type="button" class="promo__arrow" data-promo-prev aria-label="Promo sebelumnya">
+              <svg viewBox="0 0 12 17" width="12" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false">
+                <path d="M10 1.5 2 8.5l8 7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+
+            <div class="promo__dots" role="tablist" aria-label="Pilih promo">
+              {list.map((p, i) => (
+                <button
+                  type="button"
+                  class="promo__dot"
+                  role="tab"
+                  data-promo-dot
+                  data-index={i}
+                  aria-selected={i === 0 ? 'true' : 'false'}
+                  aria-label={`Promo ${i + 1} dari ${list.length}`}
+                />
+              ))}
+            </div>
+
+            <button type="button" class="promo__arrow" data-promo-next aria-label="Promo berikutnya">
+              <svg viewBox="0 0 12 17" width="12" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false">
+                <path d="M2 1.5 10 8.5l-8 7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+<style>
+  .promo {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: grid;
+    place-items: center;
+    padding: clamp(12px, 3vw, 32px);
+  }
+
+  .promo[hidden] { display: none; }
+
+  .promo__scrim {
+    position: absolute;
+    inset: 0;
+    background: rgb(20 17 16 / 72%);
+    backdrop-filter: blur(3px);
+  }
+
+  .promo__dialog {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 12px;
+    width: min(100%, 430px);
+    max-height: calc(100vh - 48px);
+    animation: promo-in 260ms cubic-bezier(0.22, 0.8, 0.3, 1) both;
+  }
+
+  @keyframes promo-in {
+    from { opacity: 0; transform: translateY(14px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .promo__close {
+    justify-self: end;
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 92%);
+    color: var(--ink);
+    cursor: pointer;
+    box-shadow: 0 6px 18px -8px rgb(0 0 0 / 45%);
+  }
+
+  .promo__close:hover { background: #fff; }
+  .promo__close:focus-visible { outline: 2px solid var(--tan); outline-offset: 2px; }
+
+  .promo__stage {
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--sand-2);
+    box-shadow: 0 26px 70px -30px rgb(0 0 0 / 60%);
+  }
+
+  .promo__slide { margin: 0; }
+  .promo__slide[hidden] { display: none; }
+
+  .promo__link { display: block; }
+  .promo__link:focus-visible { outline: 2px solid var(--tan); outline-offset: -2px; }
+
+  .promo__slide img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: calc(100vh - 150px);
+    object-fit: contain;
+  }
+
+  .promo__nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .promo__arrow {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 88%);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .promo__arrow:hover { background: #fff; }
+  .promo__arrow:focus-visible { outline: 2px solid var(--tan); outline-offset: 2px; }
+
+  .promo__dots { display: flex; gap: 8px; }
+
+  .promo__dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 45%);
+    cursor: pointer;
+  }
+
+  .promo__dot[aria-selected='true'] { background: #fff; }
+  .promo__dot:focus-visible { outline: 2px solid var(--tan); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .promo__dialog { animation: none; }
+  }
+</style>
+
+<script>
+  type Slide = HTMLElement;
+
+  document.querySelectorAll<HTMLElement>('[data-promo]').forEach((root) => {
+    const key = root.dataset.storageKey || 'vp-promo-dismissed';
+    const store = (() => {
+      try {
+        return window.localStorage;
+      } catch {
+        return null;
+      }
+    })();
+
+    const dismissed = (() => {
+      try {
+        return store?.getItem(key) === '1';
+      } catch {
+        return false;
+      }
+    })();
+    if (dismissed) return;
+
+    const slides = Array.from(root.querySelectorAll<Slide>('[data-promo-slide]'));
+    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-promo-dot]'));
+    const prev = root.querySelector<HTMLButtonElement>('[data-promo-prev]');
+    const next = root.querySelector<HTMLButtonElement>('[data-promo-next]');
+    let index = 0;
+    let lastFocus: HTMLElement | null = null;
+
+    const show = (i: number) => {
+      index = (i + slides.length) % slides.length;
+      slides.forEach((s, n) => {
+        const active = n === index;
+        s.hidden = !active;
+        const link = s.querySelector<HTMLElement>('a');
+        if (link) link.tabIndex = active ? 0 : -1;
+      });
+      dots.forEach((d, n) => d.setAttribute('aria-selected', String(n === index)));
+    };
+
+    const open = () => {
+      lastFocus = document.activeElement as HTMLElement | null;
+      root.hidden = false;
+      document.documentElement.style.overflow = 'hidden';
+      root.querySelector<HTMLElement>('[data-promo-close]')?.focus();
+    };
+
+    const close = () => {
+      root.hidden = true;
+      document.documentElement.style.overflow = '';
+      try {
+        store?.setItem(key, '1');
+      } catch {
+        /* mode privat: cukup tutup, tidak diingat */
+      }
+      lastFocus?.focus();
+    };
+
+    root.querySelectorAll('[data-promo-close]').forEach((el) =>
+      el.addEventListener('click', close),
+    );
+    prev?.addEventListener('click', () => show(index - 1));
+    next?.addEventListener('click', () => show(index + 1));
+    dots.forEach((d, i) => d.addEventListener('click', () => show(i)));
+
+    document.addEventListener('keydown', (e) => {
+      if (root.hidden) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft' && slides.length > 1) show(index - 1);
+      if (e.key === 'ArrowRight' && slides.length > 1) show(index + 1);
+      if (e.key === 'Tab') {
+        // Tahan fokus di dalam dialog.
+        const focusables = Array.from(
+          root.querySelectorAll<HTMLElement>('button:not([hidden]), a[tabindex="0"]'),
+        ).filter((el) => !el.closest('[hidden]'));
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    // Beri jeda kecil supaya pop-up tidak muncul bersamaan dengan render hero.
+    window.setTimeout(open, 900);
+  });
+</script>

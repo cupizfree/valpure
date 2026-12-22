@@ -1,0 +1,98 @@
+---
+export const prerender = false;
+import Admin from '../../layouts/Admin.astro';
+import { collections } from '../../lib/cms/config';
+import { cmsBackend, deployHookUrl } from '../../lib/cms/env';
+import { getStore } from '../../lib/cms/store';
+
+const user = Astro.locals.user;
+const backend = cmsBackend();
+const params = Astro.url.searchParams;
+const deploy = params.get('deploy');
+const error = params.get('error');
+
+const store = getStore(Astro);
+const counts: Record<string, number | null> = {};
+const failures: string[] = [];
+for (const c of collections) {
+  if (c.singleton) {
+    counts[c.key] = null;
+    continue;
+  }
+  try {
+    counts[c.key] = (await store.list(c.key)).length;
+  } catch (err) {
+    counts[c.key] = null;
+    failures.push(`${c.label}: ${err instanceof Error ? err.message : 'gagal dibaca'}`);
+  }
+}
+const hookSet = Boolean(deployHookUrl());
+---
+
+<Admin title="Dashboard" active="dashboard" user={user}>
+  {deploy === 'ok' && <div class="notice notice--ok">Deploy dipicu. Situs akan memakai konten terbaru setelah build selesai (±1 menit).</div>}
+  {deploy === 'fail' && <div class="notice notice--err">Gagal memicu deploy. Cek DEPLOY_HOOK_URL di Vercel.</div>}
+  {deploy === 'unset' && <div class="notice notice--info">DEPLOY_HOOK_URL belum diatur. Tambahkan di environment Vercel untuk tombol tayang.</div>}
+  {error && <div class="notice notice--err">Terjadi kesalahan: {error}</div>}
+  {failures.length > 0 && (
+    <div class="notice notice--err">
+      Sebagian data gagal dibaca: {failures.join('; ')}
+    </div>
+  )}
+
+  <div class="card">
+    <h2>Konten situs</h2>
+    <p class="desc">
+      Pilih koleksi untuk menambah atau mengubah konten. Perubahan disimpan ke
+      {backend === 'supabase' ? ' database Supabase' : ' content/cms.json (mode lokal)'}.
+    </p>
+    <div class="grid">
+      {collections.map((c) => (
+        <a class="tile" href={`/valadmin/${c.key}`}>
+          <span class="tile__label">{c.label}</span>
+          <span class="tile__count">{c.singleton ? 'Pengaturan' : `${counts[c.key] ?? '–'} item`}</span>
+          <span class="tile__desc">{c.description}</span>
+        </a>
+      ))}
+      <a class="tile" href="/valadmin/media">
+        <span class="tile__label">Media & Gambar</span>
+        <span class="tile__count">Upload & pustaka</span>
+        <span class="tile__desc">Unggah gambar baru ke penyimpanan dan ambil URL-nya.</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Tayangkan perubahan</h2>
+    <p class="desc">
+      Halaman publik adalah halaman statis. {backend === 'supabase'
+        ? 'Setelah menyimpan perubahan di admin, tekan tombol di bawah untuk membangun ulang situs dengan konten terbaru.'
+        : 'Di mode lokal (dev), perubahan langsung terlihat di localhost tanpa deploy.'}
+    </p>
+    <form method="post" action="/api/valadmin/deploy" class="adm__row">
+      <button class="adm__btn" type="submit">Tayangkan ke Vercel</button>
+      <span class="adm__muted">{hookSet ? 'Deploy hook tersambung.' : 'DEPLOY_HOOK_URL belum diatur.'}</span>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Alur singkat</h2>
+    <p class="desc">
+      1) Tambah/ubah konten di koleksi → 2) Simpan → 3) Tekan <em>Tayangkan ke Vercel</em> bila di produksi.
+      Artikel atau layanan baru dengan slug baru otomatis mendapat halaman sendiri setelah build.
+    </p>
+  </div>
+</Admin>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+  .tile {
+    display: flex; flex-direction: column; gap: 4px; padding: 14px 16px;
+    border: 1px solid var(--a-line); border-radius: 10px; text-decoration: none; color: var(--a-ink);
+    background: #fdfbf9; transition: border-color 120ms ease, transform 120ms ease;
+  }
+  .tile:hover { border-color: var(--a-accent); transform: translateY(-1px); }
+  .tile__label { font-weight: 600; font-size: 15px; }
+  .tile__count { font-size: 12.5px; color: var(--a-accent); font-weight: 500; }
+  .tile__desc { font-size: 12.5px; color: var(--a-soft); line-height: 1.45; margin-top: 2px; }
+</style>

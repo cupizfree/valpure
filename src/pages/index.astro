@@ -1,54 +1,82 @@
 ---
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
+import PromoPopup from '../components/PromoPopup.astro';
+import { branches, catalog, services, site } from '../data/site';
 
-// Semua teks & angka di halaman ini disalin verbatim dari docs/mockups/mockup-homepage.png
-// (keputusan CEO di CUP-10: aturan "hanya data terverifikasi" tidak berlaku di homepage).
 // Ukuran/posisi mengikuti docs/mockups/parity-map.md; 1 unit = 1 px pada lebar 881.
+// Sejak Des 2026, angka statistik diambil dari CMS (bukan lagi verbatim PNG) supaya
+// tidak menyimpang dari data nyata.
 
-// Kartu treatment: judul & deskripsi verbatim PNG, tujuan tautan ke halaman layanan
-// yang benar-benar ada (tidak mengarang layanan baru).
+// Kartu treatment. Tiap kartu memakai gambar + jumlah item dari katalog CMS, dan
+// tautan hanya ke halaman yang benar-benar ada.
+const countIn = (cat) => catalog.filter((c) => c.kategori === cat).length;
 const treatments = [
-  { title: ['Facial &', 'Skin Treatment'], desc: 'Kulit lebih bersih, sehat, dan glowing.', href: '/layanan/kulit/', img: 'treatmentFacial2' },
-  { title: ['Body Slimming', '& Contouring'], desc: 'Bentuk tubuh ideal dengan teknologi modern.', href: '/layanan/slimming/', img: 'treatmentSlimming2' },
-  { title: ['Laser Hair', 'Removal'], desc: 'Kulit lebih halus dan bebas bulu.', href: '/layanan/hair-beauty/', img: 'treatmentLaser2' },
-  { title: ['Eyelash &', 'Beauty Enhancement'], desc: 'Tampilan lebih percaya diri setiap hari.', href: '/layanan/hair-beauty/', img: 'treatmentEyelash2' },
-  { title: ['Permanent', 'Make Up'], desc: 'Kecantikan natural yang tahan lama.', href: '/layanan/', img: 'treatmentPmu2' },
+  {
+    title: ['Facial &', 'Skin Treatment'],
+    desc: `${countIn('Kulit & Wajah')} perawatan kulit, laser, dan facial.`,
+    href: '/katalog/',
+    img: '/img/katalog/pico-laser.jpg',
+  },
+  {
+    title: ['Body Slimming', '& Contouring'],
+    desc: `${countIn('Slimming') + countIn('Contouring & Injeksi')} perawatan slimming dan contouring.`,
+    href: '/layanan/slimming/',
+    img: '/img/katalog/em-sculpt.jpg',
+  },
+  {
+    title: ['Laser Hair', 'Removal'],
+    desc: 'Kulit lebih halus dan bebas bulu.',
+    href: '/katalog/hair-removal/',
+    img: '/img/katalog/hair-removal.jpg',
+  },
+  {
+    title: ['Hair &', 'Beauty'],
+    desc: `${countIn('Hair & Beauty')} perawatan rambut dan kecantikan.`,
+    href: '/layanan/hair-beauty/',
+    img: '/img/katalog/hair-treatment.jpg',
+  },
+  {
+    title: ['Infus &', 'Program'],
+    desc: `${countIn('Infus & Program')} program infus dan keanggotaan.`,
+    href: '/katalog/',
+    img: '/img/katalog/infus-premium.jpg',
+  },
 ];
 
 const clinics = [
   { city: 'Purwokerto', lines: ['Jl. Di Panjaitan No. 167,', 'Purwokerto, Jawa Tengah'], img: 'clinicPurwokerto2', slug: 'purwokerto' },
   { city: 'Banyumas', lines: ['Banyumas, Jawa Tengah'], img: 'clinicBanyumas2', slug: 'banyumas' },
   { city: 'Karawang', lines: ['Karawang, Jawa Barat'], img: 'clinicKarawang2', slug: 'karawang' },
-  { city: 'Kroya', lines: ['Kroya, Jawa Tengah'], img: 'clinicKroya', slug: 'kroya' },
 ];
 
+// Foto before/after sengaja tidak ditampilkan: format pasangan foto menyiratkan
+// bukti hasil treatment, sementara aset yang ada hanyalah placeholder berlisensi.
+// Lihat docs/AI-IMAGES.md. Testimoni sekarang hanya kutipan + nama.
 const testimonials = [
   {
-    before: 'baSalsaBefore',
-    after: 'baSalsaAfter',
     quote: ['"Kulit jauh lebih bersih dan glowing.', 'Pelayanan sangat ramah."'],
     name: 'Salsa, Purwokerto',
+    initials: 'S',
   },
   {
-    before: 'baRinaBefore',
-    after: 'baRinaAfter',
     quote: ['"Kulit terasa lebih lembap dan riasan', 'lebih mudah menempel."'],
     name: 'Rina, Karawang',
+    initials: 'R',
   },
   {
-    before: 'baDewiBefore',
-    after: 'baDewiAfter',
     quote: ['"Jerawat berkurang dan kulit lebih', 'halus setelah treatment rutin."'],
     name: 'Dewi, Banyumas',
+    initials: 'D',
   },
 ];
 
+// Angka diambil dari content/cms.json agar tidak pernah menyimpang dari data nyata.
 const stats = [
-  { value: '4', label: 'Cabang di Indonesia' },
-  { value: '10K+', label: 'Pelanggan Puas' },
-  { value: '50+', label: 'Jenis Treatment' },
-  { value: '4.9/5', label: 'Rating Pelanggan' },
+  { value: String(branches.length), label: 'Cabang di Indonesia' },
+  { value: String(catalog.length), label: 'Jenis Treatment' },
+  { value: String(services.length), label: 'Pilar Perawatan' },
+  { value: String(site.socials.length), label: 'Kanal Resmi' },
 ];
 
 const badges = [
@@ -302,17 +330,12 @@ const features = [
   <ul class="titems">
     {testimonials.map((t) => (
       <li class="titem">
-        <div class="titem__photos">
-          <div class="titem__half">
-            <Photo name={t.before} width={1000} height={784} sizes="(max-width: 700px) 45vw, 10vw" />
-            <span class="titem__chip">before</span>
-          </div>
-          <div class="titem__half">
-            <Photo name={t.after} width={1000} height={784} sizes="(max-width: 700px) 45vw, 10vw" />
-            <span class="titem__chip">after</span>
-          </div>
-        </div>
         <div class="titem__body">
+          <span class="titem__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 18" width="24" height="18" fill="currentColor" focusable="false">
+              <path d="M9.6 0 6.2 4.9A5.5 5.5 0 0 0 3.8 9.3c.5-.2 1-.3 1.4-.3 2 0 3.6 1.6 3.6 3.6s-1.6 3.7-3.6 3.7C2.6 16.3 0 14 0 10.6 0 7.9 1.4 5.3 3.9 2.6L6.6 0h3Zm12.7 0-3.4 4.9a5.5 5.5 0 0 0-2.4 4.4c.5-.2 1-.3 1.4-.3 2 0 3.6 1.6 3.6 3.6s-1.6 3.7-3.6 3.7c-2.6 0-5.2-2.3-5.2-5.7 0-2.7 1.4-5.3 3.9-8L19.3 0h3Z" />
+            </svg>
+          </span>
           <blockquote>
             <p>{t.quote[0]}  <br />{t.quote[1]}</p>
           </blockquote>
@@ -343,6 +366,8 @@ const features = [
     </svg>
   </a>
 </section>
+
+<PromoPopup />
 
 </Base>
 
@@ -950,7 +975,7 @@ const features = [
     margin: 0;
     padding: 0 calc(34 * var(--u)) 0 calc(41 * var(--u));
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: calc(14 * var(--u));
   }
 
@@ -1085,33 +1110,30 @@ const features = [
 
   .titem {
     margin: 0;
-    height: calc(140 * var(--u));
+    /* Tanpa pita foto, kartu mengisi tinggi baris grid yang seragam dan
+       diberi tinggi minimum supaya section tetap punya massa visual. */
+    min-height: calc(118 * var(--u));
     border-radius: calc(10 * var(--u));
     background: var(--p-card-testi);
     overflow: hidden;
   }
 
-  .titem__photos { display: flex; height: calc(69 * var(--u)); gap: calc(2 * var(--u)); background: #fff; }
-  .titem__half { position: relative; flex: 1; overflow: hidden; }
-  .titem__half :global(figure) { height: 100%; margin: 0; background: none; }
-  .titem__half :global(img) { width: 100%; height: 100%; object-fit: cover; }
-
-  .titem__chip {
-    position: absolute;
-    left: calc(5 * var(--u));
-    bottom: calc(5 * var(--u));
-    padding: calc(2 * var(--u)) calc(6 * var(--u));
-    border-radius: calc(4 * var(--u));
-    background: rgb(20 17 16 / 78%);
-    color: #fff;
-    font-size: calc(7 * var(--u));
-    line-height: 1.2;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    text-shadow: 0 1px 2px rgb(0 0 0 / 45%);
+  /* Tanpa foto before/after: kartu berupa kutipan dengan tanda petik sebagai aksen. */
+  .titem__body {
+    padding: calc(16 * var(--u)) calc(14 * var(--u)) calc(14 * var(--u));
+    height: 100%;
+    display: flex;
+    flex-direction: column;
   }
 
-  .titem__body { padding: calc(11 * var(--u)) calc(8 * var(--u)) 0; }
+  .titem__mark {
+    display: block;
+    color: var(--p-star);
+    opacity: 0.55;
+    margin-bottom: calc(8 * var(--u));
+  }
+
+  .titem__mark svg { width: calc(18 * var(--u)); height: calc(14 * var(--u)); }
 
   .titem blockquote { margin: 0; }
   .titem blockquote p {
@@ -1125,14 +1147,15 @@ const features = [
   .titem__stars {
     display: flex;
     gap: calc(2 * var(--u));
-    margin: calc(5 * var(--u)) 0 0;
+    margin: calc(8 * var(--u)) 0 0;
     color: var(--p-star);
   }
 
   .titem__stars svg { width: calc(19 * var(--u)); height: calc(19 * var(--u)); }
 
   .titem__name {
-    margin: calc(2 * var(--u)) 0 0;
+    margin: auto 0 0;
+    padding-top: calc(8 * var(--u));
     font-size: calc(8.5 * var(--u));
     line-height: 1;
     color: var(--p-testi-name);
@@ -1341,9 +1364,8 @@ const features = [
     .testi__link { font-size: 15px; margin-top: 12px; }
     .titems { grid-template-columns: 1fr; gap: 14px; }
     .titem { height: auto; }
-    .titem__photos { height: 150px; }
-    .titem__chip { font-size: 11px; padding: 3px 8px; border-radius: 6px; left: 8px; bottom: 8px; }
-    .titem__body { padding: 12px 14px 16px; }
+    .titem__body { padding: 14px 14px 16px; }
+    .titem__mark svg { width: 22px; height: 17px; }
     .titem blockquote p { font-size: 13px; line-height: 1.5; white-space: normal; }
     .titem__stars { gap: 3px; margin-top: 8px; }
     .titem__stars svg { width: 15px; height: 15px; }
