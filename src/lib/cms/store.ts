@@ -187,4 +187,4 @@ export function getStore(context: APIContext): Store {
   );
 }
 
-export const siteUrl = (): string => env('PUBLIC_SITE_URL') || 'https://valpure.id';
+export const siteUrl = (): string => env('PUBLIC_SITE_URL') || 'https://valbeauty.web.id';

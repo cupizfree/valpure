@@ -10,7 +10,7 @@ import node from '@astrojs/node';
 const adapter = process.env.VERCEL ? vercel() : node({ mode: 'standalone' });
 
 export default defineConfig({
-  site: 'https://valpure.id',
+  site: 'https://valbeauty.web.id',
   output: 'static',
   trailingSlash: 'ignore',
   // /valadmin tidak boleh masuk sitemap (halaman noindex).
