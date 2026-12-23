@@ -14,9 +14,7 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'ignore',
   // URL lama tetap hidup setelah slug katalog berubah.
-  redirects: {
-    '/katalog/nose-contouring': '/katalog/barbie-nose',
-  },
+  // Redirect 301 dikelola di vercel.json (Astro hanya menghasilkan 308).
   // /valadmin tidak boleh masuk sitemap (halaman noindex).
   integrations: [sitemap({ filter: (page) => !page.includes('/valadmin') })],
   adapter,

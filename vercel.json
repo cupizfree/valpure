@@ -2,13 +2,13 @@
   "redirects": [
     {
       "source": "/katalog/nose-contouring",
-      "destination": "/katalog/barbie-nose",
-      "permanent": true
+      "destination": "/katalog/barbie-nose/",
+      "statusCode": 301
     },
     {
       "source": "/katalog/nose-contouring/",
       "destination": "/katalog/barbie-nose/",
-      "permanent": true
+      "statusCode": 301
     }
   ]
 }
