@@ -13,8 +13,12 @@ export default defineConfig({
   site: 'https://valbeauty.web.id',
   output: 'static',
   trailingSlash: 'ignore',
+  // URL lama tetap hidup setelah slug katalog berubah.
+  redirects: {
+    '/katalog/nose-contouring': '/katalog/barbie-nose',
+  },
   // /valadmin tidak boleh masuk sitemap (halaman noindex).
   integrations: [sitemap({ filter: (page) => !page.includes('/valadmin') })],
   adapter,
-  build: { inlineStylesheets: 'auto' },
+  build: { inlineStylesheets: 'auto', redirects: true },
 });

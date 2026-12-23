@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/katalog/nose-contouring",
+      "destination": "/katalog/barbie-nose",
+      "permanent": true
+    },
+    {
+      "source": "/katalog/nose-contouring/",
+      "destination": "/katalog/barbie-nose/",
+      "permanent": true
+    }
+  ]
+}

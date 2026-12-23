@@ -60,13 +60,13 @@
       "name": "threadlift",
       "ratio": "horizontal 16:9, about 1600x900 px",
       "install": "public/img/katalog/threadlift.jpg",
-      "prompt": "A clinical consultation moment: an aesthetic doctor in a white coat uses a fine surgical marker to draw subtle guideline marks along the jawline and cheek of a seated adult Indonesian woman in her forties, planning a thread lifting procedure. She looks calm and trusting. Bright consultation room, mirror and clean tray in soft focus behind. Professional, careful, non-invasive looking."
+      "prompt": "Close clinical editorial photograph of a thread-lift (threadlift) procedure in a bright modern Indonesian beauty clinic. Three-quarter close-up of an adult woman reclining in a cream treatment chair, hair in a soft low bun, the side of her face and jawline in sharp focus, a folded white towel covering her shoulders and chest. A female practitioner in a clean white uniform and nitrile gloves inserts a fine blunt-tip cannula carrying a thin translucent lifting thread just under the skin along the client's jawline toward the cheekbone, the skin visibly lifted and tightened along the thread path. A stainless trolley holds a sterile thread packet and small instruments. Soft window light, warm travertine wall in soft focus. 85mm lens, f/2.8, realistic skin texture, editorial healthcare photography. No text, no logos, no before-after claims."
     },
     {
-      "name": "nose-contouring",
+      "name": "barbie-nose",
       "ratio": "horizontal 16:9, about 1600x900 px",
-      "install": "public/img/katalog/nose-contouring.jpg",
-      "prompt": "Close clinical detail of an aesthetic doctor in white coat and nitrile gloves gently assessing the bridge of an adult Indonesian woman's nose with gloved fingertips before a non-surgical nose contouring procedure. The woman lies on a white treatment bed with eyes closed and a white headband. Bright soft clinical lighting, sterile tray in soft focus. Respectful, precise, professional."
+      "install": "public/img/katalog/barbie-nose.jpg",
+      "prompt": "Close clinical editorial photograph of a Barbie Nose treatment in a bright modern Indonesian beauty clinic. Strict PROFILE view (full side view) of an adult woman lying on a white treatment bed, head turned so the entire side of her nose is visible against the background, hair tied back under a soft white headband, eyes closed, serene expression, fully covered by a white sheet up to her collarbone. A female practitioner in a clean white uniform and nitrile gloves stands beside the bed and gently pinches and refines the bridge of the client's nose between gloved thumb and forefinger, a thin sterile thread-lift cannula resting on the stainless trolley nearby. Soft daylight from a large window, cream and travertine interior. 85mm lens, f/2.8, shallow depth of field, realistic skin texture, editorial healthcare photography. No text, no logos, no before-after claims."
     },
     {
       "name": "skin-booster",
@@ -169,6 +169,30 @@
       "ratio": "horizontal 16:9, about 1600x900 px",
       "install": "public/img/katalog/vip-program.jpg",
       "prompt": "An elegant, empty premium membership lounge inside a modern beauty clinic: a light oak console table with a blank matte bronze membership card, a small ceramic vase with one white orchid, two curved beige lounge chairs and a softly lit travertine wall. No people, no signage, no text on the card. Warm architectural daylight, quiet luxury, clean and inviting."
+    },
+    {
+      "name": "slim-plus",
+      "ratio": "horizontal 16:9, about 1600x900 px",
+      "install": "public/img/katalog/slim-plus.jpg",
+      "prompt": "Clinical editorial photograph of a body slimming program session: an adult woman lies on her back on a white treatment bed, fully covered from chest to feet by a clean white drape, a female practitioner in white uniform adjusting a slim handheld slimming applicator over the covered abdomen area. Beside the bed a small tray with a folded towel and a nutrition consultation folder. Bright daylight from a side window, cream and beige clinic interior. 50mm lens, f/2.8. Modest, fully clothed. No text, no logos."
+    },
+    {
+      "name": "crystal-booster",
+      "ratio": "horizontal 16:9, about 1600x900 px",
+      "install": "public/img/katalog/crystal-booster.jpg",
+      "prompt": "Close clinical editorial photograph of a skin booster treatment with a painless injector device: an adult woman reclines in a cream treatment chair, face framed in three-quarter view, hair in a soft low bun, eyes closed, relaxed. A female practitioner in white uniform and nitrile gloves uses a slim pen-like painless injector gently along the client's cheek. A stainless tray with small unlabeled ampoules nearby. Soft window light, warm neutral clinic interior. 85mm lens, f/2.8, shallow depth of field. No text, no logos."
+    },
+    {
+      "name": "derma-booster",
+      "ratio": "horizontal 16:9, about 1600x900 px",
+      "install": "public/img/katalog/derma-booster.jpg",
+      "prompt": "Clinical editorial photograph of an anti-aging derma booster treatment on face and neck: an adult woman lies on a white treatment bed, neck and face exposed only as much as needed, the rest covered by a soft white towel across the shoulders. A female practitioner in white uniform and nitrile gloves applies a fine pen-like injector along the jawline and upper neck. Trolley with folded towels and an unlabeled vial. Soft daylight, cream and travertine interior. 85mm lens, f/2.8. No text, no logos."
+    },
+    {
+      "name": "em-face",
+      "ratio": "horizontal 16:9, about 1600x900 px",
+      "install": "public/img/katalog/em-face.jpg",
+      "prompt": "Clinical editorial photograph of a facial muscle stimulation treatment: an adult woman lies on a white treatment bed, fully covered by a white sheet up to the collarbone, hair pulled back under a white headband, eyes closed. Small round electrode pads are placed symmetrically along her jawline and cheek area, connected to a discreet device at the edge of the frame. A female practitioner in white uniform observes, holding a small control pad. Bright soft daylight, minimal cream clinic interior. 85mm lens, f/2.8, editorial healthcare photography. No text, no logos."
     }
   ]
 }

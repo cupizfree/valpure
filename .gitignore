@@ -34,3 +34,6 @@ assets/gen/.tmp-*
 # Artefak tooling lokal
 .freepi/
 *.traineddata
+
+# Supabase CLI lokal (token/state per mesin)
+supabase/.temp/
