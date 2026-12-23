@@ -10,11 +10,13 @@ import node from '@astrojs/node';
 const adapter = process.env.VERCEL ? vercel() : node({ mode: 'standalone' });
 
 export default defineConfig({
-  site: 'https://valpure.id',
+  site: 'https://valbeauty.web.id',
   output: 'static',
   trailingSlash: 'ignore',
+  // URL lama tetap hidup setelah slug katalog berubah.
+  // Redirect 301 dikelola di vercel.json (Astro hanya menghasilkan 308).
   // /valadmin tidak boleh masuk sitemap (halaman noindex).
   integrations: [sitemap({ filter: (page) => !page.includes('/valadmin') })],
   adapter,
-  build: { inlineStylesheets: 'auto' },
+  build: { inlineStylesheets: 'auto', redirects: true },
 });

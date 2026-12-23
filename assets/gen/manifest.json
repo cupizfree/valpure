@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T12:56:24.720Z",
+  "generatedAt": "2026-12-23T01:21:03.733Z",
   "apiBase": "https://api.manus.im",
   "keysUsed": 11,
   "jobs": [
@@ -36,6 +36,22 @@
       "error": null
     },
     {
+      "name": "barbie-nose",
+      "id": "WjYKQzrSv4PU9fRz6YEkes",
+      "status": "stopped",
+      "ok": true,
+      "attempts": 2,
+      "keyIndex": 4,
+      "error": null,
+      "model": "GPT Image 2.5",
+      "style": "clinical-editorial",
+      "bytes": 4717117,
+      "png": "D:\\Project\\Valpure-v2\\assets\\gen\\barbie-nose.png",
+      "install": "D:\\Project\\Valpure-v2\\public\\img\\katalog\\barbie-nose.jpg",
+      "finishedAt": "2026-12-23T01:20:48.982Z",
+      "ms": 123620
+    },
+    {
       "name": "consultation",
       "id": "d3uU4GtmdVnhELLPtwm8xb",
       "status": "stopped",
@@ -49,6 +65,54 @@
       "install": "D:\\Project\\Valpure-v2\\public\\img\\ai\\consultation.jpg",
       "finishedAt": "2026-12-20T16:05:29.609Z",
       "ms": 75806,
+      "error": null
+    },
+    {
+      "name": "crystal-booster",
+      "id": "gKDHdq8cYuvjYwog7F82te",
+      "status": "stopped",
+      "ok": true,
+      "attempts": 1,
+      "keyIndex": 2,
+      "model": "GPT Image 2.5",
+      "style": "clinical-editorial",
+      "bytes": 1790057,
+      "png": "D:\\Project\\Valpure-v2\\assets\\gen\\crystal-booster.png",
+      "install": "D:\\Project\\Valpure-v2\\public\\img\\katalog\\crystal-booster.jpg",
+      "finishedAt": "2026-12-23T00:16:44.542Z",
+      "ms": 81226,
+      "error": null
+    },
+    {
+      "name": "derma-booster",
+      "id": "7CFSFzocHBbtCAihDzmD2U",
+      "status": "stopped",
+      "ok": true,
+      "attempts": 1,
+      "keyIndex": 3,
+      "model": "GPT Image 2.5",
+      "style": "clinical-editorial",
+      "bytes": 4354841,
+      "png": "D:\\Project\\Valpure-v2\\assets\\gen\\derma-booster.png",
+      "install": "D:\\Project\\Valpure-v2\\public\\img\\katalog\\derma-booster.jpg",
+      "finishedAt": "2026-12-23T00:18:05.195Z",
+      "ms": 94103,
+      "error": null
+    },
+    {
+      "name": "em-face",
+      "id": "JAGYYwrUmF2VFUHndyDnp3",
+      "status": "stopped",
+      "ok": true,
+      "attempts": 1,
+      "keyIndex": 4,
+      "model": "GPT Image 2.5",
+      "style": "clinical-editorial",
+      "bytes": 4267030,
+      "png": "D:\\Project\\Valpure-v2\\assets\\gen\\em-face.png",
+      "install": "D:\\Project\\Valpure-v2\\public\\img\\katalog\\em-face.jpg",
+      "finishedAt": "2026-12-23T00:18:05.143Z",
+      "ms": 80601,
       "error": null
     },
     {
@@ -82,6 +146,38 @@
       "finishedAt": "2026-12-20T16:05:55.912Z",
       "ms": 102110,
       "error": null
+    },
+    {
+      "name": "slim-plus",
+      "id": "ke3NwUi6D6KgBmCHDJ8bQr",
+      "status": "stopped",
+      "ok": true,
+      "attempts": 1,
+      "keyIndex": 1,
+      "model": "GPT Image 2.5",
+      "style": "clinical-editorial",
+      "bytes": 4281145,
+      "png": "D:\\Project\\Valpure-v2\\assets\\gen\\slim-plus.png",
+      "install": "D:\\Project\\Valpure-v2\\public\\img\\katalog\\slim-plus.jpg",
+      "finishedAt": "2026-12-23T00:16:31.092Z",
+      "ms": 67862,
+      "error": null
+    },
+    {
+      "name": "threadlift",
+      "id": "VwJqsnp93q4NWCpcZk2ZfB",
+      "status": "stopped",
+      "ok": true,
+      "attempts": 2,
+      "keyIndex": 3,
+      "error": null,
+      "model": "GPT Image 2.5",
+      "style": "clinical-editorial",
+      "bytes": 1721942,
+      "png": "D:\\Project\\Valpure-v2\\assets\\gen\\threadlift.png",
+      "install": "D:\\Project\\Valpure-v2\\public\\img\\katalog\\threadlift.jpg",
+      "finishedAt": "2026-12-23T01:21:03.731Z",
+      "ms": 138417
     },
     {
       "name": "treatment-contouring",

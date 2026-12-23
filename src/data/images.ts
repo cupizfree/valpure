@@ -81,6 +81,12 @@ export const photos: Record<string, Photo> = {
     credit: 'Foto placeholder: Elizabeth Xiong / Wikimedia Commons, CC BY 4.0',
     placeholder: true,
   },
+  clinicKroya: {
+    src: '/img/clinic-kroya.jpg',
+    alt: 'Placeholder: interior klinik dengan meja perawatan dan pencahayaan hangat.',
+    credit: 'Foto placeholder: Elizabeth Xiong / Wikimedia Commons, CC BY 4.0',
+    placeholder: true,
+  },
   clinicSolo: {
     src: '/img/clinic-solo.jpg',
     alt: 'Placeholder: koridor klinik dengan lantai terang dan pencahayaan hangat.',
@@ -198,6 +204,12 @@ export const photos: Record<string, Photo> = {
     src: '/img/ai/clinic-karawang.jpg',
     alt: 'Ruang treatment dengan bed putih, trolley stainless, dan cermin bulat.',
     credit: '',
+    placeholder: true,
+  },
+  clinicKroya2: {
+    src: '/img/clinic-kroya.jpg',
+    alt: 'Interior klinik dengan meja perawatan, kursi, dan pencahayaan terang.',
+    credit: 'Foto placeholder: Elizabeth Xiong / Wikimedia Commons, CC BY 4.0',
     placeholder: true,
   },
   clinicSolo2: {
